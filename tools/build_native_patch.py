@@ -15,6 +15,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "patch"))
 
+# Preserve one exception class when invoked as a script and lazily importing
+# the structural-dialogue compiler, which references this helper module.
+if __name__ == "__main__":
+    sys.modules.setdefault("build_native_patch", sys.modules[__name__])
+
 from opening_story_dialogue import (  # noqa: E402
     OPENING_SPEAKER_BY_RECORD,
     OPENING_SPEAKER_NAME_MAP,
@@ -190,7 +195,14 @@ def engine_replacements() -> list[tuple[bytes, bytes, str]]:
     return result
 
 
-def build(game: Path, output: Path, *, experimental_engine: bool = False) -> dict:
+def build(
+    game: Path,
+    output: Path,
+    *,
+    experimental_engine: bool = False,
+    include_first_battle: bool = False,
+    include_tutorial: bool = False,
+) -> dict:
     game = game.resolve()
     output = output.resolve()
     if output == game or game in output.parents:
@@ -208,6 +220,19 @@ def build(game: Path, output: Path, *, experimental_engine: bool = False) -> dic
     translated, records = apply_exact_replacements(opening, opening_replacements())
 
     generated = [(OPENING_MEMBER, translated, digest(opening), records)]
+    origins = {OPENING_MEMBER: origin}
+
+    if include_first_battle or include_tutorial:
+        from native_dialogue import compile_first_battle, compile_tutorial
+        additions = []
+        if include_first_battle:
+            additions.append(compile_first_battle(game))
+        if include_tutorial:
+            additions.extend(compile_tutorial(game))
+        for relative, updated, source_hash, changes, member_origin in additions:
+            generated.append((relative, updated, source_hash, changes))
+            origins[relative] = member_origin
+
     if experimental_engine:
         modified_alpha, engine_records = apply_exact_replacements(alpha, engine_replacements())
         generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records))
@@ -220,10 +245,13 @@ def build(game: Path, output: Path, *, experimental_engine: bool = False) -> dic
         "locale_free_confirmed": False,
         "disc_free_confirmed": False,
         "experimental_engine": experimental_engine,
+        "include_first_battle": include_first_battle,
+        "include_tutorial": include_tutorial,
         "member_origin": origin,
         "generated_files": [
             {
                 "path": name,
+                "origin": origins.get(name, "engine"),
                 "source_sha256": source_hash,
                 "output_sha256": digest(data),
                 "bytes": len(data),
@@ -259,15 +287,27 @@ def main() -> None:
         action="store_true",
         help="Also generate an untested static alpha.dll containing five disc-selection changes",
     )
+    parser.add_argument(
+        "--include-first-battle", action="store_true",
+        help="Compile 12 current translations in Btls/0006.dlg as a native member",
+    )
+    parser.add_argument(
+        "--include-tutorial", action="store_true",
+        help="Compile 256 translated tutorial dialogue records across 30 members",
+    )
     args = parser.parse_args()
     try:
-        manifest = build(args.game_directory, args.output, experimental_engine=args.experimental_engine)
-    except (NativePatchError, OSError) as exc:
+        manifest = build(
+            args.game_directory, args.output, experimental_engine=args.experimental_engine,
+            include_first_battle=args.include_first_battle, include_tutorial=args.include_tutorial,
+        )
+    except (ValueError, OSError) as exc:
         parser.exit(2, f"Native patch build failed: {exc}\n")
     print(json.dumps({
         "output": str(args.output.resolve()),
         "files": len(manifest["generated_files"]),
         "opening_records": manifest["generated_files"][0]["replacement_count"],
+        "native_dialogue_members": sum(row["path"].startswith("Btls/") for row in manifest["generated_files"]),
         "gameplay_tested": False,
     }, indent=2))
 

@@ -1,6 +1,6 @@
 # Native English patch: first research prototype
 
-Status: **First milestone verified on Windows 11 (official 1.04a game files).** The working v26 runtime launcher remains unchanged on `main`.
+Status: **First milestone verified by the supplied Windows 11 test report (official 1.04a game files).** The working v26 runtime launcher remains unchanged on `main`.
 
 ## First milestone status
 
@@ -11,7 +11,7 @@ Status: **First milestone verified on Windows 11 (official 1.04a game files).** 
 | **1.04a game-file compilation** | **Verified** | Verified against official 1.04a files (`alpha.dll` SHA-256 `B7201EF4...`, loose `0001.flg` `BEAD01BA...`). |
 | **Native English displayed in-game** | **Verified** | Generated `0001.flg` loaded and rendered by engine; stable scene execution without integrity stops. |
 | **Loose-file loading precedence** | **Verified** | Proved by static disassembly (`alpha.dll` `0x4C36`–`0x4C55`) and live run: loose file opened first via `fopen`; archive queried only on failure. |
-| **Running without Locale Emulator** | **Verified** | Tested direct execution on Windows 11 (NT 10.0.22000) using `DWM8And16BitMitigation` DirectDraw compatibility flag. |
+| **Running without Locale Emulator** | **Verified for tested opening** | Direct execution on Windows 11 (NT 10.0.22000) succeeded using `DWM8And16BitMitigation`. Other scenes and Windows builds remain to be tested. |
 
 ## Goals and decisions
 
@@ -73,9 +73,9 @@ python tools/build_native_patch.py --game-directory "C:\Games\Genesis3part1" --o
 This adds `alpha.dll` to the generated output. It incorporates the **five**
 existing disc-selection byte replacements from `IMAGE_CODE_PATCH_MAP` in the
 runtime monitor, using strict exact-match validation, unchanged file size, and
-a verified original 1.04a DLL. Memory-pattern matches inside the loaded image
-do not yet prove that rewriting the on-disk DLL is safe; loader relocation,
-checksums, any game integrity checks, and CD-root behavior require testing.
+a verified original 1.04a DLL. The completed Windows 11 test below shows the modified DLL can load and run
+without immediate relocation, checksum or anti-tamper failure. **Disc-changing
+behavior, CD-root handling and audio still require separate verification.**
 
 **Do not install or distribute this DLL as a general patch.** Use only in
 a separately backed-up test installation with the runtime monitor disabled.
@@ -162,23 +162,22 @@ Disassembly of official 1.04a `alpha.dll` (SHA-256 `B7201EF4...`) resolves the l
 
 ## Next implementation stages
 
-1. Confirm loader precedence and file-integrity behavior with Process Monitor.
-   If loose files are ignored, implement a structurally validated `.pak/.idx`
-   rebuild that preserves member order and corrects all offsets. Do not assume
-   that equal-length byte replacements are sufficient for every resource type.
+1. **Opening `.flg` loose-file precedence verified** by the reported
+   disassembly and live test. Prioritize loose-resource compilation; retain the
+   existing experimental `.pak/.idx` rebuilder only for resource types that
+   demonstrably need it. Confirm loading rules for each additional format.
 2. Generalize the compiler to `Btls`, `Chps`, `Dats`, `Chars`, `Eps`,
    executable strings and UI text. Translate by member+record+offset, not
    global string matching, so repeated Korean can have different meanings.
-3. Validate an install-once `alpha.dll` modification or an alternative
-   minimal compatibility shim, including checksums, module load base and
-   integrity checks. Keep the runtime approach as a fallback.
+3. **Static `alpha.dll` startup verified** for the Windows 11 test. Next
+   validate logical-disc transitions across chapters, unified data and
+   registry behavior; keep the old runtime launcher as a fallback.
 4. Implement collision-aware unified local data from user-supplied discs;
    compare duplicate file **hashes**, not only lengths, and retain distinct
    disc-specific variants. Investigate CD-DA audio separately.
-5. Test the game with English resources and no Locale Emulator, then Windows
-   11 manifest/code-page settings and Windows 10 fallback independently.
-   Full locale independence cannot be claimed until remaining Korean code
-   paths and rendering are verified.
+5. **Windows 11 startup and opening** succeeded without Locale Emulator
+   using the reported DirectDraw setting. Test all remaining CP949 paths and
+   rendering, plus Windows 10, before claiming full locale independence.
 6. Once gameplay is proven, package a reproducible binary-difference installer
    with backups, uninstallation and exact baseline hashes. Do not commit or
    redistribute generated original game resources.
@@ -191,4 +190,31 @@ unchanged, and the GitHub Actions pull-request workflow will exercise the new
 tests. CI cannot validate game behavior because proprietary game binaries are
 intentionally excluded.
 
-**Current scope & next milestones:** The first milestone successfully established that loose-member override works directly in the game loader, English dialogue renders cleanly in original-format data members, and static disc patching is viable. Full-game localization will expand compilation across the remaining catalogue records (`Btls`, `Chps`, `Dats`, `Chars`, `Eps`, UI text) and finalize unified CD data staging.
+**Current scope & next milestones:** The first milestone supports loose-file localization as the primary architecture. Native opening English and startup with a statically modified DLL were observed in the reported Windows 11 test. Actual disc-change suppression, CD-audio, complete CP949 independence and other resource types need their own tests. Expansion can build on the existing `Btls` first-battle and tutorial compilers, then cover `Chps`, `Dats`, `Chars`, `Eps` and UI text.
+
+## Technical review and remaining acceptance evidence
+
+The successful Windows 11 report is a **user-supplied test result**, not a
+reproduction by GitHub Actions; CI has no access to original game binaries.
+The disassembly addresses in the report should be accompanied by their
+address convention (PE file offset, RVA or loaded virtual address), and full
+resource output SHA-256 hashes, disassembly captures and/or Process Monitor
+file-access traces would improve reproducibility. The short hash prefixes
+currently shown identify the build informally, not uniquely.
+
+**Do not conflate these distinct milestones:**
+
+- **Established for the tested opening:** original 1.04a game accepted a loose
+  English `Flds/0001.flg`; direct Windows 11 startup worked with the cited
+  DirectDraw compatibility setting; static patched `alpha.dll` loaded.
+- **Not established:** all chapter transitions without media prompts, correct
+  selection of disc-specific files, CD-DA playback, complete English text,
+  or locale-free operation in still-Korean scenes or on Windows 10.
+- **Next local test:** build the translated first-battle and tutorial members,
+  test their loose-file precedence individually without the monitor, then
+  audit the four disc folders and exercise scenario changes with the static
+  DLL in a backed-up sandbox. Record negative as well as positive results.
+
+The existing experimental archive rebuild remains useful for investigating a
+future resource type whose loader behavior differs; it is **not necessary for
+`Flds/0001.flg`**, based on this report.

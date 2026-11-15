@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+config.local.json
+original_cdroot.bin
+build/
+.venv/
+*.sav
+*.iso
+*.bin
+*.pak
+*.rar

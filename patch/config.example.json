@@ -1,0 +1,6 @@
+{
+  "gameDirectory": "C:\\Games\\Genesis3part1",
+  "localeEmulator": "C:\\Tools\\LocaleEmulator\\LEProc.exe",
+  "localeProfile": "REPLACE-WITH-YOUR-KOREAN-PROFILE-GUID",
+  "python": "C:\\Tools\\Python312\\python.exe"
+}

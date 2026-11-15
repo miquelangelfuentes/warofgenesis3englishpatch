@@ -1,0 +1,12 @@
+{
+  "opening_story_records": 63,
+  "field_story_records": 66,
+  "tutorial_records": 256,
+  "interface_mappings": 155,
+  "database_mappings": 440,
+  "map_mappings": 186,
+  "validated_fixed_length_patterns": 3370,
+  "gameplay_tested_in_this_audit": false,
+  "installed_alpha_matches_104a": true,
+  "attack_table_patterns": 816
+}

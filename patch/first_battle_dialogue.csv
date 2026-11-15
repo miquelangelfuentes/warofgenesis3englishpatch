@@ -1,0 +1,14 @@
+﻿member,line,context,pak_offset_hex,member_offset_hex,field_bytes,english_bytes,remaining_bytes,korean,english_test_translation,status
+0006.dlg,1,Marzana dialogue,0xBB0,0x1E,35,32,2,이 동굴이 정말 카디스로  통할까요?,Does this tunnel lead to Cardis?,Ready for runtime test
+0006.dlg,2,Bala dialogue,0xBD3,0x41,29,27,1,"그렇지만,정말 으시시 한데요.","Still, it is really creepy.",Ready for runtime test
+0006.dlg,3,Saladin dialogue,0xBF0,0x5E,29,27,1,걱정말고 빨리 움직이기나 해!,Stop worrying and hurry up!,Ready for runtime test
+0006.dlg,4,System message,0xC0D,0x7B,17,15,1,입구를 발견했다!,Entrance found!,Ready for runtime test
+0006.dlg,5,Saladin dialogue,0xC1E,0x8C,44,37,6,"자,어서 위로 올라가 왕녀님을 구하도록 한다.","Now, head up and rescue the princess.",Ready for runtime test
+0006.dlg,6,Battle location title,0xC4A,0xB8,17,13,3,카디스 지하 통로,Cardis Tunnel,Ready for runtime test
+0006.dlg,7,Victory condition,0xC5B,0xC9,12,9,2,출구의 발견,Find exit,Ready for runtime test
+0006.dlg,8,Defeat condition,0xC67,0xD5,17,15,1,아군 부대의 전멸,All allies lost,Ready for runtime test
+0006.dlg,9,Saladin dialogue,0xC78,0xE6,40,35,4,이 지역은 아지다하카의 서식지 근방이다.,This is near an Azi Dahaka habitat.,Ready for runtime test
+0006.dlg,10,Saladin dialogue,0xCA0,0x10E,44,37,6,"뭐,나하고 함께 다니면 별 문제는 없겠지만...",Stay with me and we should be fine...,Ready for runtime test
+0006.dlg,11,Unknown speaker dialogue,0xCCC,0x13A,24,18,5,이녀석들 얌전히 있거라.,Behave yourselves!,Ready for runtime test
+0006.dlg,12,Creature voice,0xCE4,0x152,8,7,0,꾸꾸...,Kuku...,Ready for runtime test
+0006.dlg,13,Creature voice,0xCEC,0x15A,8,7,0,꾸꾸...,Kuku...,Ready for runtime test

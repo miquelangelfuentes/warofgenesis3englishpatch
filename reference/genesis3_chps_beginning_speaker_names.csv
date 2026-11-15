@@ -1,0 +1,23 @@
+﻿member,member_index,member_start_hex,tag_offset_hex,name_offset_hex,name_length,name_raw_hex,name_tokenized,replacement_fit_TEST,notes
+0001.clg,2,0x3FF,0x492,0x496,8,43 31 49 0C 3F 25 4A 1A,<G43> <G31> <G49> <G0C> <G3F> <G25> <G4A> <G1A>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x4D9,0x4DD,6,44 13 49 0C 4A 0D,<G44> <G13> <G49> <G0C> <G4A> <G0D>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x52C,0x530,8,43 31 49 0C 3F 25 4A 1A,<G43> <G31> <G49> <G0C> <G3F> <G25> <G4A> <G1A>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x56E,0x572,6,44 13 49 0C 4A 0D,<G44> <G13> <G49> <G0C> <G4A> <G0D>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x5B3,0x5B7,6,46 54 3B 54 39 3B,<G46> <G54> <G3B> <G54> <G39> <G3B>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x5D1,0x5D5,8,3F 33 45 13 42 3C 4C 55,<G3F> <G33> <G45> <G13> <G42> <G3C> <G4C> <G55>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x64A,0x64E,8,43 31 49 0C 3F 25 4A 1A,<G43> <G31> <G49> <G0C> <G3F> <G25> <G4A> <G1A>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x69C,0x6A0,6,44 13 49 0C 4A 0D,<G44> <G13> <G49> <G0C> <G4A> <G0D>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x705,0x709,6,46 54 3B 54 39 3B,<G46> <G54> <G3B> <G54> <G39> <G3B>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x74F,0x753,4,46 20 49 0C,<G46> <G20> <G49> <G0C>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x7A5,0x7A9,8,47 49 47 5C 3F 25 4C 55,<G47> <G49> <G47> <G5C> <G3F> <G25> <G4C> <G55>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0001.clg,2,0x3FF,0x816,0x81A,4,46 20 49 0C,<G46> <G20> <G49> <G0C>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0004.clg,8,0x121F,0x12CD,0x12D1,8,47 49 47 5C 3F 25 4C 55,<G47> <G49> <G47> <G5C> <G3F> <G25> <G4C> <G55>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0004.clg,8,0x121F,0x12F4,0x12F8,6,44 13 49 0C 4A 0D,<G44> <G13> <G49> <G0C> <G4A> <G0D>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0004.clg,8,0x121F,0x1345,0x1349,8,47 49 47 5C 3F 25 4C 55,<G47> <G49> <G47> <G5C> <G3F> <G25> <G4C> <G55>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0004.clg,8,0x121F,0x1383,0x1387,6,44 13 49 0C 4A 0D,<G44> <G13> <G49> <G0C> <G4A> <G0D>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0004.clg,8,0x121F,0x13A3,0x13A7,8,47 49 47 5C 3F 25 4C 55,<G47> <G49> <G47> <G5C> <G3F> <G25> <G4C> <G55>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0004.clg,8,0x121F,0x13C8,0x13CC,6,44 13 49 0C 4A 0D,<G44> <G13> <G49> <G0C> <G4A> <G0D>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0004.clg,8,0x121F,0x13F5,0x13F9,8,47 49 47 5C 3F 25 4C 55,<G47> <G49> <G47> <G5C> <G3F> <G25> <G4C> <G55>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0005.clg,10,0x198D,0x1A08,0x1A0C,8,47 49 47 5C 3F 25 4C 55,<G47> <G49> <G47> <G5C> <G3F> <G25> <G4C> <G55>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0005.clg,10,0x198D,0x1A2D,0x1A31,4,46 20 49 0C,<G46> <G20> <G49> <G0C>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.
+0005.clg,10,0x198D,0x1A5A,0x1A5E,6,44 13 49 0C 4A 0D,<G44> <G13> <G49> <G0C> <G4A> <G0D>,yes,Speaker/name field inside inverted-ASCII /m0[...]/m1/n tag.

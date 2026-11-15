@@ -1,0 +1,12 @@
+Genesis III Part 1 English Translation Test
+Build: v26
+Required game version: 1.04a
+
+Changes from v25:
+- Translates all 408 fixed records in Dats/Attack.dat.
+- Covers both inverted archive fields and decoded 30-byte runtime buffers.
+- Adds compact English names for numbered, mercenary, spell, and special attacks.
+- Keeps the complete Gipayrang name and valid tutorial name/body separator.
+- Keeps all prior item, job, ability, character, menu, map, story, tutorial,
+  and disc-switching work.
+- Leaves every installed game file byte-for-byte untouched.

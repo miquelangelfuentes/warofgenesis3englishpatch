@@ -1,6 +1,9 @@
 # Native patch milestone 2: structured dialogue and disc preparation
 
-Status: **research prototype, never gameplay-tested.** Existing runtime patch remains unchanged on `main`.
+Status: **Milestone 1's native opening was successfully tested on Windows 11**
+in the [first-milestone report](NATIVE_PATCH_PROTOTYPE.md); the **additional
+battle/tutorial resources, disc staging and archive variants are not yet
+gameplay-tested**. Existing v26 runtime patch remains unchanged on `main`.
 
 ## Native battle and tutorial dialogue
 
@@ -76,9 +79,10 @@ a safe data-preparation experiment.
 
 1. Make an independent backup of the official game and saves. Use only a
    disposable test installation.
-2. Compile the opening resource first, and observe whether the game reads the
-   loose `Flds/0001.flg` rather than the archive. Capture Process Monitor
-   file-access events and record any file-integrity errors.
+2. **Opening already verified:** the Windows 11 first-milestone report records
+   successful loading of a loose English `Flds/0001.flg` and a disassembly
+   explanation for loose-file precedence. Preserve the test evidence and
+   repeat access tracing for each new resource format.
 3. Test the first battle and a tutorial resource individually, without the
    Python runtime translator. Verify first-render English, speaker/color
    controls, scene changes, and save/reload.
@@ -92,18 +96,19 @@ a safe data-preparation experiment.
 7. Document audio separately: copying a disc's files will not include CD-DA
    tracks, nor automatically implement playback of extracted audio files.
 
-The game loader's handling of loose resources and patched archives remains
-unverified. If loose resources are ignored or integrity checks fail, the
-archive-level format and its loader behavior need further analysis before
-distribution.
+The opening `.flg` loader's loose-file priority is verified in the reported
+Windows test. Other resource loaders and rewritten archives are **not yet
+confirmed**. If any later type ignores loose resources or has integrity
+checks, analyze that loader before relying on the archive fallback.
 
 The new automated unit tests are synthetic. They cannot replace gameplay.
 
 
 ## Optional archive-level fallback
 
-If the game ignores loose translated members, an **experimental alternative**
-is to generate a full archive/index pair based on the local originals:
+The tested opening **does not require archive rebuilding**. If a different
+resource type proves to ignore loose translated members, an **experimental
+alternative** is to generate a full archive/index pair from local originals:
 
 ```powershell
 python tools/build_native_patch.py --game-directory "C:\Games\Genesis3part1" --output "C:\Temp\Genesis3-native-archive" --include-first-battle --include-tutorial --archive-variant

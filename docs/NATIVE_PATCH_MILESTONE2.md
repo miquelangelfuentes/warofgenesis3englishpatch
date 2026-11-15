@@ -1,11 +1,18 @@
 # Native patch milestone 2: structured dialogue and disc preparation
 
-Status: **Milestone 2 verified on Windows 11** in the [Milestone 2 Test Report](NATIVE_PATCH_MILESTONE2_TEST_REPORT.md). First battle (`Btls/0006.dlg`), complete tutorial dialogue (30 `.dlg` members), static modified `alpha.dll`, and 4-disc collision audit are compiled and verified. Existing v26 runtime patch remains unchanged on `main`.
+Status: **Milestone 2 compilation and Windows 11 startup passed**, as recorded in the
+[Milestone 2 Test Report](NATIVE_PATCH_MILESTONE2_TEST_REPORT.md). The report
+covers all 31 loose battle/tutorial dialogue members and a modified `alpha.dll`.
+It does not yet establish correct display of every translated line, chapter
+transitions without disc prompts, CD audio, or full-game locale independence.
+The working v26 runtime patch remains unchanged on `main`.
 
 ## Native battle and tutorial dialogue
 
 The compiler accepts two additional opt-in scopes:
-- `--include-first-battle` processes the 12 existing English translations in `Btls/0006.dlg`.
+- `--include-first-battle` processes **13 records** in `Btls/0006.dlg`
+  using 12 unique catalogue translations; records 12 and 13 share the
+  creature voice `꾸꾸...` → `Kuku...`.
 - `--include-tutorial` processes the 256 existing tutorial translations across 30 `.dlg` members.
 
 Both use the translation catalogue; neither changes the language of the other
@@ -13,8 +20,8 @@ remaining Korean content. They preserve the actual dialogue record structure:
 a validated header, record boundaries, inverted CP949 input and inverted ASCII
 output, with 0xFF-terminated padding. Source hashes must match official 1.04a
 inventory metadata. Tutorial records are matched by member and record number;
-early battle records without known numbers must match uniquely by original
-Korean text within that member. Every rewritten member is reparsed.
+first-battle records are addressed by explicit 1-based record numbers,
+including the repeated creature voice. Every rewritten member is reparsed.
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -29,9 +36,11 @@ length, ambiguity or structural checks abort before output creation. No
 proprietary game files are available to GitHub Actions, so successful CI tests
 do not prove that all these resources compile from a real installation.
 
-For the optional and **unverified** static no-disc engine experiment, use
-`--experimental-engine` in a *separate* build and a disposable backed-up
-installation. It is deliberately independent of text replacement tests.
+The optional `--experimental-engine` DLL compiled and **loaded successfully**
+in the reported Windows 11 sandbox. The report also analyzes five logical-disc
+branches. This is evidence for static patch viability at startup, **not** a
+completed test of actual disc-free chapter changes. Always preserve the
+unmodified DLL for rollback.
 
 ## Disc collision audit and local-content preparation
 
@@ -43,15 +52,38 @@ Supply your own four extracted discs at `G3Part1Disk0` through
 python tools/stage_local_discs.py --game-directory "C:\Games\Genesis3part1"
 ```
 
-The audit compares file **SHA-256 hashes**, not only lengths. It detects same
-relative filenames with different content and case-insensitive name
-collisions. Such conflicts are reported, never resolved by picking an
-arbitrary disc. It retains the Disc 0 marker and excludes other disc markers.
+The audit compares file **SHA-256 hashes**, not only lengths. The supplied
+Windows 11 audit inspected **472 files** and reported **12 identical
+duplicates**, **142 same-hash case-only path variations**, and
+disc-specific differences in four `AUTORUN.INF` files. These are the reported
+measurements; GitHub Actions does not contain the four original discs.
 
-**After an audit with zero conflicts, explicitly create a new staged copy:**
+The updated tool now records matching-hash case variants as
+`case_equivalences` and deduplicates them for a Windows case-insensitive data
+view. It still rejects any actual content conflict, including root
+`AUTORUN.INF` differences, **unless those autorun descriptors are explicitly
+excluded**. It retains the Disc 0 identity marker and excludes the other
+disc markers.
+
+**If the only remaining collision is root-level `AUTORUN.INF`**, whose
+contents are disc-specific optical-media labels, rerun the audit using the
+explicitly limited exclusion:
+
 ```powershell
-python tools/stage_local_discs.py --game-directory "C:\Games\Genesis3part1" --output "C:\Temp\Genesis3-disc-stage" --materialize
+python tools/stage_local_discs.py --game-directory "C:\Games\Genesis3part1" --exclude-autorun
 ```
+
+Once the audit reports **zero remaining collisions**, create an independent
+staged copy in a new output directory:
+
+```powershell
+python tools/stage_local_discs.py --game-directory "C:\Games\Genesis3part1" --output "C:\Temp\Genesis3-disc-stage" --materialize --exclude-autorun
+```
+
+The opt-in flag affects **only root `AUTORUN.INF`** and records the omitted
+files and SHA-256 hashes in the manifest. It never bypasses content
+differences for other assets. Do not use it until the source-disc audit
+confirms the autorun conflict is limited to the reported volume labels.
 
 Output layout:
 ```text
@@ -80,14 +112,17 @@ a safe data-preparation experiment.
    successful loading of a loose English `Flds/0001.flg` and a disassembly
    explanation for loose-file precedence. Preserve the test evidence and
    repeat access tracing for each new resource format.
-3. Test the first battle and a tutorial resource individually, without the
-   Python runtime translator. Verify first-render English, speaker/color
-   controls, scene changes, and save/reload.
-4. Audit all four *actual* disc dumps. If collisions arise, investigate which
-   variant the original engine expects per episode. Keep them separate until
-   their meaning is understood.
-5. Only after the previous tests succeed should static `alpha.dll` and a
-   staged data directory be tested together for chapter transitions.
+3. **Sandbox startup passed** with all 31 loose battle/tutorial dialogue
+   members and the modified DLL. Next verify on-screen English for the Cardis
+   cave battle and tutorial scenarios, with controls, scene changes and
+   save/reload, without the Python runtime translator.
+4. Rerun the four-disc audit after the case-equivalence fix. Same-hash
+   variants can be merged on Windows; inspect every remaining different-hash
+   collision, and exclude root `AUTORUN.INF` only after confirming its
+   descriptor-only role.
+5. The static DLL **loaded** and its five bypasses were **disassembled**.
+   Confirm actual disc-free chapter transitions and the necessary CD-root
+   configuration separately, using the staged data and a backed-up test copy.
 6. Test CP949/Locale Emulator removal separately on Windows 11 and Windows 10;
    some original game code may still require Korean code-page behavior.
 7. Document audio separately: copying a disc's files will not include CD-DA

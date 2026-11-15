@@ -55,15 +55,60 @@ class DiscStagingTests(unittest.TestCase):
                 discs.stage(roots, root / "merged", materialize=True)
             self.assertFalse((root / "merged").exists())
 
-    def test_case_collision_cannot_materialize(self):
+    def test_case_equivalent_data_deduplicates_for_windows(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            roots = self.make_discs(root)
+            (roots[0] / "Bgms").mkdir()
+            (roots[2] / "BGMs").mkdir()
+            (roots[0] / "Bgms" / "0003.bgm").write_bytes(b"shared")
+            (roots[2] / "BGMs" / "0003.bgm").write_bytes(b"shared")
+            plan, _ = discs.scan_discs(roots)
+            self.assertEqual(plan["conflicting_paths"], 0)
+            self.assertEqual(plan["case_equivalent_paths"], 1)
+            self.assertEqual(plan["case_equivalent_duplicates"], 1)
+            self.assertEqual(plan["identical_duplicates"], 0)
+            discs.stage(roots, root / "stage", materialize=True)
+            self.assertEqual((root / "stage" / "data" / "Bgms" / "0003.bgm").read_bytes(), b"shared")
+
+    def test_same_disc_case_duplicate_still_blocks_staging(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             roots = self.make_discs(root)
             (roots[0] / "DATA.BIN").write_bytes(b"same")
-            (roots[2] / "data.bin").write_bytes(b"same")
+            (roots[0] / "data.bin").write_bytes(b"same")
             plan, _ = discs.scan_discs(roots)
             self.assertEqual(plan["conflicting_paths"], 1)
-            self.assertEqual(plan["collisions"][0]["reason"], "case mismatch")
+            self.assertEqual(plan["collisions"][0]["reason"], "case-collision-within-one-disc")
+
+    def test_autorun_diff_requires_explicit_opt_in(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            roots = self.make_discs(root)
+            for i, source in enumerate(roots):
+                (source / "AUTORUN.INF").write_text(f"volume {i}")
+            plan, _ = discs.scan_discs(roots)
+            self.assertEqual(plan["conflicting_paths"], 1)
+            self.assertEqual(plan["collisions"][0]["reason"], "different-content")
+            with self.assertRaisesRegex(discs.DiscStageError, "conflicting"):
+                discs.stage(roots, root / "stage", materialize=True)
+            safe = discs.stage(roots, root / "stage", materialize=True, exclude_autorun=True)
+            self.assertEqual(safe["conflicting_paths"], 0)
+            self.assertEqual(len(safe["excluded_autorun"]), 4)
+            self.assertFalse((root / "stage" / "data" / "AUTORUN.INF").exists())
+            self.assertEqual((root / "stage" / "data" / "G3CD_0").read_bytes(), b"")
+
+    def test_autorun_flag_does_not_hide_nested_or_other_conflicts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            roots = self.make_discs(root)
+            for source in roots[:2]:
+                (source / "Content").mkdir()
+            (roots[0] / "Content" / "AUTORUN.INF").write_bytes(b"abc")
+            (roots[1] / "Content" / "AUTORUN.INF").write_bytes(b"xyz")
+            plan, _ = discs.scan_discs(roots, exclude_autorun=True)
+            self.assertEqual(plan["conflicting_paths"], 1)
+            self.assertEqual(len(plan["excluded_autorun"]), 0)
 
     def test_reject_overlapping_output_existing_output_missing_marker(self):
         with tempfile.TemporaryDirectory() as directory:

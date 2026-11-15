@@ -78,6 +78,22 @@ class ReplacementTests(unittest.TestCase):
         self.assertNotIn(source, after)
         self.assertIn(native.invert(b"Captain, the Caliph sent visitors."), after)
 
+    def test_all_opening_mappings_are_fixed_width(self):
+        entries = native.opening_replacements()
+        self.assertEqual(len(entries), len(native.OPENING_STORY_MAP))
+        self.assertEqual(len({label for _, _, label in entries}), len(entries))
+        for source, target, label in entries:
+            with self.subTest(label=label):
+                self.assertEqual(len(source), len(target))
+                self.assertNotEqual(source, target)
+
+    def test_engine_research_patterns_are_fixed_width(self):
+        entries = native.engine_replacements()
+        self.assertEqual(len(entries), 5)
+        for source, target, label in entries:
+            with self.subTest(label=label):
+                self.assertEqual(len(source), len(target))
+
     def test_reject_missing_duplicate_overlong_and_overlap(self):
         with self.assertRaisesRegex(native.NativePatchError, "not found"):
             native.apply_exact_replacements(b"AAAA", [(b"ZZ", b"YY", "absent")])

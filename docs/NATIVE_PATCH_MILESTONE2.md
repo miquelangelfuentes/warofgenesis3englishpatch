@@ -166,3 +166,35 @@ Monitor.
 Note: the archive variant only covers source groups that have native English
 members in the current build. It does not automatically translate all other
 Korean strings, replace code-page dependencies, or fix disc switching.
+
+
+## Verified unified-disc staging (subsequent Windows report)
+
+The [disc staging and chapter transition report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md)
+records **896 scanned files, 617 materialized files, zero conflicts** and
+a successfully loaded patched `alpha.dll`. The original report's
+`case_equivalent_duplicates` is an overlapping grouping measure;
+do not add it to `identical_duplicates`. The scanner now exposes a
+separate `case_variant_duplicates` measure and enforces a complete
+input/output accounting equation.
+
+Before using the staged directory in a chapter-transition test, run:
+
+```powershell
+py -3 tools/verify_disc_stage.py --stage "C:\Temp\Genesis3-unified-disc"
+```
+
+This performs read-only checks of every staged file's SHA-256,
+expected count, `G3CD_0` marker and unexpected files. **It does not
+demonstrate gameplay behavior.** For the next test, map an unused
+drive letter to the verified **`data/`** directory in the new stage,
+temporarily point the game's `CDRoot` setting at that drive only
+after recording the previous setting, and restore the mapping and
+registry entry afterward. Do not test through the older
+`G3Part1LocalCD` folder if the goal is to verify the new stage.
+
+**Episode 2/3 selection and mid-game scenario transitions remain
+untested outcomes**, despite completed disassembly of the five
+prompt-bypass sites. Record both outcomes separately, including
+whether the selected cutscene and map loaded successfully, rather
+than marking no-disc operation complete on the basis of code analysis.

@@ -25,7 +25,12 @@ four-disc SHA-256 audit, which now deduplicates identical case variants and
 can explicitly exclude root `AUTORUN.INF` volume descriptors. **Actual
 disc-free chapter transitions, full English dialogue display and CD-DA
 playback remain unverified.** The experimental archive fallback is retained
-for other resource types. The v26 runtime launcher and cloud checkpoint
+for other resource types. A [subsequent disc staging report](docs/NATIVE_PATCH_DISC_TRANSITION_REPORT.md)
+documents zero-conflict, 617-file unified staging and static DLL
+disassembly. An offline SHA-256 stage verifier is available at
+`tools/verify_disc_stage.py`. Episode 2/3 and chapter transitions
+have *protocols* but are not yet gameplay-verified.
+The v26 runtime launcher and cloud checkpoint
 workflow remain the stable path.
 
 ## Current status

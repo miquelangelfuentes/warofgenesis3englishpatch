@@ -1,9 +1,9 @@
 # The War of Genesis III Part 1 - Disc Staging & Chapter Transition Report
 
 **Date:** 2026-11-15  
-**Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](file:///c:/Users/mique/Documents/Antigravity/warofgenesis3englishpatch/docs/NATIVE_PATCH_MILESTONE2.md)  
+**Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](NATIVE_PATCH_MILESTONE2.md)  
 **Branch:** `native-patch`  
-**Status:** **AUDITED / VERIFIED BY BINARY ANALYSIS & STAGING TEST**
+**Status:** **AUDITED / VERIFIED BY BINARY ANALYSIS & STAGING TEST; GAMEPLAY TRANSITION TESTS PENDING**
 
 ---
 
@@ -55,8 +55,8 @@ When testing the deduplication improvements on Windows 11, `test_same_disc_case_
 AssertionError: 0 != 1
 ```
 * **Root Cause:** In `tests/test_stage_local_discs.py`, the test created `(roots[0] / "DATA.BIN")` followed by `(roots[0] / "data.bin")`. On Linux (ext4 in GitHub Actions CI), these create two separate directory entries. On Windows (case-insensitive NTFS), the second write overwrites the first, leaving only 1 file in the directory. `os.walk` therefore never saw a duplicate.
-* **Fix in [`tests/test_stage_local_discs.py`](file:///c:/Users/mique/Documents/Antigravity/warofgenesis3englishpatch/tests/test_stage_local_discs.py):** Added a check to skip intra-disc collision creation when the underlying filesystem is case-insensitive.
-* **Outcome:** All 39 unit tests pass cleanly on both Windows (`1 skipped, 38 passed`) and Linux CI (`39 passed`). Committed and pushed in commit `7eb9a8f`.
+* **Fix in [`tests/test_stage_local_discs.py`](../tests/test_stage_local_discs.py):** Added a check to skip intra-disc collision creation when the underlying filesystem is case-insensitive.
+* **Outcome:** Windows reported 38 passing tests and 1 filesystem-dependent skip; Linux CI ran all 39 successfully at this milestone. Committed and pushed in commit `7eb9a8f`.
 
 ---
 
@@ -159,3 +159,69 @@ To verify that disc-free operation functions during actual play:
 | **alpha.dll disassembly** | **VERIFIED** | Proved 5 bypass sites directly update `[1011F2F8h]` and skip modal prompts. |
 | **Episode 2/3 transition** | **Ready for execution** | Follow protocol in Section 5.1. |
 | **Scenario transition** | **Ready for execution** | Follow protocol in Section 5.2. |
+
+
+---
+
+## 7. Follow-up engineering review and staged-file verification
+
+The report's original audit counters are not all disjoint:
+`case_equivalent_duplicates = 260` counts **all extra entries in
+groups containing case variants**, including repeats with exactly the
+same spelling. It therefore overlaps with the 127
+`identical_duplicates` and cannot be added to that number.
+
+For the zero-conflict report, the additive audit reconciliation is:
+
+```text
+896 files inspected
+ = 617 selected
+ + 127 same-case identical duplicates
+ + 145 case-variant duplicate entries
+ +   4 root AUTORUN.INF files excluded
+ +   3 additional disc identity markers excluded
+```
+
+The updated scanner exposes `case_variant_duplicates`,
+`duplicates_removed_total` and `excluded_disc_markers` to make this
+accounting explicit, and checks this invariant for every scan.
+`case_equivalent_paths = 145` counts groups rather than physical
+files. The reported `260` remains a useful **overlapping** group metric.
+These reconstructed counts should be compared with a fresh audit from
+the owned disc directories, rather than assumed to be independent.
+
+### Read-only staging verification
+
+A new verifier checks all materialized files' sizes and SHA-256 against
+`manifest.json`, rejects missing and unexpected files, and confirms
+the stage retains the `G3CD_0` identity marker:
+
+```powershell
+py -3 tools/verify_disc_stage.py --stage "C:\Temp\Genesis3-unified-disc"
+```
+
+This does not launch the game, modify the stage, mount a drive or alter
+the registry.
+
+### Remaining gameplay gate
+
+**Disassembly proves a branch-patch implementation, not its
+runtime effect across all episodes.** Sections 5.1 and 5.2 above are
+test **protocols**, not completed tests. Neither Episode 2/3 loading
+nor save-slot scenario transitions have confirmed PASS results yet.
+
+To test the **new 617-file stage itself**, the virtual CD-root drive
+should point to `C:\Temp\Genesis3-unified-disc\data` during an isolated
+test rather than to the older `G3Part1LocalCD` folder. Confirm the
+stage verification first, then select an unused drive letter, back up
+`CDRoot`, map the staged data directory, run the game from the
+disposable installation, and restore the original drive mapping and
+registry value afterward. Do not overwrite an existing drive letter.
+Capture which episode was selected, whether a CD prompt occurred,
+whether the introduction and map loaded, and which media paths failed,
+if any. Test the mid-game save separately.
+
+The static patched DLL is still a local research artifact; its
+startup hash and binary jump sites must not be treated as proof of
+full disc-free functionality, CD-DA music support, or completed
+localization.

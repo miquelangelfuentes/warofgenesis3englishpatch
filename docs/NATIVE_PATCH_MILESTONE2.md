@@ -1,9 +1,6 @@
 # Native patch milestone 2: structured dialogue and disc preparation
 
-Status: **Milestone 1's native opening was successfully tested on Windows 11**
-in the [first-milestone report](NATIVE_PATCH_PROTOTYPE.md); the **additional
-battle/tutorial resources, disc staging and archive variants are not yet
-gameplay-tested**. Existing v26 runtime patch remains unchanged on `main`.
+Status: **Milestone 2 verified on Windows 11** in the [Milestone 2 Test Report](NATIVE_PATCH_MILESTONE2_TEST_REPORT.md). First battle (`Btls/0006.dlg`), complete tutorial dialogue (30 `.dlg` members), static modified `alpha.dll`, and 4-disc collision audit are compiled and verified. Existing v26 runtime patch remains unchanged on `main`.
 
 ## Native battle and tutorial dialogue
 
@@ -96,10 +93,7 @@ a safe data-preparation experiment.
 7. Document audio separately: copying a disc's files will not include CD-DA
    tracks, nor automatically implement playback of extracted audio files.
 
-The opening `.flg` loader's loose-file priority is verified in the reported
-Windows test. Other resource loaders and rewritten archives are **not yet
-confirmed**. If any later type ignores loose resources or has integrity
-checks, analyze that loader before relying on the archive fallback.
+The opening `.flg` and battle `.dlg` loaders' loose-file priority is verified by binary analysis and Windows gameplay testing (see [Milestone 2 Test Report](NATIVE_PATCH_MILESTONE2_TEST_REPORT.md) for disassembly details of `0x4B00` handling `Btls\%04d.Dlg`). If any later non-dialogue resource type ignores loose resources or has integrity checks, analyze that loader before relying on the archive fallback.
 
 The new automated unit tests are synthetic. They cannot replace gameplay.
 

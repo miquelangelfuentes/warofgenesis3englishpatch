@@ -17,8 +17,8 @@ loose files taking precedence over the packed archive. A static modified
 chapter changes, Windows 10 compatibility or full-game locale independence.**
 
 The development branch also includes [structural battle/tutorial compilation,
-collision-audited disc staging and an optional archive fallback](docs/NATIVE_PATCH_MILESTONE2.md).
-Those additional resource types and disc behavior remain untested in-game.
+collision-audited disc staging and an optional archive fallback](docs/NATIVE_PATCH_MILESTONE2.md),
+with verification documented in the [Milestone 2 Test Report](docs/NATIVE_PATCH_MILESTONE2_TEST_REPORT.md).
 The existing v26 runtime patch and cloud checkpoint workflow remain the stable path.
 
 ## Current status

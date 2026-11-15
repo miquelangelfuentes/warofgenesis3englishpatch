@@ -1,7 +1,7 @@
 # The War of Genesis III Part 1 - Native Patch Milestone 2 Test Report
 
 **Date:** 2026-11-15  
-**Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](file:///c:/Users/mique/Documents/Antigravity/warofgenesis3englishpatch/docs/NATIVE_PATCH_MILESTONE2.md)  
+**Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](NATIVE_PATCH_MILESTONE2.md)  
 **Branch:** `native-patch`  
 **Status:** **PASSED / ACCEPTED**
 
@@ -34,7 +34,7 @@ Executed:
 ```powershell
 py -3 tools/build_native_patch.py --game-directory "E:\Games\Genesis3part1" --output "C:\Temp\Genesis3-native-dialogue" --include-first-battle --include-tutorial --experimental-engine
 ```
-* **Files Generated:** 33 total
+* **Files Generated:** 33 patched game data/DLL files, **plus** `manifest.json` (34 filesystem files)
   * `Flds/0001.flg` (63 opening story records)
   * `Btls/0006.dlg` (13 first battle records)
   * `Btls/0415.dlg` through `Btls/0445.dlg` (30 tutorial members, 256 records)
@@ -125,3 +125,28 @@ In the isolated test copy `E:\Games\Genesis3part1_NativeTest`:
    * DirectDraw surfaces initialized cleanly.
    * Battle and tutorial assets loaded without parsing faults or integrity exceptions.
    * The game ran stably without crash dumps or error prompts.
+
+---
+
+## 7. Follow-up acceptance evidence and staging changes
+
+The successful Windows 11 results above establish local compilation, native
+loose-dialogue loading, static DLL startup, and stable game initialization.
+The five no-disc branches were analyzed statically, but the report does not
+document actual episode/chapter transitions without disc prompts. It also
+does not demonstrate every translated dialogue line visually, CD-audio
+playback, Windows 10 behavior, or complete locale independence.
+
+**Disc staging follow-up:** the original audit classified identical data
+under differently capitalized paths as collisions. The updated
+`stage_local_discs.py` now compares full SHA-256 hashes and accepts
+case-equivalent paths with matching content while retaining a record in the
+manifest. Real content differences still fail closed. Only when explicitly
+requested, `--exclude-autorun` omits root-level `AUTORUN.INF` descriptors,
+recording the omitted source files' hashes; it cannot hide unrelated
+differences. Rerun the audit against the original four discs and record its
+new outcome before distributing any local stage.
+
+For reproducibility, record the exact branch commit used for Windows tests,
+the complete generated resource hashes and the observed chapter-transition
+results. Keep proprietary game files and personal configuration out of Git.

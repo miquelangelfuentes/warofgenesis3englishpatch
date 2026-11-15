@@ -111,9 +111,12 @@ def compile_first_battle(game: Path):
         (index, korean, english, width, f"Cardis cave {index:02d}")
         for index, (korean, english, width) in enumerate(items, 1)
     ]
-    # In official 0006.dlg, records 12 and 13 are both creature voices ("꾸꾸..." -> "Kuku...")
-    if len(items) >= 12 and items[11][0] == "꾸꾸...":
-        requests.append((13, items[11][0], items[11][1], items[11][2], "Cardis cave 13"))
+    # Official 1.04a member 0006.dlg has 13 records but the catalogue has
+    # 12 *unique* text entries; the last creature voice appears in records
+    # 12 and 13. Preserve an explicit fail-closed mapping if it changes.
+    if len(items) != 12 or items[11][0] != "꾸꾸...":
+        raise NativePatchError("Unexpected Cardis battle catalogue layout (expected 12 entries)")
+    requests.append((13, items[11][0], items[11][1], items[11][2], "Cardis cave 13"))
     return compile_member(game, "0006.dlg", requests)
 
 

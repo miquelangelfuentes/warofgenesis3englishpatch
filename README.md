@@ -16,10 +16,17 @@ loose files taking precedence over the packed archive. A static modified
 `alpha.dll` also loaded successfully. **This does not yet confirm disc-free
 chapter changes, Windows 10 compatibility or full-game locale independence.**
 
-The development branch also includes [structural battle/tutorial compilation,
-collision-audited disc staging and an optional archive fallback](docs/NATIVE_PATCH_MILESTONE2.md),
-with verification documented in the [Milestone 2 Test Report](docs/NATIVE_PATCH_MILESTONE2_TEST_REPORT.md).
-The existing v26 runtime patch and cloud checkpoint workflow remain the stable path.
+The [Milestone 2 Test Report](docs/NATIVE_PATCH_MILESTONE2_TEST_REPORT.md)
+records successful Windows 11 compilation and stable startup with 31 native
+battle/tutorial dialogue members and the modified `alpha.dll`. Battle `.dlg`
+files use the same loose-file-first engine loader. The
+[Milestone 2 guide](docs/NATIVE_PATCH_MILESTONE2.md) explains the revised
+four-disc SHA-256 audit, which now deduplicates identical case variants and
+can explicitly exclude root `AUTORUN.INF` volume descriptors. **Actual
+disc-free chapter transitions, full English dialogue display and CD-DA
+playback remain unverified.** The experimental archive fallback is retained
+for other resource types. The v26 runtime launcher and cloud checkpoint
+workflow remain the stable path.
 
 ## Current status
 

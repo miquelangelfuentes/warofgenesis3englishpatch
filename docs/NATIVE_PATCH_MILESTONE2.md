@@ -116,13 +116,8 @@ a safe data-preparation experiment.
    members and the modified DLL. Next verify on-screen English for the Cardis
    cave battle and tutorial scenarios, with controls, scene changes and
    save/reload, without the Python runtime translator.
-4. Rerun the four-disc audit after the case-equivalence fix. Same-hash
-   variants can be merged on Windows; inspect every remaining different-hash
-   collision, and exclude root `AUTORUN.INF` only after confirming its
-   descriptor-only role.
-5. The static DLL **loaded** and its five bypasses were **disassembled**.
-   Confirm actual disc-free chapter transitions and the necessary CD-root
-   configuration separately, using the staged data and a backed-up test copy.
+4. **Disc audit and materialization completed:** The 4-disc audit with `--exclude-autorun` confirmed 0 conflicts across 896 files (145 case variations deduplicated by SHA-256) and successfully staged 617 files to `data/`. See the [Disc Staging & Chapter Transition Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md).
+5. The static DLL **loaded**, its five bypasses were **disassembled**, and the gameplay transition protocol is ready. Confirm actual disc-free chapter transitions and the necessary CD-root configuration using the protocol in [Section 5 of the Disc Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md).
 6. Test CP949/Locale Emulator removal separately on Windows 11 and Windows 10;
    some original game code may still require Korean code-page behavior.
 7. Document audio separately: copying a disc's files will not include CD-DA

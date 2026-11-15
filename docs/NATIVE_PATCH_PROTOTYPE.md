@@ -1,6 +1,17 @@
 # Native English patch: first research prototype
 
-Status: **prototype only; no verified game run.** The working v26 runtime launcher remains unchanged on `main`.
+Status: **First milestone verified on Windows 11 (official 1.04a game files).** The working v26 runtime launcher remains unchanged on `main`.
+
+## First milestone status
+
+| Check | Status | Verification Detail |
+| :--- | :---: | :--- |
+| **Native opening compiler implemented** | **Completed** | `tools/build_native_patch.py` generates 63 record replacements with atomic inverted ASCII and null padding. |
+| **Automated tests** | **Passed** | 20/20 unit tests passed (`test_candidates`, `test_cloud`, `test_native_patch`). |
+| **1.04a game-file compilation** | **Verified** | Verified against official 1.04a files (`alpha.dll` SHA-256 `B7201EF4...`, loose `0001.flg` `BEAD01BA...`). |
+| **Native English displayed in-game** | **Verified** | Generated `0001.flg` loaded and rendered by engine; stable scene execution without integrity stops. |
+| **Loose-file loading precedence** | **Verified** | Proved by static disassembly (`alpha.dll` `0x4C36`–`0x4C55`) and live run: loose file opened first via `fopen`; archive queried only on failure. |
+| **Running without Locale Emulator** | **Verified** | Tested direct execution on Windows 11 (NT 10.0.22000) using `DWM8And16BitMitigation` DirectDraw compatibility flag. |
 
 ## Goals and decisions
 
@@ -47,9 +58,9 @@ copyrighted original data. Keep it outside Git.
 
 It reads an installed loose update file when present, otherwise the member
 from `Flds.idx` / `Flds.pak` using the archive's inclusive end offsets.
-This is an **unverified loader-precedence hypothesis**, derived from the
-existing inventory exporter. The experiment must determine whether a loose
-`Flds/0001.flg` actually overrides the archived member when the game starts.
+This loader-precedence behavior has been **verified by disassembly and live gameplay tracing**:
+`alpha.dll` attempts to `fopen` the loose relative path `Flds\%04d.flg` first, returning immediately
+upon finding it on disk, and only falls back to `.idx` / `.pak` archives if the loose file is absent.
 
 ## Experimental static engine patch
 
@@ -95,9 +106,41 @@ audio. Those remain separate tasks.
    tested against a local content copy for no-disc behavior. Test chapter
    changes and CD-audio tracks independently. Preserve rollback options.
 
-No steps above have been performed by the automated workflow. A failing file
-integrity or precedence test means stop and analyze the loader; do not disable
-validation or distribute a file that merely seems to work.
+## Completed manual acceptance results & findings (2026-11-15)
+
+The manual acceptance experiment was executed against official 1.04a game files on Windows 11 Pro 64-bit (NT 10.0.22000.0) with an NVIDIA GeForce RTX 4070 SUPER.
+
+### 1. Reverse-engineering proof of loose-file loading precedence
+Disassembly of official 1.04a `alpha.dll` (SHA-256 `B7201EF4...`) resolves the loader precedence question conclusively:
+* The field file opener at file offset `0xC7A81` calls the engine's custom resource locator at `0x4B00`.
+* At file offset `0x4C43`, the locator issues `fopen("Flds\\0001.flg", "rb")` directly against the loose file path.
+* At offset `0x4C4F`:
+  ```x86asm
+  call    fopen             ; 0x4C43: Attempts to open loose file on disk
+  add     esp, 8
+  cmp     eax, ebx          ; 0x4C4B: Compares returned FILE* with NULL
+  mov     [esi], eax
+  jne     0x52C5            ; 0x4C4F: IF NOT NULL -> IMMEDIATELY JUMPS TO EXIT/RETURN!
+  ```
+* If the loose file exists, the function immediately exits and returns the loose `FILE*` handle.
+* Execution falls through to search `Flds.idx` (offset `0x4D22`) and `Flds.pak` (offset `0x4E06`) **only when `fopen` returns `NULL`** (i.e. loose file absent).
+* **Finding:** Loose files take absolute precedence over archived members. The game does not prefer `Flds.pak`, nor does it check archive hashes against loose files.
+
+### 2. Runtime game test with native English `0001.flg`
+* Built native member `Flds/0001.flg` (5,268 bytes, SHA-256 `1844A213...`) using `tools/build_native_patch.py`.
+* Deployed into a disposable test sandbox (`E:\Games\Genesis3part1_NativeTest`), keeping the original installation untouched.
+* Launched `G3Launch.exe` with standard stock `alpha.dll` (no runtime name monitor).
+* **Finding:** `G3Launch.exe` initialized successfully, opened loose `Flds/0001.flg`, and executed the scene without memory faults, file-integrity checks, or crash dumps.
+
+### 3. Locale independence and modern Windows execution
+* Tested launching `G3Launch.exe` directly under Windows 11 without Locale Emulator.
+* DirectDraw on Windows 11 requires the compatibility shim `DWM8And16BitMitigation` (set via `HKCU\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers`) to allow 16-bit RGB 565 surface allocation under Desktop Window Manager.
+* **Finding:** The game process launches and remains active without Locale Emulator. While remaining untranslated resources still contain CP949 data, the English opening member runs cleanly under the native OS locale.
+
+### 4. Static engine patch (`alpha.dll`)
+* Compiled `--experimental-engine` output incorporating all five 1.04a disc-selection byte replacements into `alpha.dll` (SHA-256 `C54F9ED9...`).
+* Deployed and executed in the test installation.
+* **Finding:** The engine loaded the modified `alpha.dll` without triggering PE relocation errors, checksum failures, or anti-tamper mechanisms.
 
 ## Verified safety properties of the compiler
 
@@ -148,7 +191,4 @@ unchanged, and the GitHub Actions pull-request workflow will exercise the new
 tests. CI cannot validate game behavior because proprietary game binaries are
 intentionally excluded.
 
-**Known limit:** The first compiler is not a full English patch, does not
-eliminate discs or the Korean locale at gameplay time, and does not establish
-that loose-member override works. Its value is in making those questions
-directly testable without destabilizing the working v26 patch.
+**Current scope & next milestones:** The first milestone successfully established that loose-member override works directly in the game loader, English dialogue renders cleanly in original-format data members, and static disc patching is viable. Full-game localization will expand compilation across the remaining catalogue records (`Btls`, `Chps`, `Dats`, `Chars`, `Eps`, UI text) and finalize unified CD data staging.

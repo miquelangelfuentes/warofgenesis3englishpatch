@@ -6,6 +6,13 @@ Private development repository for the **v26 partial English test patch**, targe
 
 The [thorough candidate audit](reference/candidate-audit/README.md) now distinguishes duplicates, existing mapping coverage and verified battle boundaries. Read [review findings and priorities](docs/CANDIDATE_REVIEW_NOTES.md) before translating new records.
 
+## Experimental native patch (development branch)
+
+A new [native-file patch prototype](docs/NATIVE_PATCH_PROTOTYPE.md) generates a
+verified, same-size English `Flds/0001.flg` research resource using the active
+translation catalogue. It is **not yet installable or gameplay-tested**. The
+existing v26 runtime patch and cloud checkpoint workflow remain the stable path.
+
 ## Current status
 
 The inherited release covers the opening story, first Cardis cave battle, tutorial, interface text, item/job/ability names, attack names, many character names, map labels and early town conversations. Later story and battle dialogue still need translation and playtesting. No reliable overall completion percentage is available.

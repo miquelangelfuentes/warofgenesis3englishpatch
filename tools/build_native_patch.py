@@ -1,0 +1,268 @@
+"""Fail-closed prototype: build an English opening member from a verified 1.04a game.
+
+Research artifact ONLY. Does not install, modify, launch or remove the runtime patch.
+Never distribute the generated files: they contain copyrighted original game data.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "patch"))
+
+from opening_story_dialogue import (  # noqa: E402
+    OPENING_SPEAKER_BY_RECORD,
+    OPENING_SPEAKER_NAME_MAP,
+    OPENING_STORY_MAP,
+)
+
+OFFICIAL_ALPHA_SHA256 = "b7201ef409552f144e8362d90808fe5c061abaa4a4bbe439bf9ed72a4a28d4a8"
+OPENING_MEMBER = "Flds/0001.flg"
+
+
+class NativePatchError(ValueError):
+    """Stop rather than guess about binary formats or versions."""
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def invert(data: bytes) -> bytes:
+    return bytes(255 - value for value in data)
+
+
+def expected_member_digest(member: str = OPENING_MEMBER) -> str:
+    manifest = json.loads(
+        (ROOT / "reference" / "inventory" / "manifest.json").read_text(encoding="utf-8")
+    )
+    matches = [row["sha256"] for row in manifest["files"] if row["path"] == member]
+    if len(matches) != 1:
+        raise NativePatchError(f"Expected exactly one baseline hash for {member}")
+    return matches[0]
+
+
+def verify_alpha(game: Path) -> bytes:
+    source = game / "alpha.dll"
+    if not source.is_file():
+        raise NativePatchError(f"Official 1.04a alpha.dll not found: {source}")
+    data = source.read_bytes()
+    if digest(data) != OFFICIAL_ALPHA_SHA256:
+        raise NativePatchError("alpha.dll hash does not match the supported official 1.04a release")
+    return data
+
+
+def read_archive_member(game: Path, folder: str, filename: str) -> tuple[bytes, str]:
+    """Read a single indexed member, preferring a loose official-update file.
+
+    This reflects the inventory's precedence assumption. Actual game loader
+    precedence has NOT yet been confirmed by gameplay or file-access tracing.
+    """
+    if "/" in filename or "\\" in filename or filename in (".", ".."):
+        raise NativePatchError("Invalid archive member name")
+    if folder not in ("Flds", "Btls", "Chps"):
+        raise NativePatchError("Unsupported archive folder")
+
+    directory = game / folder
+    loose = directory / filename
+    if loose.is_file():
+        return loose.read_bytes(), "loose"
+
+    index_file = directory / (folder + ".idx")
+    archive_file = directory / (folder + ".pak")
+    if not index_file.is_file() or not archive_file.is_file():
+        raise NativePatchError(f"Missing {folder} archive/index or loose {filename}")
+    index = index_file.read_bytes()
+    archive = archive_file.read_bytes()
+    if len(index) < 4:
+        raise NativePatchError("Truncated archive index header")
+    count = struct.unpack_from("<I", index)[0]
+    if count > (len(index) - 4) // 30:
+        raise NativePatchError("Truncated archive index entries")
+
+    found = None
+    seen = set()
+    for entry in range(count):
+        offset = 4 + entry * 30
+        raw_name = index[offset : offset + 22].split(b"\0", 1)[0]
+        try:
+            name = raw_name.decode("ascii")
+        except UnicodeDecodeError as exc:
+            raise NativePatchError("Non-ASCII archive member name") from exc
+        if not name or "/" in name or "\\" in name or name.lower() in seen:
+            raise NativePatchError(f"Invalid or duplicate archive member: {name!r}")
+        seen.add(name.lower())
+        start, end = struct.unpack_from("<II", index, offset + 22)
+        if not (0 <= start <= end < len(archive)):
+            raise NativePatchError(f"Invalid offsets in archive index: {name}")
+        if name.lower() == filename.lower():
+            found = archive[start : end + 1]  # The index stores inclusive ends.
+    if found is None:
+        raise NativePatchError(f"Archive member missing: {folder}/{filename}")
+    return found, "pak"
+
+
+def apply_exact_replacements(
+    original: bytes,
+    replacements: list[tuple[bytes, bytes, str]],
+) -> tuple[bytes, list[dict]]:
+    """Apply validated, equal-width replacements against the unmodified source.
+
+    Reject absent/ambiguous signatures and overlaps. Never cascade replacements
+    by searching output modified by another mapping.
+    """
+    spans = []
+    labels = set()
+    for source, target, label in replacements:
+        if not source or len(source) != len(target) or source == target:
+            raise NativePatchError(f"Invalid length/identity: {label}")
+        if label in labels:
+            raise NativePatchError(f"Duplicate mapping label: {label}")
+        labels.add(label)
+        at = original.find(source)
+        if at < 0:
+            raise NativePatchError(f"Original bytes not found: {label}")
+        if original.find(source, at + 1) >= 0:
+            raise NativePatchError(f"Ambiguous original bytes (multiple matches): {label}")
+        spans.append((at, at + len(source), target, label))
+
+    spans.sort(key=lambda item: item[0])
+    for previous, current in zip(spans, spans[1:]):
+        if previous[1] > current[0]:
+            raise NativePatchError(f"Overlapping mappings: {previous[3]}, {current[3]}")
+
+    changed = bytearray(original)
+    report = []
+    for start, end, target, label in spans:
+        changed[start:end] = target
+        report.append({"label": label, "offset": start, "length": end - start})
+    if len(changed) != len(original):
+        raise NativePatchError("Unexpected output size change")
+    return bytes(changed), report
+
+
+def opening_replacements() -> list[tuple[bytes, bytes, str]]:
+    """Compile active catalogue text and matching speaker/control records."""
+    result = []
+    for korean, english, label in OPENING_STORY_MAP:
+        try:
+            number = int(label.rsplit(" ", 1)[1])
+            speaker = OPENING_SPEAKER_BY_RECORD[number]
+            translated_speaker = OPENING_SPEAKER_NAME_MAP[speaker]
+        except (ValueError, IndexError, KeyError) as exc:
+            raise NativePatchError(f"Unknown opening record: {label}") from exc
+
+        source = (
+            b"/m0[" + speaker.encode("cp949") + b"]/m1/n"
+            + korean.encode("cp949") + b"\0"
+        )
+        translated = (
+            b"/m0" + translated_speaker.encode("ascii") + b"/m1/n"
+            + english.encode("ascii") + b"\0"
+        )
+        if len(translated) > len(source):
+            raise NativePatchError(f"English exceeds opening field capacity: {label}")
+        translated += b"\0" * (len(source) - len(translated))
+        result.append((invert(source), invert(translated), label))
+    return result
+
+
+def engine_replacements() -> list[tuple[bytes, bytes, str]]:
+    """Optional, UNTESTED file equivalents of five existing runtime code changes."""
+    from runtime_name_monitor import IMAGE_CODE_PATCH_MAP
+
+    result = [(old, new, label) for old, (new, label) in IMAGE_CODE_PATCH_MAP.items()]
+    if len(result) != 5:
+        raise NativePatchError("Expected exactly five 1.04a disc-selection patches")
+    return result
+
+
+def build(game: Path, output: Path, *, experimental_engine: bool = False) -> dict:
+    game = game.resolve()
+    output = output.resolve()
+    if output == game or game in output.parents:
+        raise NativePatchError("Output must be outside the game directory")
+    if output.exists():
+        raise NativePatchError(f"Refusing to overwrite an existing output: {output}")
+
+    alpha = verify_alpha(game)
+    opening, origin = read_archive_member(game, "Flds", "0001.flg")
+    baseline = expected_member_digest()
+    if digest(opening) != baseline:
+        raise NativePatchError(
+            f"Unexpected 0001.flg baseline ({origin}); expected {baseline}, got {digest(opening)}"
+        )
+    translated, records = apply_exact_replacements(opening, opening_replacements())
+
+    generated = [(OPENING_MEMBER, translated, digest(opening), records)]
+    if experimental_engine:
+        modified_alpha, engine_records = apply_exact_replacements(alpha, engine_replacements())
+        generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records))
+
+    manifest = {
+        "kind": "research-only-native-opening-prototype",
+        "game_version": "Part 1 official 1.04a",
+        "gameplay_tested": False,
+        "loader_precedence_confirmed": False,
+        "locale_free_confirmed": False,
+        "disc_free_confirmed": False,
+        "experimental_engine": experimental_engine,
+        "member_origin": origin,
+        "generated_files": [
+            {
+                "path": name,
+                "source_sha256": source_hash,
+                "output_sha256": digest(data),
+                "bytes": len(data),
+                "replacement_count": len(changes),
+                "replacements": changes,
+            }
+            for name, data, source_hash, changes in generated
+        ],
+        "warning": (
+            "Do not distribute these files: generated resources include original game content. "
+            "Do not install without a backed-up, isolated test copy of the game."
+        ),
+    }
+
+    # All validation precedes output creation; no game file is ever written.
+    output.mkdir(parents=True, exist_ok=False)
+    for name, data, _, _ in generated:
+        destination = output / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+    (output / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return manifest
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--game-directory", type=Path, required=True)
+    parser.add_argument("--output", type=Path, default=ROOT / "build" / "native-opening")
+    parser.add_argument(
+        "--experimental-engine",
+        action="store_true",
+        help="Also generate an untested static alpha.dll containing five disc-selection changes",
+    )
+    args = parser.parse_args()
+    try:
+        manifest = build(args.game_directory, args.output, experimental_engine=args.experimental_engine)
+    except (NativePatchError, OSError) as exc:
+        parser.exit(2, f"Native patch build failed: {exc}\n")
+    print(json.dumps({
+        "output": str(args.output.resolve()),
+        "files": len(manifest["generated_files"]),
+        "opening_records": manifest["generated_files"][0]["replacement_count"],
+        "gameplay_tested": False,
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

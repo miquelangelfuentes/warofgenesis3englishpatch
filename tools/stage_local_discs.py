@@ -40,6 +40,7 @@ def scan_discs(
         raise DiscStageError("Disc folders must be distinct")
     grouped = defaultdict(list)
     excluded_autorun = []
+    excluded_disc_markers = []
     files_inspected = 0
     for index, root in enumerate(discs):
         if not root.is_dir():
@@ -57,6 +58,7 @@ def scan_discs(
                 # Retain Disc 0 identity only; the engine still needs an
                 # independently verified logical-disc fix for other episodes.
                 if rel.name.upper() != "G3CD_0" or index != 0:
+                    excluded_disc_markers.append({"disc": index, "path": rel.as_posix()})
                     continue
             metadata = {
                 "disc": index,
@@ -76,6 +78,7 @@ def scan_discs(
     collisions = []
     case_equivalent = []
     matches = 0
+    case_variant_duplicates = 0
     for canonical, variants in sorted(grouped.items()):
         variants.sort(key=lambda row: (row["disc"], row["path"]))
         unique = {(row["size"], row["sha256"]) for row in variants}
@@ -105,21 +108,45 @@ def scan_discs(
                     "alternatives": [row["path"] for row in variants[1:]],
                 })
             matches += sum(row["path"] == variants[0]["path"] for row in variants[1:])
+            case_variant_duplicates += sum(
+                row["path"] != variants[0]["path"] for row in variants[1:]
+            )
             selected.append(variants[0])
 
     marker = any(row["path"].upper() == "G3CD_0" and row["disc"] == 0 for row in selected)
+    # These counters are disjoint. case_equivalent_duplicates is the
+    # total number of extra entries *within groups containing case variants*;
+    # it overlaps with identical_duplicates and must never be added to it.
+    total_duplicates_removed = matches + case_variant_duplicates
+    unresolved_entries = sum(len(row["variants"]) for row in collisions)
+    accounted = (
+        len(selected)
+        + total_duplicates_removed
+        + len(excluded_autorun)
+        + len(excluded_disc_markers)
+        + unresolved_entries
+    )
+    if accounted != files_inspected:
+        raise DiscStageError(
+            f"Disc inventory does not reconcile: inspected={files_inspected}, accounted={accounted}"
+        )
     plan = {
         "kind": "user-supplied-disc-content-audit",
         "source_discs": 4,
         "files_inspected": files_inspected,
         "files_selected": len(selected),
         "identical_duplicates": matches,
+        "case_variant_duplicates": case_variant_duplicates,
+        "duplicates_removed_total": total_duplicates_removed,
         "case_equivalent_paths": len(case_equivalent),
+        # Overlapping diagnostic (NOT additive with identical_duplicates).
         "case_equivalent_duplicates": sum(len(row["alternatives"]) for row in case_equivalent),
         "case_equivalences": case_equivalent,
         "conflicting_paths": len(collisions),
         "disc0_marker_present": marker,
         "excluded_autorun": excluded_autorun,
+        "excluded_disc_markers": excluded_disc_markers,
+        "unresolved_collision_entries": unresolved_entries,
         "collisions": collisions,
         "selected": selected,
         "disc_free_verified": False,
@@ -212,11 +239,18 @@ def main() -> None:
         parser.exit(2, f"Disc audit failed: {exc}\n")
     summary_fields = (
         "source_discs", "files_inspected", "files_selected", "identical_duplicates",
-        "case_equivalent_paths", "case_equivalent_duplicates", "conflicting_paths",
+        "case_variant_duplicates", "duplicates_removed_total",
+        "case_equivalent_paths", "case_equivalent_duplicates",
+        "unresolved_collision_entries", "conflicting_paths",
         "disc0_marker_present", "disc_free_verified", "cd_audio_included",
     )
     summary = {key: plan[key] for key in summary_fields}
     summary["excluded_autorun"] = len(plan["excluded_autorun"])
+    summary["excluded_disc_markers"] = len(plan["excluded_disc_markers"])
+    summary["case_equivalent_duplicates_note"] = (
+        "Includes same-case repeats within case-variant groups; not additive to "
+        "identical_duplicates. Use duplicates_removed_total for audit reconciliation."
+    )
     summary["case_equivalences"] = plan["case_equivalences"][:5]
     summary["additional_case_equivalences_omitted"] = max(0, len(plan["case_equivalences"]) - 5)
     summary["collisions"] = plan["collisions"][:20]

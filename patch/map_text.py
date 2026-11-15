@@ -199,3 +199,6 @@ MAP_TEXT_MAP = [
     ("해전2", "Sea2", "Naval Battle 2"),
     ("해전3", "Sea3", "Naval Battle 3"),
 ]
+
+from catalogue_loader import load_group
+MAP_TEXT_MAP = load_group("maps")

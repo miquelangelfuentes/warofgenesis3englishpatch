@@ -1,0 +1,170 @@
+[
+  {
+    "id": "first_battle-d7761a0735b6",
+    "source": "이 동굴이 정말 카디스로  통할까요?",
+    "english": "Does this tunnel lead to Cardis?",
+    "status": "translated",
+    "context": "35",
+    "template": [
+      "이 동굴이 정말 카디스로  통할까요?",
+      null,
+      35
+    ],
+    "translation_index": 1,
+    "baseline_english": "Does this tunnel lead to Cardis?"
+  },
+  {
+    "id": "first_battle-f9088c0ba46e",
+    "source": "그렇지만,정말 으시시 한데요.",
+    "english": "Still, it is really creepy.",
+    "status": "translated",
+    "context": "29",
+    "template": [
+      "그렇지만,정말 으시시 한데요.",
+      null,
+      29
+    ],
+    "translation_index": 1,
+    "baseline_english": "Still, it is really creepy."
+  },
+  {
+    "id": "first_battle-e8e973cf980c",
+    "source": "걱정말고 빨리 움직이기나 해!",
+    "english": "Stop worrying and hurry up!",
+    "status": "translated",
+    "context": "29",
+    "template": [
+      "걱정말고 빨리 움직이기나 해!",
+      null,
+      29
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stop worrying and hurry up!"
+  },
+  {
+    "id": "first_battle-509a4af4be88",
+    "source": "입구를 발견했다!",
+    "english": "Entrance found!",
+    "status": "translated",
+    "context": "17",
+    "template": [
+      "입구를 발견했다!",
+      null,
+      17
+    ],
+    "translation_index": 1,
+    "baseline_english": "Entrance found!"
+  },
+  {
+    "id": "first_battle-0b3950fee903",
+    "source": "자,어서 위로 올라가 왕녀님을 구하도록 한다.",
+    "english": "Now, head up and rescue the princess.",
+    "status": "translated",
+    "context": "44",
+    "template": [
+      "자,어서 위로 올라가 왕녀님을 구하도록 한다.",
+      null,
+      44
+    ],
+    "translation_index": 1,
+    "baseline_english": "Now, head up and rescue the princess."
+  },
+  {
+    "id": "first_battle-9923dde6f118",
+    "source": "카디스 지하 통로",
+    "english": "Cardis Tunnel",
+    "status": "translated",
+    "context": "17",
+    "template": [
+      "카디스 지하 통로",
+      null,
+      17
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis Tunnel"
+  },
+  {
+    "id": "first_battle-028676b49005",
+    "source": "출구의 발견",
+    "english": "Find exit",
+    "status": "translated",
+    "context": "12",
+    "template": [
+      "출구의 발견",
+      null,
+      12
+    ],
+    "translation_index": 1,
+    "baseline_english": "Find exit"
+  },
+  {
+    "id": "first_battle-c7bc94f7fe10",
+    "source": "아군 부대의 전멸",
+    "english": "All allies lost",
+    "status": "translated",
+    "context": "17",
+    "template": [
+      "아군 부대의 전멸",
+      null,
+      17
+    ],
+    "translation_index": 1,
+    "baseline_english": "All allies lost"
+  },
+  {
+    "id": "first_battle-3d357ba71ecf",
+    "source": "이 지역은 아지다하카의 서식지 근방이다.",
+    "english": "This is near an Azi Dahaka habitat.",
+    "status": "translated",
+    "context": "40",
+    "template": [
+      "이 지역은 아지다하카의 서식지 근방이다.",
+      null,
+      40
+    ],
+    "translation_index": 1,
+    "baseline_english": "This is near an Azi Dahaka habitat."
+  },
+  {
+    "id": "first_battle-d4ef92cc7ece",
+    "source": "뭐,나하고 함께 다니면 별 문제는 없겠지만...",
+    "english": "Stay close. We should be safe.",
+    "status": "translated",
+    "context": "44",
+    "template": [
+      "뭐,나하고 함께 다니면 별 문제는 없겠지만...",
+      null,
+      44
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stay close. We should be safe."
+  },
+  {
+    "id": "first_battle-bfbef6986369",
+    "source": "이녀석들 얌전히 있거라.",
+    "english": "Behave yourselves!",
+    "status": "translated",
+    "context": "24",
+    "template": [
+      "이녀석들 얌전히 있거라.",
+      null,
+      24
+    ],
+    "translation_index": 1,
+    "baseline_english": "Behave yourselves!"
+  },
+  {
+    "id": "first_battle-9821e1fea806",
+    "source": "꾸꾸...",
+    "english": "Kuku...",
+    "status": "translated",
+    "context": "8",
+    "template": [
+      "꾸꾸...",
+      null,
+      8
+    ],
+    "translation_index": 1,
+    "baseline_english": "Kuku..."
+  }
+]

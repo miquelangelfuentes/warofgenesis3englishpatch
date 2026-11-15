@@ -1,0 +1,37 @@
+name: Checkpoint review
+description: Report a translation error or record a successful gameplay check.
+title: "[Checkpoint] "
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Checkpoint commit
+      description: Copy revision from CHECKPOINT.json in the downloaded patch.
+    validations:
+      required: true
+  - type: input
+    id: scene
+    attributes:
+      label: Scene and reproduction steps
+      description: Episode, location, characters, and actions needed to reproduce.
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Untranslated Korean
+        - Wrong translation or spelling
+        - Text overflow or broken formatting
+        - Crash or gameplay problem
+        - Passed gameplay check
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observed result and screenshots
+      description: Include expected text if known; attach screenshots here. Do not upload game binaries.
+    validations:
+      required: true

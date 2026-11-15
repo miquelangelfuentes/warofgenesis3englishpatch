@@ -1,0 +1,16 @@
+[
+  {
+    "id": "menu_fragments-f68624b74935",
+    "source": "eld를 획득하였습니다.",
+    "english": " Eld obtained.",
+    "status": "translated",
+    "context": "Eld obtained message",
+    "template": [
+      "eld를 획득하였습니다.",
+      null,
+      "Eld obtained message"
+    ],
+    "translation_index": 1,
+    "baseline_english": " Eld obtained."
+  }
+]

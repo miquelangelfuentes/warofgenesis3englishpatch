@@ -1,0 +1,2172 @@
+[
+  {
+    "id": "menu-fa057dc390f5",
+    "source": "전투 시스템 메뉴",
+    "english": "Battle Menu",
+    "status": "translated",
+    "context": "Battle menu title",
+    "template": [
+      "전투 시스템 메뉴",
+      null,
+      "Battle menu title"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Battle Menu"
+  },
+  {
+    "id": "menu-d0223fa89357",
+    "source": "옵션 메뉴",
+    "english": "Options",
+    "status": "translated",
+    "context": "Options title",
+    "template": [
+      "옵션 메뉴",
+      null,
+      "Options title"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Options"
+  },
+  {
+    "id": "menu-c732acf2503d",
+    "source": "게임 종료",
+    "english": "Quit Game",
+    "status": "translated",
+    "context": "Quit game",
+    "template": [
+      "게임 종료",
+      null,
+      "Quit game"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Quit Game"
+  },
+  {
+    "id": "menu-02e68300941a",
+    "source": "게임을 종료하시겠습니까?",
+    "english": "Quit the game?",
+    "status": "translated",
+    "context": "Quit game prompt",
+    "template": [
+      "게임을 종료하시겠습니까?",
+      null,
+      "Quit game prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Quit the game?"
+  },
+  {
+    "id": "menu-529467c46e6d",
+    "source": "전투 처음부터",
+    "english": "Restart",
+    "status": "translated",
+    "context": "Restart battle",
+    "template": [
+      "전투 처음부터",
+      null,
+      "Restart battle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Restart"
+  },
+  {
+    "id": "menu-6a5dae126352",
+    "source": "전투 다시 시작",
+    "english": "Restart",
+    "status": "translated",
+    "context": "Restart battle prompt title",
+    "template": [
+      "전투 다시 시작",
+      null,
+      "Restart battle prompt title"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Restart"
+  },
+  {
+    "id": "menu-1e83f250455e",
+    "source": "전투를 다시 시작하시겠습니까?",
+    "english": "Restart this battle?",
+    "status": "translated",
+    "context": "Restart battle prompt",
+    "template": [
+      "전투를 다시 시작하시겠습니까?",
+      null,
+      "Restart battle prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Restart this battle?"
+  },
+  {
+    "id": "menu-9c21052410aa",
+    "source": "전투 종료",
+    "english": "End",
+    "status": "translated",
+    "context": "End battle",
+    "template": [
+      "전투 종료",
+      null,
+      "End battle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "End"
+  },
+  {
+    "id": "menu-0a3c0919f621",
+    "source": "전투를 종료하시겠습니까?",
+    "english": "End this battle?",
+    "status": "translated",
+    "context": "End battle prompt",
+    "template": [
+      "전투를 종료하시겠습니까?",
+      null,
+      "End battle prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "End this battle?"
+  },
+  {
+    "id": "menu-5237f5b28cb9",
+    "source": "전투목표",
+    "english": "Goals",
+    "status": "translated",
+    "context": "Battle objectives",
+    "template": [
+      "전투목표",
+      null,
+      "Battle objectives"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Goals"
+  },
+  {
+    "id": "menu-8e794f0a3217",
+    "source": "퀵 세이브",
+    "english": "Q.Save",
+    "status": "translated",
+    "context": "Quick save",
+    "template": [
+      "퀵 세이브",
+      null,
+      "Quick save"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Q.Save"
+  },
+  {
+    "id": "menu-e1cb0347ec48",
+    "source": "퀵 로드",
+    "english": "Q.Load",
+    "status": "translated",
+    "context": "Quick load",
+    "template": [
+      "퀵 로드",
+      null,
+      "Quick load"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Q.Load"
+  },
+  {
+    "id": "menu-3cbb6eb61da3",
+    "source": "로드",
+    "english": "Load",
+    "status": "translated",
+    "context": "Load",
+    "template": [
+      "로드",
+      null,
+      "Load"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Load"
+  },
+  {
+    "id": "menu-d550090615eb",
+    "source": "로드를 하면 전투가 종료됩니다. 지금 로드하시겠습니까?",
+    "english": "Loading ends the battle. Load now?",
+    "status": "translated",
+    "context": "Load warning",
+    "template": [
+      "로드를 하면 전투가 종료됩니다. 지금 로드하시겠습니까?",
+      null,
+      "Load warning"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Loading ends the battle. Load now?"
+  },
+  {
+    "id": "menu-e83fdb9afe6e",
+    "source": "세이브",
+    "english": "Save",
+    "status": "translated",
+    "context": "Save",
+    "template": [
+      "세이브",
+      null,
+      "Save"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Save"
+  },
+  {
+    "id": "menu-7cc092143c03",
+    "source": "세이브되었습니다.",
+    "english": "Game saved.",
+    "status": "translated",
+    "context": "Save confirmation",
+    "template": [
+      "세이브되었습니다.",
+      null,
+      "Save confirmation"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Game saved."
+  },
+  {
+    "id": "menu-fb8cc3f662ae",
+    "source": "옵션",
+    "english": "Opts",
+    "status": "translated",
+    "context": "Options",
+    "template": [
+      "옵션",
+      null,
+      "Options"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Opts"
+  },
+  {
+    "id": "menu-85c744191b57",
+    "source": "배경음악 볼륨",
+    "english": "BGM Volume",
+    "status": "translated",
+    "context": "BGM volume",
+    "template": [
+      "배경음악 볼륨",
+      null,
+      "BGM volume"
+    ],
+    "translation_index": 1,
+    "baseline_english": "BGM Volume"
+  },
+  {
+    "id": "menu-50f5c4a10c27",
+    "source": "효과음 볼륨",
+    "english": "SFX Volume",
+    "status": "translated",
+    "context": "SFX volume",
+    "template": [
+      "효과음 볼륨",
+      null,
+      "SFX volume"
+    ],
+    "translation_index": 1,
+    "baseline_english": "SFX Volume"
+  },
+  {
+    "id": "menu-939fe36ec0be",
+    "source": "보이스 볼륨",
+    "english": "Voice Vol.",
+    "status": "translated",
+    "context": "Voice volume",
+    "template": [
+      "보이스 볼륨",
+      null,
+      "Voice volume"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Voice Vol."
+  },
+  {
+    "id": "menu-da5189521fb4",
+    "source": "배경음악",
+    "english": "BGM",
+    "status": "translated",
+    "context": "Background music",
+    "template": [
+      "배경음악",
+      null,
+      "Background music"
+    ],
+    "translation_index": 1,
+    "baseline_english": "BGM"
+  },
+  {
+    "id": "menu-01f9465d42dc",
+    "source": "승리 조건",
+    "english": "Victory",
+    "status": "translated",
+    "context": "Victory conditions",
+    "template": [
+      "승리 조건",
+      null,
+      "Victory conditions"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Victory"
+  },
+  {
+    "id": "menu-0f3603736e7d",
+    "source": "패배 조건",
+    "english": "Defeat",
+    "status": "translated",
+    "context": "Defeat conditions",
+    "template": [
+      "패배 조건",
+      null,
+      "Defeat conditions"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Defeat"
+  },
+  {
+    "id": "menu-decbe2fddabd",
+    "source": "턴종료",
+    "english": "End",
+    "status": "translated",
+    "context": "End turn",
+    "template": [
+      "턴종료",
+      null,
+      "End turn"
+    ],
+    "translation_index": 1,
+    "baseline_english": "End"
+  },
+  {
+    "id": "menu-5c74a1734d09",
+    "source": "교  환",
+    "english": "Trade",
+    "status": "translated",
+    "context": "Trade",
+    "template": [
+      "교  환",
+      null,
+      "Trade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Trade"
+  },
+  {
+    "id": "menu-d3620b2b47a8",
+    "source": "진  입",
+    "english": "Enter",
+    "status": "translated",
+    "context": "Enter",
+    "template": [
+      "진  입",
+      null,
+      "Enter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enter"
+  },
+  {
+    "id": "menu-b5cee63360b4",
+    "source": "이  동",
+    "english": "Move",
+    "status": "translated",
+    "context": "Move",
+    "template": [
+      "이  동",
+      null,
+      "Move"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Move"
+  },
+  {
+    "id": "menu-89a68484cb7c",
+    "source": "휴  식",
+    "english": "Rest",
+    "status": "translated",
+    "context": "Rest",
+    "template": [
+      "휴  식",
+      null,
+      "Rest"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rest"
+  },
+  {
+    "id": "menu-76581e3d80cd",
+    "source": "완전방어",
+    "english": "F.Guard",
+    "status": "translated",
+    "context": "Full guard",
+    "template": [
+      "완전방어",
+      null,
+      "Full guard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "F.Guard"
+  },
+  {
+    "id": "menu-059e62cce39b",
+    "source": "역  습",
+    "english": "Retal.",
+    "status": "translated",
+    "context": "Counterattack",
+    "template": [
+      "역  습",
+      null,
+      "Counterattack"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Retal."
+  },
+  {
+    "id": "menu-35b26819ee43",
+    "source": "반  격",
+    "english": "Parry",
+    "status": "translated",
+    "context": "Riposte",
+    "template": [
+      "반  격",
+      null,
+      "Riposte"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Parry"
+  },
+  {
+    "id": "menu-cfda638920b2",
+    "source": "회  피",
+    "english": "Evade",
+    "status": "translated",
+    "context": "Evade",
+    "template": [
+      "회  피",
+      null,
+      "Evade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Evade"
+  },
+  {
+    "id": "menu-d94e8d34004b",
+    "source": "방  어",
+    "english": "Guard",
+    "status": "translated",
+    "context": "Guard",
+    "template": [
+      "방  어",
+      null,
+      "Guard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Guard"
+  },
+  {
+    "id": "menu-e70fdf6d2dc5",
+    "source": "상  태",
+    "english": "Status",
+    "status": "translated",
+    "context": "Status",
+    "template": [
+      "상  태",
+      null,
+      "Status"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Status"
+  },
+  {
+    "id": "menu-0c5ac7ed9803",
+    "source": "아이템",
+    "english": "Item",
+    "status": "translated",
+    "context": "Item",
+    "template": [
+      "아이템",
+      null,
+      "Item"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Item"
+  },
+  {
+    "id": "menu-a659211bc6cf",
+    "source": "어빌리티",
+    "english": "Ability",
+    "status": "translated",
+    "context": "Ability",
+    "template": [
+      "어빌리티",
+      null,
+      "Ability"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ability"
+  },
+  {
+    "id": "menu-9cc210a086b8",
+    "source": "해제",
+    "english": "Off",
+    "status": "translated",
+    "context": "Remove",
+    "template": [
+      "해제",
+      null,
+      "Remove"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Off"
+  },
+  {
+    "id": "menu-ee9a276c8dff",
+    "source": "전직",
+    "english": "Job",
+    "status": "translated",
+    "context": "Change class",
+    "template": [
+      "전직",
+      null,
+      "Change class"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Job"
+  },
+  {
+    "id": "menu-98c1a262ce42",
+    "source": "챕터 다시 시작",
+    "english": "Restart Ch.",
+    "status": "translated",
+    "context": "Restart chapter",
+    "template": [
+      "챕터 다시 시작",
+      null,
+      "Restart chapter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Restart Ch."
+  },
+  {
+    "id": "menu-57791b767593",
+    "source": "챕터를 다시 시작하시겠습니까?",
+    "english": "Restart this chapter?",
+    "status": "translated",
+    "context": "Restart chapter prompt",
+    "template": [
+      "챕터를 다시 시작하시겠습니까?",
+      null,
+      "Restart chapter prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Restart this chapter?"
+  },
+  {
+    "id": "menu-c610ed1e5b23",
+    "source": "챕터 처음부터",
+    "english": "Chapter Start",
+    "status": "translated",
+    "context": "Chapter start",
+    "template": [
+      "챕터 처음부터",
+      null,
+      "Chapter start"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Chapter Start"
+  },
+  {
+    "id": "menu-5a46ec9cc8fb",
+    "source": "용병 정보",
+    "english": "Merc Info",
+    "status": "translated",
+    "context": "Mercenary information",
+    "template": [
+      "용병 정보",
+      null,
+      "Mercenary information"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Info"
+  },
+  {
+    "id": "menu-e8fdfe786520",
+    "source": "소지금액",
+    "english": "Funds",
+    "status": "translated",
+    "context": "Current funds",
+    "template": [
+      "소지금액",
+      null,
+      "Current funds"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Funds"
+  },
+  {
+    "id": "menu-4cdf754c52e1",
+    "source": "다음단계",
+    "english": "Next",
+    "status": "translated",
+    "context": "Next step",
+    "template": [
+      "다음단계",
+      null,
+      "Next step"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Next"
+  },
+  {
+    "id": "menu-1b735f566f2a",
+    "source": "이전단계",
+    "english": "Back",
+    "status": "translated",
+    "context": "Previous step",
+    "template": [
+      "이전단계",
+      null,
+      "Previous step"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Back"
+  },
+  {
+    "id": "menu-628c632f3a8b",
+    "source": "본  부",
+    "english": "HQ",
+    "status": "translated",
+    "context": "Headquarters",
+    "template": [
+      "본  부",
+      null,
+      "Headquarters"
+    ],
+    "translation_index": 1,
+    "baseline_english": "HQ"
+  },
+  {
+    "id": "menu-9312092b11b4",
+    "source": "메인 메뉴",
+    "english": "Main Menu",
+    "status": "translated",
+    "context": "Main menu",
+    "template": [
+      "메인 메뉴",
+      null,
+      "Main menu"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Main Menu"
+  },
+  {
+    "id": "menu-ab0405bfdeeb",
+    "source": "주요임무",
+    "english": "Mission",
+    "status": "translated",
+    "context": "Main mission",
+    "template": [
+      "주요임무",
+      null,
+      "Main mission"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mission"
+  },
+  {
+    "id": "menu-44829aa4177d",
+    "source": "신뢰도",
+    "english": "Trust",
+    "status": "translated",
+    "context": "Trust",
+    "template": [
+      "신뢰도",
+      null,
+      "Trust"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Trust"
+  },
+  {
+    "id": "menu-ac44be3e1075",
+    "source": "이  름",
+    "english": "Name",
+    "status": "translated",
+    "context": "Name",
+    "template": [
+      "이  름",
+      null,
+      "Name"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Name"
+  },
+  {
+    "id": "menu-af09050200b8",
+    "source": "판  매",
+    "english": "Sell",
+    "status": "translated",
+    "context": "Sell",
+    "template": [
+      "판  매",
+      null,
+      "Sell"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sell"
+  },
+  {
+    "id": "menu-71d88589bd86",
+    "source": "구  입",
+    "english": "Buy",
+    "status": "translated",
+    "context": "Buy",
+    "template": [
+      "구  입",
+      null,
+      "Buy"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Buy"
+  },
+  {
+    "id": "menu-6e2927b65cbc",
+    "source": "결   정",
+    "english": "Confirm",
+    "status": "translated",
+    "context": "Confirm",
+    "template": [
+      "결   정",
+      null,
+      "Confirm"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Confirm"
+  },
+  {
+    "id": "menu-8966932c43a9",
+    "source": "아이템 획득",
+    "english": "Item Found",
+    "status": "translated",
+    "context": "Item obtained title",
+    "template": [
+      "아이템 획득",
+      null,
+      "Item obtained title"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Item Found"
+  },
+  {
+    "id": "menu-fd6e1f88a3fc",
+    "source": "eld 획득",
+    "english": "Got Eld",
+    "status": "translated",
+    "context": "Eld obtained title",
+    "template": [
+      "eld 획득",
+      null,
+      "Eld obtained title"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Got Eld"
+  },
+  {
+    "id": "menu-983b0fd5e7b8",
+    "source": "획득",
+    "english": "Got",
+    "status": "translated",
+    "context": "Obtained",
+    "template": [
+      "획득",
+      null,
+      "Obtained"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Got"
+  },
+  {
+    "id": "menu-0d965c8b5ee1",
+    "source": "이동",
+    "english": "Move",
+    "status": "translated",
+    "context": "World move",
+    "template": [
+      "이동",
+      null,
+      "World move"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Move"
+  },
+  {
+    "id": "menu-0278afdd2e20",
+    "source": "진입",
+    "english": "Go",
+    "status": "translated",
+    "context": "World enter",
+    "template": [
+      "진입",
+      null,
+      "World enter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Go"
+  },
+  {
+    "id": "menu-e54ddc1c55fd",
+    "source": "상점",
+    "english": "Shop",
+    "status": "translated",
+    "context": "World shop",
+    "template": [
+      "상점",
+      null,
+      "World shop"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shop"
+  },
+  {
+    "id": "menu-6d24ed84f5cf",
+    "source": "고용",
+    "english": "Hire",
+    "status": "translated",
+    "context": "World hire",
+    "template": [
+      "고용",
+      null,
+      "World hire"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hire"
+  },
+  {
+    "id": "menu-bbd61fe3e8d3",
+    "source": "무기상점",
+    "english": "Weapons",
+    "status": "translated",
+    "context": "Weapon shop",
+    "template": [
+      "무기상점",
+      null,
+      "Weapon shop"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Weapons"
+  },
+  {
+    "id": "menu-346e585869dd",
+    "source": "아이템상점",
+    "english": "Item Shop",
+    "status": "translated",
+    "context": "Item shop",
+    "template": [
+      "아이템상점",
+      null,
+      "Item shop"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Item Shop"
+  },
+  {
+    "id": "menu-657c71a45eb9",
+    "source": "용병 길드 1",
+    "english": "Merc Guild",
+    "status": "translated",
+    "context": "Mercenary guild",
+    "template": [
+      "용병 길드 1",
+      null,
+      "Mercenary guild"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Guild"
+  },
+  {
+    "id": "menu-5f2c02ea1dde",
+    "source": "용병 길드 2",
+    "english": "Merc Guild",
+    "status": "translated",
+    "context": "Mercenary guild 2",
+    "template": [
+      "용병 길드 2",
+      null,
+      "Mercenary guild 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Guild"
+  },
+  {
+    "id": "menu-2e51d1dbc6db",
+    "source": "주점",
+    "english": "Inn",
+    "status": "translated",
+    "context": "Inn",
+    "template": [
+      "주점",
+      null,
+      "Inn"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Inn"
+  },
+  {
+    "id": "menu-e390a2ca7b20",
+    "source": "카디스요새",
+    "english": "Cardis",
+    "status": "translated",
+    "context": "Cardis Fortress",
+    "template": [
+      "카디스요새",
+      null,
+      "Cardis Fortress"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis"
+  },
+  {
+    "id": "menu-d9910fb7da38",
+    "source": "레오카디오",
+    "english": "Leocadio",
+    "status": "translated",
+    "context": "Leocadio",
+    "template": [
+      "레오카디오",
+      null,
+      "Leocadio"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Leocadio"
+  },
+  {
+    "id": "menu-71f18a13ea75",
+    "source": "우다네나",
+    "english": "Udanena",
+    "status": "translated",
+    "context": "Udanena",
+    "template": [
+      "우다네나",
+      null,
+      "Udanena"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Udanena"
+  },
+  {
+    "id": "menu-d585cf9f7fc2",
+    "source": "시반슈미터본부",
+    "english": "Shiban HQ",
+    "status": "translated",
+    "context": "Shiban Schmitter headquarters",
+    "template": [
+      "시반슈미터본부",
+      null,
+      "Shiban Schmitter headquarters"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban HQ"
+  },
+  {
+    "id": "menu-a40a08c4b80e",
+    "source": "시반 포트리스",
+    "english": "Shiban Fort",
+    "status": "translated",
+    "context": "Shiban Fortress",
+    "template": [
+      "시반 포트리스",
+      null,
+      "Shiban Fortress"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban Fort"
+  },
+  {
+    "id": "menu-84e5a4034a13",
+    "source": "카로리니",
+    "english": "Karorini",
+    "status": "translated",
+    "context": "Karorini",
+    "template": [
+      "카로리니",
+      null,
+      "Karorini"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Karorini"
+  },
+  {
+    "id": "menu-cd6d3599c1c2",
+    "source": "브로난디",
+    "english": "Bronandi",
+    "status": "translated",
+    "context": "Bronandi",
+    "template": [
+      "브로난디",
+      null,
+      "Bronandi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bronandi"
+  },
+  {
+    "id": "menu-cd7cffe80693",
+    "source": "시반슈미터",
+    "english": "Shiban",
+    "status": "translated",
+    "context": "Shiban Schmitter",
+    "template": [
+      "시반슈미터",
+      null,
+      "Shiban Schmitter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban"
+  },
+  {
+    "id": "menu-039115b63ac3",
+    "source": "사막 레인저",
+    "english": "Ranger",
+    "status": "translated",
+    "context": "Desert Ranger",
+    "template": [
+      "사막 레인저",
+      null,
+      "Desert Ranger"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ranger"
+  },
+  {
+    "id": "menu-04dc70cac780",
+    "source": "다마스커스",
+    "english": "Damascus",
+    "status": "translated",
+    "context": "Damascus",
+    "template": [
+      "다마스커스",
+      null,
+      "Damascus"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Damascus"
+  },
+  {
+    "id": "menu-6624a09558dc",
+    "source": "스피드 슈즈",
+    "english": "Speed Shoes",
+    "status": "translated",
+    "context": "Speed Shoes",
+    "template": [
+      "스피드 슈즈",
+      null,
+      "Speed Shoes"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Speed Shoes"
+  },
+  {
+    "id": "menu-6fc0a3567b63",
+    "source": "슈미터 장비",
+    "english": "Equip Sword",
+    "status": "translated",
+    "context": "Equip Schmitter",
+    "template": [
+      "슈미터 장비",
+      null,
+      "Equip Schmitter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Equip Sword"
+  },
+  {
+    "id": "menu-cd70d66bc383",
+    "source": "쌍검술",
+    "english": "Dual",
+    "status": "translated",
+    "context": "Dual wield",
+    "template": [
+      "쌍검술",
+      null,
+      "Dual wield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dual"
+  },
+  {
+    "id": "menu-ef2f44670271",
+    "source": "아지다하카탑승",
+    "english": "Azi Dahaka",
+    "status": "translated",
+    "context": "Ride Azi Dahaka",
+    "template": [
+      "아지다하카탑승",
+      null,
+      "Ride Azi Dahaka"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Azi Dahaka"
+  },
+  {
+    "id": "menu-6672b6062734",
+    "source": "없음",
+    "english": "None",
+    "status": "translated",
+    "context": "None",
+    "template": [
+      "없음",
+      null,
+      "None"
+    ],
+    "translation_index": 1,
+    "baseline_english": "None"
+  },
+  {
+    "id": "menu-70e5c3c628fc",
+    "source": "%s 어빌리티 획득",
+    "english": "%s Ability",
+    "status": "translated",
+    "context": "Ability obtained title",
+    "template": [
+      "%s 어빌리티 획득",
+      null,
+      "Ability obtained title"
+    ],
+    "translation_index": 1,
+    "baseline_english": "%s Ability"
+  },
+  {
+    "id": "menu-e6c3b56d6ca9",
+    "source": "%s 1개를 획득하였습니다.",
+    "english": "%s obtained.",
+    "status": "translated",
+    "context": "Item obtained message",
+    "template": [
+      "%s 1개를 획득하였습니다.",
+      null,
+      "Item obtained message"
+    ],
+    "translation_index": 1,
+    "baseline_english": "%s obtained."
+  },
+  {
+    "id": "menu-f9c9074825ef",
+    "source": "%deld를 획득하였습니다.",
+    "english": "%d Eld obtained.",
+    "status": "translated",
+    "context": "Eld obtained formatted message",
+    "template": [
+      "%deld를 획득하였습니다.",
+      null,
+      "Eld obtained formatted message"
+    ],
+    "translation_index": 1,
+    "baseline_english": "%d Eld obtained."
+  },
+  {
+    "id": "menu-c4dbf3452631",
+    "source": "군단명령",
+    "english": "Commands",
+    "status": "translated",
+    "context": "Legion command menu",
+    "template": [
+      "군단명령",
+      null,
+      "Legion command menu"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Commands"
+  },
+  {
+    "id": "menu-d5bd3e92eead",
+    "source": "풍지박산",
+    "english": "Disband",
+    "status": "translated",
+    "context": "Legion disband",
+    "template": [
+      "풍지박산",
+      null,
+      "Legion disband"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Disband"
+  },
+  {
+    "id": "menu-ad98d5f5dcb8",
+    "source": "경천동지",
+    "english": "Quake",
+    "status": "translated",
+    "context": "Legion quake command",
+    "template": [
+      "경천동지",
+      null,
+      "Legion quake command"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Quake"
+  },
+  {
+    "id": "menu-0adab2d0c5ea",
+    "source": "질풍노도",
+    "english": "Charge",
+    "status": "translated",
+    "context": "Legion charge command",
+    "template": [
+      "질풍노도",
+      null,
+      "Legion charge command"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Charge"
+  },
+  {
+    "id": "menu-2464e5e135fb",
+    "source": "전광석화",
+    "english": "Blitz",
+    "status": "translated",
+    "context": "Legion blitz command",
+    "template": [
+      "전광석화",
+      null,
+      "Legion blitz command"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Blitz"
+  },
+  {
+    "id": "menu-3fdb679e2a75",
+    "source": "방약무인",
+    "english": "Rampage",
+    "status": "translated",
+    "context": "Legion rampage command",
+    "template": [
+      "방약무인",
+      null,
+      "Legion rampage command"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rampage"
+  },
+  {
+    "id": "menu-202e75688588",
+    "source": "유유자적",
+    "english": "Skirmish",
+    "status": "translated",
+    "context": "Legion skirmish command",
+    "template": [
+      "유유자적",
+      null,
+      "Legion skirmish command"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Skirmish"
+  },
+  {
+    "id": "menu-b48ca2097ec1",
+    "source": "풍림화산",
+    "english": "Tactics",
+    "status": "translated",
+    "context": "Legion tactics command",
+    "template": [
+      "풍림화산",
+      null,
+      "Legion tactics command"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tactics"
+  },
+  {
+    "id": "menu-a73068c0e898",
+    "source": "직업을 바꾸면 현재 경험치가 없어지고, 장비하고 있던 아이템이 해제될 수도 있습니다. 직업을 /c6%s/c0(으)로 바꾸시겠습니까?",
+    "english": "Changing class removes current EXP and may unequip items. Change to /c6%s/c0?",
+    "status": "translated",
+    "context": "Class change warning",
+    "template": [
+      "직업을 바꾸면 현재 경험치가 없어지고, 장비하고 있던 아이템이 해제될 수도 있습니다. 직업을 /c6%s/c0(으)로 바꾸시겠습니까?",
+      null,
+      "Class change warning"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Changing class removes current EXP and may unequip items. Change to /c6%s/c0?"
+  },
+  {
+    "id": "menu-209ecab3adf8",
+    "source": "출전할 캐릭터를 선택하세요.",
+    "english": "Select characters.",
+    "status": "translated",
+    "context": "Deployment prompt",
+    "template": [
+      "출전할 캐릭터를 선택하세요.",
+      null,
+      "Deployment prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Select characters."
+  },
+  {
+    "id": "menu-44fe9a60278f",
+    "source": "배치 종료",
+    "english": "Finish",
+    "status": "translated",
+    "context": "Finish deployment",
+    "template": [
+      "배치 종료",
+      null,
+      "Finish deployment"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Finish"
+  },
+  {
+    "id": "menu-41acc33f6948",
+    "source": "자동 배치",
+    "english": "Auto",
+    "status": "translated",
+    "context": "Automatic deployment",
+    "template": [
+      "자동 배치",
+      null,
+      "Automatic deployment"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Auto"
+  },
+  {
+    "id": "menu-593b9a2e83c6",
+    "source": "탑승 금지",
+    "english": "No Mount",
+    "status": "translated",
+    "context": "Forbid mounts",
+    "template": [
+      "탑승 금지",
+      null,
+      "Forbid mounts"
+    ],
+    "translation_index": 1,
+    "baseline_english": "No Mount"
+  },
+  {
+    "id": "menu-8b7c214bca73",
+    "source": "마장기 금지",
+    "english": "No Mecha",
+    "status": "translated",
+    "context": "Forbid mecha",
+    "template": [
+      "마장기 금지",
+      null,
+      "Forbid mecha"
+    ],
+    "translation_index": 1,
+    "baseline_english": "No Mecha"
+  },
+  {
+    "id": "menu-2f38dd36cc3f",
+    "source": "용병 금지",
+    "english": "No Mercs",
+    "status": "translated",
+    "context": "Forbid mercenaries",
+    "template": [
+      "용병 금지",
+      null,
+      "Forbid mercenaries"
+    ],
+    "translation_index": 1,
+    "baseline_english": "No Mercs"
+  },
+  {
+    "id": "menu-8af4ae49abcf",
+    "source": "위치 이동",
+    "english": "Move Pos.",
+    "status": "translated",
+    "context": "Move deployment position",
+    "template": [
+      "위치 이동",
+      null,
+      "Move deployment position"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Move Pos."
+  },
+  {
+    "id": "menu-502df7a283a0",
+    "source": "탑승 취소",
+    "english": "Dismount",
+    "status": "translated",
+    "context": "Cancel mount",
+    "template": [
+      "탑승 취소",
+      null,
+      "Cancel mount"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dismount"
+  },
+  {
+    "id": "menu-d05b1fe39986",
+    "source": "탑승",
+    "english": "Ride",
+    "status": "translated",
+    "context": "Mount",
+    "template": [
+      "탑승",
+      null,
+      "Mount"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ride"
+  },
+  {
+    "id": "menu-37b5a235ce01",
+    "source": "마장기 탑승 취소",
+    "english": "Leave Mecha",
+    "status": "translated",
+    "context": "Cancel mecha boarding",
+    "template": [
+      "마장기 탑승 취소",
+      null,
+      "Cancel mecha boarding"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Leave Mecha"
+  },
+  {
+    "id": "menu-c63761a15095",
+    "source": "마장기 탑승",
+    "english": "Board Mecha",
+    "status": "translated",
+    "context": "Board mecha",
+    "template": [
+      "마장기 탑승",
+      null,
+      "Board mecha"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Board Mecha"
+  },
+  {
+    "id": "menu-7eb9c634907e",
+    "source": "용병 배치 취소",
+    "english": "Remove Merc",
+    "status": "translated",
+    "context": "Cancel mercenary placement",
+    "template": [
+      "용병 배치 취소",
+      null,
+      "Cancel mercenary placement"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Remove Merc"
+  },
+  {
+    "id": "menu-bdbc31f09340",
+    "source": "용병 배치",
+    "english": "Set Merc",
+    "status": "translated",
+    "context": "Place mercenary",
+    "template": [
+      "용병 배치",
+      null,
+      "Place mercenary"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Set Merc"
+  },
+  {
+    "id": "menu-9e0791ae18df",
+    "source": "출전 취소",
+    "english": "Withdraw",
+    "status": "translated",
+    "context": "Cancel deployment",
+    "template": [
+      "출전 취소",
+      null,
+      "Cancel deployment"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Withdraw"
+  },
+  {
+    "id": "menu-6e72366de871",
+    "source": "출전",
+    "english": "Go",
+    "status": "translated",
+    "context": "Deploy",
+    "template": [
+      "출전",
+      null,
+      "Deploy"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Go"
+  },
+  {
+    "id": "menu-2e7a19cc3df9",
+    "source": "배치할 용병을 선택하세요.",
+    "english": "Select a mercenary.",
+    "status": "translated",
+    "context": "Select mercenary prompt",
+    "template": [
+      "배치할 용병을 선택하세요.",
+      null,
+      "Select mercenary prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Select a mercenary."
+  },
+  {
+    "id": "menu-55543ff1a95b",
+    "source": "배치할 위치를 선택하세요.",
+    "english": "Select a position.",
+    "status": "translated",
+    "context": "Select position prompt",
+    "template": [
+      "배치할 위치를 선택하세요.",
+      null,
+      "Select position prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Select a position."
+  },
+  {
+    "id": "menu-d7c0ef9b784b",
+    "source": "현재 %s 탑승중.",
+    "english": "Riding %s.",
+    "status": "translated",
+    "context": "Current mount",
+    "template": [
+      "현재 %s 탑승중.",
+      null,
+      "Current mount"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Riding %s."
+  },
+  {
+    "id": "menu-a962e787d475",
+    "source": "탑승물을 선택하세요.",
+    "english": "Select a mount.",
+    "status": "translated",
+    "context": "Select mount prompt",
+    "template": [
+      "탑승물을 선택하세요.",
+      null,
+      "Select mount prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Select a mount."
+  },
+  {
+    "id": "menu-eb0715165fdc",
+    "source": "바  다",
+    "english": "Sea",
+    "status": "translated",
+    "context": "Sea terrain",
+    "template": [
+      "바  다",
+      null,
+      "Sea terrain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea"
+  },
+  {
+    "id": "menu-913d6f0d7dc1",
+    "source": "극  지",
+    "english": "Arctic",
+    "status": "translated",
+    "context": "Arctic terrain",
+    "template": [
+      "극  지",
+      null,
+      "Arctic terrain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Arctic"
+  },
+  {
+    "id": "menu-210d5295e676",
+    "source": "산  지",
+    "english": "Mount.",
+    "status": "translated",
+    "context": "Mountain terrain",
+    "template": [
+      "산  지",
+      null,
+      "Mountain terrain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mount."
+  },
+  {
+    "id": "menu-0ea8d83ff121",
+    "source": "동  굴",
+    "english": "Cave",
+    "status": "translated",
+    "context": "Cave terrain",
+    "template": [
+      "동  굴",
+      null,
+      "Cave terrain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cave"
+  },
+  {
+    "id": "menu-368a61515d4e",
+    "source": "정  글",
+    "english": "Jungle",
+    "status": "translated",
+    "context": "Jungle terrain",
+    "template": [
+      "정  글",
+      null,
+      "Jungle terrain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jungle"
+  },
+  {
+    "id": "menu-37acf09b4543",
+    "source": "사  막",
+    "english": "Desert",
+    "status": "translated",
+    "context": "Desert terrain",
+    "template": [
+      "사  막",
+      null,
+      "Desert terrain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Desert"
+  },
+  {
+    "id": "menu-004607cc54ac",
+    "source": "평  지",
+    "english": "Plains",
+    "status": "translated",
+    "context": "Plains terrain",
+    "template": [
+      "평  지",
+      null,
+      "Plains terrain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Plains"
+  },
+  {
+    "id": "menu-43ba62ae1f77",
+    "source": "연대표",
+    "english": "Chron.",
+    "status": "translated",
+    "context": "Timeline",
+    "template": [
+      "연대표",
+      null,
+      "Timeline"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Chron."
+  },
+  {
+    "id": "menu-6230409f249b",
+    "source": "아포칼립스",
+    "english": "Apocalypse",
+    "status": "translated",
+    "context": "Apocalypse episode",
+    "template": [
+      "아포칼립스",
+      null,
+      "Apocalypse episode"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Apocalypse"
+  },
+  {
+    "id": "menu-6ec715c1f532",
+    "source": "크림슨 크루세이드",
+    "english": "Crimson Crusade",
+    "status": "translated",
+    "context": "Crimson Crusade episode",
+    "template": [
+      "크림슨 크루세이드",
+      null,
+      "Crimson Crusade episode"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Crimson Crusade"
+  },
+  {
+    "id": "menu-c9f3274af20c",
+    "source": "시반 슈미터",
+    "english": "Shivan",
+    "status": "translated",
+    "context": "Shivan Scimitar episode",
+    "template": [
+      "시반 슈미터",
+      null,
+      "Shivan Scimitar episode"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shivan"
+  },
+  {
+    "id": "menu-d78e2ea4b5d3",
+    "source": "파일 오류",
+    "english": "File Err",
+    "status": "translated",
+    "context": "File error title",
+    "template": [
+      "파일 오류",
+      null,
+      "File error title"
+    ],
+    "translation_index": 1,
+    "baseline_english": "File Err"
+  },
+  {
+    "id": "menu-2d23dabd7a30",
+    "source": "세이브 파일에 오류가 생겼거나 허가없이 변경되었습니다./n로드할 수 없습니다.",
+    "english": "The save is damaged or modified./nIt cannot be loaded.",
+    "status": "translated",
+    "context": "Save file error",
+    "template": [
+      "세이브 파일에 오류가 생겼거나 허가없이 변경되었습니다./n로드할 수 없습니다.",
+      null,
+      "Save file error"
+    ],
+    "translation_index": 1,
+    "baseline_english": "The save is damaged or modified./nIt cannot be loaded."
+  },
+  {
+    "id": "menu-ffcb5b21fa07",
+    "source": "/c6%s/c0 CD를 넣어주십시요.",
+    "english": "Insert /c6%s/c0 CD.",
+    "status": "translated",
+    "context": "CD change prompt",
+    "template": [
+      "/c6%s/c0 CD를 넣어주십시요.",
+      null,
+      "CD change prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Insert /c6%s/c0 CD."
+  },
+  {
+    "id": "menu-47afff171d40",
+    "source": "세이브 파일이 있습니다. 덮어쓰시겠습니까?",
+    "english": "Overwrite the saved game?",
+    "status": "translated",
+    "context": "Overwrite save prompt",
+    "template": [
+      "세이브 파일이 있습니다. 덮어쓰시겠습니까?",
+      null,
+      "Overwrite save prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Overwrite the saved game?"
+  },
+  {
+    "id": "menu-5ff802f4fe19",
+    "source": "무소속",
+    "english": "None",
+    "status": "translated",
+    "context": "Independent faction",
+    "template": [
+      "무소속",
+      null,
+      "Independent faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "None"
+  },
+  {
+    "id": "menu-542f3d88f6b8",
+    "source": "왕국기사단",
+    "english": "R. Knights",
+    "status": "translated",
+    "context": "Royal Knights faction",
+    "template": [
+      "왕국기사단",
+      null,
+      "Royal Knights faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "R. Knights"
+  },
+  {
+    "id": "menu-33179d2abf3c",
+    "source": "십자군단",
+    "english": "Crusade",
+    "status": "translated",
+    "context": "Crusader faction",
+    "template": [
+      "십자군단",
+      null,
+      "Crusader faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Crusade"
+  },
+  {
+    "id": "menu-24e6e9501629",
+    "source": "왕국병단",
+    "english": "R. Army",
+    "status": "translated",
+    "context": "Royal Army faction",
+    "template": [
+      "왕국병단",
+      null,
+      "Royal Army faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "R. Army"
+  },
+  {
+    "id": "menu-1018e05a01bb",
+    "source": "마법사단",
+    "english": "Mages",
+    "status": "translated",
+    "context": "Mage faction",
+    "template": [
+      "마법사단",
+      null,
+      "Mage faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mages"
+  },
+  {
+    "id": "menu-45353bf931ed",
+    "source": "과학마법사단",
+    "english": "Tech Mages",
+    "status": "translated",
+    "context": "Tech Mage faction",
+    "template": [
+      "과학마법사단",
+      null,
+      "Tech Mage faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tech Mages"
+  },
+  {
+    "id": "menu-583485115151",
+    "source": "파티마",
+    "english": "Fatima",
+    "status": "translated",
+    "context": "Fatima faction",
+    "template": [
+      "파티마",
+      null,
+      "Fatima faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fatima"
+  },
+  {
+    "id": "menu-8443ee6327f0",
+    "source": "천사군",
+    "english": "Angels",
+    "status": "translated",
+    "context": "Angel faction",
+    "template": [
+      "천사군",
+      null,
+      "Angel faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Angels"
+  },
+  {
+    "id": "menu-87770758865d",
+    "source": "제국기사단",
+    "english": "Imperial",
+    "status": "translated",
+    "context": "Imperial Knights faction",
+    "template": [
+      "제국기사단",
+      null,
+      "Imperial Knights faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Imperial"
+  },
+  {
+    "id": "menu-65836a087a65",
+    "source": "제국공군",
+    "english": "Imp. Air",
+    "status": "translated",
+    "context": "Imperial Air Force faction",
+    "template": [
+      "제국공군",
+      null,
+      "Imperial Air Force faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Imp. Air"
+  },
+  {
+    "id": "menu-e146f8c4d423",
+    "source": "제국병단",
+    "english": "I. Army",
+    "status": "translated",
+    "context": "Imperial Army faction",
+    "template": [
+      "제국병단",
+      null,
+      "Imperial Army faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "I. Army"
+  },
+  {
+    "id": "menu-fea51039556f",
+    "source": "발키리",
+    "english": "Valk.",
+    "status": "translated",
+    "context": "Valkyrie faction",
+    "template": [
+      "발키리",
+      null,
+      "Valkyrie faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Valk."
+  },
+  {
+    "id": "menu-004230a0a1d5",
+    "source": "제국마법사단",
+    "english": "Imp. Mages",
+    "status": "translated",
+    "context": "Imperial Mage faction",
+    "template": [
+      "제국마법사단",
+      null,
+      "Imperial Mage faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Imp. Mages"
+  },
+  {
+    "id": "menu-3d2c99f12201",
+    "source": "흑태자교단",
+    "english": "BlkPrince",
+    "status": "translated",
+    "context": "Black Prince faction",
+    "template": [
+      "흑태자교단",
+      null,
+      "Black Prince faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "BlkPrince"
+  },
+  {
+    "id": "menu-0fdc1e4787a7",
+    "source": "예니체리",
+    "english": "Janiss.",
+    "status": "translated",
+    "context": "Janissary faction",
+    "template": [
+      "예니체리",
+      null,
+      "Janissary faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Janiss."
+  },
+  {
+    "id": "menu-98dff2816521",
+    "source": "투르병단",
+    "english": "Tour",
+    "status": "translated",
+    "context": "Tour Army faction",
+    "template": [
+      "투르병단",
+      null,
+      "Tour Army faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tour"
+  },
+  {
+    "id": "menu-9557e93f1f6b",
+    "source": "앙그라교단",
+    "english": "Angra",
+    "status": "translated",
+    "context": "Angra faction",
+    "template": [
+      "앙그라교단",
+      null,
+      "Angra faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Angra"
+  },
+  {
+    "id": "menu-c7790e85fa0e",
+    "source": "한제국",
+    "english": "Han",
+    "status": "translated",
+    "context": "Han Empire faction",
+    "template": [
+      "한제국",
+      null,
+      "Han Empire faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Han"
+  },
+  {
+    "id": "menu-2564757b3046",
+    "source": "커티스공화국",
+    "english": "Curtis Rep.",
+    "status": "translated",
+    "context": "Curtis Republic faction",
+    "template": [
+      "커티스공화국",
+      null,
+      "Curtis Republic faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Curtis Rep."
+  },
+  {
+    "id": "menu-0989a5ec7d15",
+    "source": "그라나다상단",
+    "english": "Granada Co.",
+    "status": "translated",
+    "context": "Granada faction",
+    "template": [
+      "그라나다상단",
+      null,
+      "Granada faction"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Granada Co."
+  },
+  {
+    "id": "menu-a88261309fb8",
+    "source": "가나다라마",
+    "english": "ABCDEF",
+    "status": "translated",
+    "context": "Internal test label",
+    "template": [
+      "가나다라마",
+      null,
+      "Internal test label"
+    ],
+    "translation_index": 1,
+    "baseline_english": "ABCDEF"
+  },
+  {
+    "id": "menu-d3d2fe959749",
+    "source": "%d년      일",
+    "english": "%dY    D  ",
+    "status": "translated",
+    "context": "Timeline date",
+    "template": [
+      "%d년      일",
+      null,
+      "Timeline date"
+    ],
+    "translation_index": 1,
+    "baseline_english": "%dY    D  "
+  },
+  {
+    "id": "menu-9fc2fa1d702a",
+    "source": "%d 팀",
+    "english": "T.%d",
+    "status": "translated",
+    "context": "Team number",
+    "template": [
+      "%d 팀",
+      null,
+      "Team number"
+    ],
+    "translation_index": 1,
+    "baseline_english": "T.%d"
+  },
+  {
+    "id": "menu-6733b3407b6f",
+    "source": "%d일 남았습니다.",
+    "english": "%d days left.",
+    "status": "translated",
+    "context": "Days remaining",
+    "template": [
+      "%d일 남았습니다.",
+      null,
+      "Days remaining"
+    ],
+    "translation_index": 1,
+    "baseline_english": "%d days left."
+  },
+  {
+    "id": "menu-196c7815744b",
+    "source": "내                          용",
+    "english": "Description",
+    "status": "translated",
+    "context": "Description header",
+    "template": [
+      "내                          용",
+      null,
+      "Description header"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Description"
+  },
+  {
+    "id": "menu-55b76c910296",
+    "source": "잔      액                 Eld",
+    "english": "Balance",
+    "status": "translated",
+    "context": "Balance total",
+    "template": [
+      "잔      액                 Eld",
+      null,
+      "Balance total"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Balance"
+  },
+  {
+    "id": "menu-227b5620f4fc",
+    "source": "물품총액                 Eld",
+    "english": "Item total",
+    "status": "translated",
+    "context": "Item total",
+    "template": [
+      "물품총액                 Eld",
+      null,
+      "Item total"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Item total"
+  },
+  {
+    "id": "menu-0a4862270665",
+    "source": "소지금액                 Eld",
+    "english": "Funds",
+    "status": "translated",
+    "context": "Funds total",
+    "template": [
+      "소지금액                 Eld",
+      null,
+      "Funds total"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Funds"
+  },
+  {
+    "id": "menu-57ad91fe378f",
+    "source": "/c6DISK 0/c0 을 넣어주십시요.",
+    "english": "Insert /c6DISK 0/c0.",
+    "status": "translated",
+    "context": "Disc zero prompt",
+    "template": [
+      "/c6DISK 0/c0 을 넣어주십시요.",
+      null,
+      "Disc zero prompt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Insert /c6DISK 0/c0."
+  }
+]

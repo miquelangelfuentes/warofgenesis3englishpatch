@@ -308,6 +308,14 @@ class MEMORY_BASIC_INFORMATION(ctypes.Structure):
     ]
 
 
+
+from catalogue_loader import load_group
+FIRST_BATTLE_DIALOGUE_MAP = load_group("first_battle")
+
+
+from catalogue_loader import load_group
+DECODED_DIALOGUE_MAP = load_group("decoded_dialogue")
+
 def append_log(message: str) -> None:
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with LOG.open("a", encoding="ascii") as handle:
@@ -439,9 +447,8 @@ def build_patterns(
 ) -> dict[bytes, tuple[bytes, str]]:
     patterns = {}
     patterns.update(IMAGE_CODE_PATCH_MAP)
-    if game_directory is not None:
-        patterns.update(build_character_table_patterns(game_directory))
-        patterns.update(build_attack_table_patterns(game_directory))
+    from catalogue_loader import table_patterns, extra_patterns
+    patterns.update(table_patterns())
     for korean, english, label in FIELD_STORY_RECORD_MAP:
         original = korean.encode("cp949") + b"\x00"
         korean_name, _ = korean.split("/m1/n", 1)
@@ -644,6 +651,10 @@ def build_patterns(
         if len(replacement_text) + 1 > len(original) or len(replacement) != len(original):
             raise ValueError(f"Opening record is too long: {label}: {english!r}")
         patterns[original] = (replacement, label)
+    for source, value in extra_patterns().items():
+        if source in patterns and patterns[source][0] != value[0]:
+            raise ValueError(f"Additional mapping conflicts with existing text: {value[1]}")
+        patterns[source] = value
     return patterns
 
 

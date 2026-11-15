@@ -181,3 +181,9 @@ MENU_TEXT_MAP = [
 MENU_FRAGMENT_MAP = [
     ("eld를 획득하였습니다.", " Eld obtained.", "Eld obtained message"),
 ]
+
+from catalogue_loader import load_group
+MENU_TEXT_MAP = load_group("menu")
+
+from catalogue_loader import load_group
+MENU_FRAGMENT_MAP = load_group("menu_fragments")

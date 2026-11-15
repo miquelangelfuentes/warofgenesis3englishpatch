@@ -1,0 +1,3842 @@
+[
+  {
+    "id": "tutorial-a83f3f93a952",
+    "source": "무영릉 1F",
+    "english": "Tomb 1F",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      1,
+      "무영릉 1F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 1F"
+  },
+  {
+    "id": "tutorial-e41d38b2f78a",
+    "source": "기본 인터페이스에 대한 설명숙지",
+    "english": "Learn the basic controls",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      2,
+      "기본 인터페이스에 대한 설명숙지",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Learn the basic controls"
+  },
+  {
+    "id": "tutorial-9517c0e0f224",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-106398e74e46",
+    "source": "자,꼬마!/n너 움직일줄은 아냐?",
+    "english": "Move, kid!",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      4,
+      "자,꼬마!/n너 움직일줄은 아냐?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Move, kid!"
+  },
+  {
+    "id": "tutorial-bff0b7d905f4",
+    "source": "뭐라고요!/n무시하지 말아요!",
+    "english": "Do not mock me!",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      5,
+      "뭐라고요!/n무시하지 말아요!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Do not mock me!"
+  },
+  {
+    "id": "tutorial-f57023a9080f",
+    "source": "호오,그래?/n그렇지만,단체행동은 처음일 테니까 처음부터 가르켜주도록 하마.",
+    "english": "I will teach group basics.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      6,
+      "호오,그래?/n그렇지만,단체행동은 처음일 테니까 처음부터 가르켜주도록 하마.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "I will teach group basics."
+  },
+  {
+    "id": "tutorial-e142247efcd4",
+    "source": "먼저,알아야 될 것은 턴이 돌아와야 움직이거나 공격할수 /n있다는 건데",
+    "english": "Act only during your turn.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      7,
+      "먼저,알아야 될 것은 턴이 돌아와야 움직이거나 공격할수 /n있다는 건데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Act only during your turn."
+  },
+  {
+    "id": "tutorial-145bd734ae48",
+    "source": "턴이 돌아온 캐릭터는 머리위에 조그만 삼각형이 뜨지.",
+    "english": "Ready units show triangles.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      8,
+      "턴이 돌아온 캐릭터는 머리위에 조그만 삼각형이 뜨지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Ready units show triangles."
+  },
+  {
+    "id": "tutorial-0487dc742741",
+    "source": "한번 움직여 볼텨?",
+    "english": "Try moving.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      9,
+      "한번 움직여 볼텨?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Try moving."
+  },
+  {
+    "id": "tutorial-96eee037bea4",
+    "source": "그래,붉은색과 푸른색의 영역이 나오지?",
+    "english": "See the red and blue areas?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      10,
+      "그래,붉은색과 푸른색의 영역이 나오지?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "See the red and blue areas?"
+  },
+  {
+    "id": "tutorial-7fc378629723",
+    "source": "푸른색은 이동가능거리,붉은색은 공격가능거리인데",
+    "english": "Blue: move. Red: attack.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      11,
+      "푸른색은 이동가능거리,붉은색은 공격가능거리인데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Blue: move. Red: attack."
+  },
+  {
+    "id": "tutorial-0dba4f127861",
+    "source": "이동후 공격할수 있는 범위까지 붉은색으로 표시되지.",
+    "english": "Red: attack after moving.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      12,
+      "이동후 공격할수 있는 범위까지 붉은색으로 표시되지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Red: attack after moving."
+  },
+  {
+    "id": "tutorial-d4b8432aa563",
+    "source": "따라서,붉은영역안의 적은 어쨌든 한번에 공격할수 있다는 말인데",
+    "english": "Attack enemies in red.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      13,
+      "따라서,붉은영역안의 적은 어쨌든 한번에 공격할수 있다는 말인데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Attack enemies in red."
+  },
+  {
+    "id": "tutorial-d4e51915c6cf",
+    "source": "자신이 공격이 가능한 적에게 커서를 가져가면 그 녀석의 체력과 칼모양의 아이콘이 뜨는데",
+    "english": "Target an enemy to see HP.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      14,
+      "자신이 공격이 가능한 적에게 커서를 가져가면 그 녀석의 체력과 칼모양의 아이콘이 뜨는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Target an enemy to see HP."
+  },
+  {
+    "id": "tutorial-75722cad7f0b",
+    "source": "이 상태에서 클릭하면 자동으로 공격할수 있는 장소로 이동후 적을 공격할수 있다.",
+    "english": "Click to move and attack.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      15,
+      "이 상태에서 클릭하면 자동으로 공격할수 있는 장소로 이동후 적을 공격할수 있다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Click to move and attack."
+  },
+  {
+    "id": "tutorial-d016735a2a14",
+    "source": "굳이,가까이 이동후 다시 공격할 필요가 없는거지.",
+    "english": "No separate move is needed.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      16,
+      "굳이,가까이 이동후 다시 공격할 필요가 없는거지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "No separate move is needed."
+  },
+  {
+    "id": "tutorial-bf83cf78ade3",
+    "source": "쳇,그정도는 알아요.",
+    "english": "Hmph. I knew that.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      17,
+      "쳇,그정도는 알아요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Hmph. I knew that."
+  },
+  {
+    "id": "tutorial-2568e4177252",
+    "source": "그래?/n어쨌든,여기 슬라임녀석들하고 좀 놀아봐.",
+    "english": "Practice on these slimes.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      18,
+      "그래?/n어쨌든,여기 슬라임녀석들하고 좀 놀아봐.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Practice on these slimes."
+  },
+  {
+    "id": "tutorial-3b6a9b63e517",
+    "source": "꼬마!/n너 '비선택모드'라고 알고 있니?",
+    "english": "Know No Selection mode?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      19,
+      "꼬마!/n너 '비선택모드'라고 알고 있니?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Know No Selection mode?"
+  },
+  {
+    "id": "tutorial-50b3f60bdae9",
+    "source": "그건 또 뭐죠?",
+    "english": "What is that?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      20,
+      "그건 또 뭐죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What is that?"
+  },
+  {
+    "id": "tutorial-0babd8efe593",
+    "source": "아무도 선택되지 않은 상태라는 뜻인데,",
+    "english": "It means no one is selected.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      21,
+      "아무도 선택되지 않은 상태라는 뜻인데,",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "It means no one is selected."
+  },
+  {
+    "id": "tutorial-4d658f4c86c0",
+    "source": "턴이 돌아온 아군 누구도 선택하지 않은 상태야.",
+    "english": "No ready ally is selected.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      22,
+      "턴이 돌아온 아군 누구도 선택하지 않은 상태야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "No ready ally is selected."
+  },
+  {
+    "id": "tutorial-bdd3adf4d86d",
+    "source": "누굴 선택해서 이동영역이나 커맨드메뉴가 떠있는 상황에서도",
+    "english": "Even with a unit selected,",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      23,
+      "누굴 선택해서 이동영역이나 커맨드메뉴가 떠있는 상황에서도",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Even with a unit selected,"
+  },
+  {
+    "id": "tutorial-18ad1e8985b6",
+    "source": "ESC키를 누르면 언제든지 비선택모드가 될수 있지.",
+    "english": "ESC enters No Selection.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      24,
+      "ESC키를 누르면 언제든지 비선택모드가 될수 있지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "ESC enters No Selection."
+  },
+  {
+    "id": "tutorial-17a7b217eaee",
+    "source": "만약,동시에 여러명에게 턴이 돌아와서 삼각형모양이 여러명에게 떠있다면",
+    "english": "If several units are ready,",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      25,
+      "만약,동시에 여러명에게 턴이 돌아와서 삼각형모양이 여러명에게 떠있다면",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "If several units are ready,"
+  },
+  {
+    "id": "tutorial-50698f31227b",
+    "source": "비선택모드를 이용해 원하는 순서로 움직이게 할수 있지.",
+    "english": "choose their action order.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      26,
+      "비선택모드를 이용해 원하는 순서로 움직이게 할수 있지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "choose their action order."
+  },
+  {
+    "id": "tutorial-8d2c35e40199",
+    "source": "참고로,비선택모드에서 다시 ESC를 누르면 메인메뉴가 뜨는 것은 알고 있겠지?",
+    "english": "ESC again opens the menu.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      27,
+      "참고로,비선택모드에서 다시 ESC를 누르면 메인메뉴가 뜨는 것은 알고 있겠지?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "ESC again opens the menu."
+  },
+  {
+    "id": "tutorial-3d877b8a3cf1",
+    "source": "그리고,턴이 돌아온 캐릭터를 찾아다니기 귀찮으면",
+    "english": "To find a ready unit,",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      28,
+      "그리고,턴이 돌아온 캐릭터를 찾아다니기 귀찮으면",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "To find a ready unit,"
+  },
+  {
+    "id": "tutorial-c668eff73eb5",
+    "source": "이 상태에서 마우스를 클릭하면 순차적으로 턴이 돌아온 캐릭터가 선택되게 되.",
+    "english": "click to cycle ready units.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      29,
+      "이 상태에서 마우스를 클릭하면 순차적으로 턴이 돌아온 캐릭터가 선택되게 되.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "click to cycle ready units."
+  },
+  {
+    "id": "tutorial-2162f3451017",
+    "source": "참고로 왼클릭시는 선택과 동시에 이동영역이 뜨고, 오른클릭시는 커맨드메뉴가 뜨지.",
+    "english": "Left: range. Right: menu.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      30,
+      "참고로 왼클릭시는 선택과 동시에 이동영역이 뜨고, 오른클릭시는 커맨드메뉴가 뜨지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Left: range. Right: menu."
+  },
+  {
+    "id": "tutorial-8ae6868eccad",
+    "source": "저...커맨드 메뉴는 어떤 기능을 하죠?",
+    "english": "What does Command do?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      31,
+      "저...커맨드 메뉴는 어떤 기능을 하죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What does Command do?"
+  },
+  {
+    "id": "tutorial-3f70b8c0f48c",
+    "source": "이제 좀 배워보고 싶은 마음이 들었나?",
+    "english": "Ready to learn now?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      32,
+      "이제 좀 배워보고 싶은 마음이 들었나?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Ready to learn now?"
+  },
+  {
+    "id": "tutorial-f29fca9675ec",
+    "source": "커맨드메뉴는 캐릭터를 오른쪽버튼으로 선택하거나 이동영역상태에서 오른쪽버튼을 누르면 부를수 있지.",
+    "english": "Right-click opens commands.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      33,
+      "커맨드메뉴는 캐릭터를 오른쪽버튼으로 선택하거나 이동영역상태에서 오른쪽버튼을 누르면 부를수 있지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Right-click opens commands."
+  },
+  {
+    "id": "tutorial-07537152a9af",
+    "source": "어빌리티메뉴는 어떤 기능을 하죠?",
+    "english": "What does Ability do?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      34,
+      "어빌리티메뉴는 어떤 기능을 하죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What does Ability do?"
+  },
+  {
+    "id": "tutorial-bdc82459c4dd",
+    "source": "뭐,자신이 가지고 있는 각종 기술들을 사용하는데 마법이나 필살기등도 이에 포함되지.",
+    "english": "It has skills and magic.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      35,
+      "뭐,자신이 가지고 있는 각종 기술들을 사용하는데 마법이나 필살기등도 이에 포함되지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "It has skills and magic."
+  },
+  {
+    "id": "tutorial-a1ca0fea6f3e",
+    "source": "아이템은 가지고 있는 아이템을 사용하는 것이겠군요.",
+    "english": "Item uses carried items?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      36,
+      "아이템은 가지고 있는 아이템을 사용하는 것이겠군요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Item uses carried items?"
+  },
+  {
+    "id": "tutorial-6e3b8d727bf2",
+    "source": "당연하지./n하지만,사용아이템만 표시된다는 점은 알아두도록. 칼이나 방패같은 장비는 상태화면에서 달아줘야해.",
+    "english": "Items here; gear in Status.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      37,
+      "당연하지./n하지만,사용아이템만 표시된다는 점은 알아두도록. 칼이나 방패같은 장비는 상태화면에서 달아줘야해.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Items here; gear in Status."
+  },
+  {
+    "id": "tutorial-fbb20c361945",
+    "source": "상태화면이요?",
+    "english": "Status?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      38,
+      "상태화면이요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Status?"
+  },
+  {
+    "id": "tutorial-97ed2e2408ff",
+    "source": "여기서는 자신의 능력치를 확인하거나 전직같은것을 할수 있지.",
+    "english": "View stats and change class.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      39,
+      "여기서는 자신의 능력치를 확인하거나 전직같은것을 할수 있지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "View stats and change class."
+  },
+  {
+    "id": "tutorial-78cb6958c2f3",
+    "source": "장비를 바꾸는 방법은 간단해./n바꾸고 싶은 아이템칸을 클릭하면 그곳에 장비할수 있는 아이템들만 정렬되어 나오지.",
+    "english": "Click a slot to change gear.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      40,
+      "장비를 바꾸는 방법은 간단해./n바꾸고 싶은 아이템칸을 클릭하면 그곳에 장비할수 있는 아이템들만 정렬되어 나오지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Click a slot to change gear."
+  },
+  {
+    "id": "tutorial-aa928081b40b",
+    "source": "전직은 자신의 직업을 클릭하면 전직할수 있는 리스트가 나오는데 나중에 좀더 자세히 설명을 해주지.",
+    "english": "Click class to change class.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      41,
+      "전직은 자신의 직업을 클릭하면 전직할수 있는 리스트가 나오는데 나중에 좀더 자세히 설명을 해주지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Click class to change class."
+  },
+  {
+    "id": "tutorial-791dac1086cb",
+    "source": "좋아요,나머지는 제가 직접해 보면서 익혀보지요.",
+    "english": "I will learn the rest.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      42,
+      "좋아요,나머지는 제가 직접해 보면서 익혀보지요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "I will learn the rest."
+  },
+  {
+    "id": "tutorial-10b2884ae88a",
+    "source": "그럼,다음층으로 내려갈 준비가 되면 북쪽의 통로로 이동하도록 하렴.",
+    "english": "Use the north passage next.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      43,
+      "그럼,다음층으로 내려갈 준비가 되면 북쪽의 통로로 이동하도록 하렴.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Use the north passage next."
+  },
+  {
+    "id": "tutorial-7ce4c7bffe36",
+    "source": "그런데,기파랑이 가지고 있는 지옥도라는 검은 왜 장비가 안되죠?",
+    "english": "Why can't I equip Jigokdo?",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      44,
+      "그런데,기파랑이 가지고 있는 지옥도라는 검은 왜 장비가 안되죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Why can't I equip Jigokdo?"
+  },
+  {
+    "id": "tutorial-bef149689307",
+    "source": "/s3< 주의 !!! >/n튜터리얼모드에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않습니다.",
+    "english": "/s3Rewards do not carry over.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      45,
+      "/s3< 주의 !!! >/n튜터리얼모드에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않습니다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "/s3Rewards do not carry over."
+  },
+  {
+    "id": "tutorial-8d90a52d7497",
+    "source": "/s3< 주의 !!! >/n튜터리얼모드에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않으며, /n전투도중 퀵세이브는 지원되지 않습니다.",
+    "english": "/s3No Quick Save in battle.",
+    "status": "translated",
+    "context": "0415.dlg",
+    "template": [
+      "0415.dlg",
+      46,
+      "/s3< 주의 !!! >/n튜터리얼모드에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않으며, /n전투도중 퀵세이브는 지원되지 않습니다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "/s3No Quick Save in battle."
+  },
+  {
+    "id": "tutorial-eeafa3430502",
+    "source": "무영릉 2F",
+    "english": "Tomb 2F",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      1,
+      "무영릉 2F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 2F"
+  },
+  {
+    "id": "tutorial-4a1ff549661c",
+    "source": "전직과 어빌리티",
+    "english": "Class/Ability",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      2,
+      "전직과 어빌리티",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Class/Ability"
+  },
+  {
+    "id": "tutorial-85b94ae19d6b",
+    "source": "자,다음은 전직과 어빌리티에 관해 가르켜 주지.",
+    "english": "Next: classes and abilities.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      3,
+      "자,다음은 전직과 어빌리티에 관해 가르켜 주지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Next: classes and abilities."
+  },
+  {
+    "id": "tutorial-b6ec659bdd7d",
+    "source": "전직이라면 직업을 바꾼다는 뜻인가요?",
+    "english": "Class change means changing jobs?",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      4,
+      "전직이라면 직업을 바꾼다는 뜻인가요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Class change means changing jobs?"
+  },
+  {
+    "id": "tutorial-ea9ec954b7ce",
+    "source": "응,그런데 전사에게 있어 직업이란 매우 중요한 요소중에 하나야.",
+    "english": "Yes. A warrior's class is very important.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      5,
+      "응,그런데 전사에게 있어 직업이란 매우 중요한 요소중에 하나야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Yes. A warrior's class is very important."
+  },
+  {
+    "id": "tutorial-05eab471a92e",
+    "source": "어떤 직업을 택하느냐에 따라 앞으로의 운명이 바꾸게 될 정도니까.",
+    "english": "Your choice can shape your future.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      6,
+      "어떤 직업을 택하느냐에 따라 앞으로의 운명이 바꾸게 될 정도니까.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Your choice can shape your future."
+  },
+  {
+    "id": "tutorial-17820ed0e85a",
+    "source": "그전에 상태화면에 나오는 각종 능력치의 의미들을 잘 알고 있니?",
+    "english": "Do you know what the stats on the Status screen mean?",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      7,
+      "그전에 상태화면에 나오는 각종 능력치의 의미들을 잘 알고 있니?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Do you know what the stats on the Status screen mean?"
+  },
+  {
+    "id": "tutorial-3a7f9b7ad9f4",
+    "source": "뭐,STR이 힘이라는 것 정도는...",
+    "english": "I know STR means strength...",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      8,
+      "뭐,STR이 힘이라는 것 정도는...",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "I know STR means strength..."
+  },
+  {
+    "id": "tutorial-50aebebacf89",
+    "source": "그렇지,STR은 기본적인 타격력을 결정하는 힘을 뜻하는 수치야.",
+    "english": "Right. STR determines basic physical attack power.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      9,
+      "그렇지,STR은 기본적인 타격력을 결정하는 힘을 뜻하는 수치야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Right. STR determines basic physical attack power."
+  },
+  {
+    "id": "tutorial-0e4433e3e940",
+    "source": "당연히 높을수록 뛰어나지.",
+    "english": "Higher is better.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      10,
+      "당연히 높을수록 뛰어나지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Higher is better."
+  },
+  {
+    "id": "tutorial-7257b5d6441a",
+    "source": "그리고,SKILL이라는 수치는 기량이라고도 하는데 전사의 경우 필살기에 영향을 미치고 활이나 총의 위력을 결정해 주기도 하지.",
+    "english": "SKILL measures technique. It affects special attacks and the power of bows and guns.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      11,
+      "그리고,SKILL이라는 수치는 기량이라고도 하는데 전사의 경우 필살기에 영향을 미치고 활이나 총의 위력을 결정해 주기도 하지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "SKILL measures technique. It affects special attacks and the power of bows and guns."
+  },
+  {
+    "id": "tutorial-5aa26a7939ee",
+    "source": "DEX는 민첩성이라고도 하는데 공격의 명중률과 회피율에 작용하고,INT는 지력이라고도 하는데 마법의 공격력을 결정해 주지.",
+    "english": "DEX affects accuracy and evasion. INT determines magic attack power.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      12,
+      "DEX는 민첩성이라고도 하는데 공격의 명중률과 회피율에 작용하고,INT는 지력이라고도 하는데 마법의 공격력을 결정해 주지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "DEX affects accuracy and evasion. INT determines magic attack power."
+  },
+  {
+    "id": "tutorial-c08d31e89520",
+    "source": "그외 AC는 방어력,MR은 마법방어력을 뜻하고 SPD는 한턴에 이동가능한 영역의 크기를 결정해 주는데 평지의 경우 4포인트당 1칸의 영역이 확보되게 되지.",
+    "english": "AC is defense; MR is magic defense. SPD sets movement range: on flat ground, every 4 points adds 1 tile.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      13,
+      "그외 AC는 방어력,MR은 마법방어력을 뜻하고 SPD는 한턴에 이동가능한 영역의 크기를 결정해 주는데 평지의 경우 4포인트당 1칸의 영역이 확보되게 되지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "AC is defense; MR is magic defense. SPD sets movement range: on flat ground, every 4 points adds 1 tile."
+  },
+  {
+    "id": "tutorial-50a198c34d23",
+    "source": "마지막으로 중요한 능력치가 WTP인데 얼마나 자주 턴이 돌아오는지를 표현해주는 수치로 적을수록 자주 턴이돌아와.",
+    "english": "WTP controls how often turns come. Lower WTP means more frequent turns.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      14,
+      "마지막으로 중요한 능력치가 WTP인데 얼마나 자주 턴이 돌아오는지를 표현해주는 수치로 적을수록 자주 턴이돌아와.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "WTP controls how often turns come. Lower WTP means more frequent turns."
+  },
+  {
+    "id": "tutorial-58c01050ed8e",
+    "source": "일단,돌아다니며 더 이야기를 해볼까?",
+    "english": "Let us walk and keep talking.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      15,
+      "일단,돌아다니며 더 이야기를 해볼까?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Let us walk and keep talking."
+  },
+  {
+    "id": "tutorial-955050145e5c",
+    "source": "참고로 사람들이 타고난 능력치는 어빌리티습득을 통해 올려줄수 있는데, 자신이 선택한 직업에 따라 올려줄수 있는 한계가 정해져 있어.",
+    "english": "Abilities can raise natural stats, but each class limits how far they can be raised.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      16,
+      "참고로 사람들이 타고난 능력치는 어빌리티습득을 통해 올려줄수 있는데, 자신이 선택한 직업에 따라 올려줄수 있는 한계가 정해져 있어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Abilities can raise natural stats, but each class limits how far they can be raised."
+  },
+  {
+    "id": "tutorial-3c5003e45167",
+    "source": "예를들어 HP상승 어빌리티의 경우 1레벨당 100포인트씩 추가적으로 올려줄수 있지만,나이트의 경우 레벨3이 한계지.",
+    "english": "HP Up adds 100 HP per level, but a Knight is limited to level 3.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      17,
+      "예를들어 HP상승 어빌리티의 경우 1레벨당 100포인트씩 추가적으로 올려줄수 있지만,나이트의 경우 레벨3이 한계지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "HP Up adds 100 HP per level, but a Knight is limited to level 3."
+  },
+  {
+    "id": "tutorial-633411c63f9c",
+    "source": "즉,300포인트밖에 올려줄수가 없어.",
+    "english": "So it can only add 300 HP.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      18,
+      "즉,300포인트밖에 올려줄수가 없어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "So it can only add 300 HP."
+  },
+  {
+    "id": "tutorial-15c1216e1ce3",
+    "source": "그 이상으로 올리기 위해서는 보다 고급직업으로 전직을 해야 하지.",
+    "english": "Change to an advanced class to raise it further.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      19,
+      "그 이상으로 올리기 위해서는 보다 고급직업으로 전직을 해야 하지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Change to an advanced class to raise it further."
+  },
+  {
+    "id": "tutorial-f15d820ab897",
+    "source": "예를들어 방어형 직업인 디펜더의 경우 레벨 5 즉 500포인트까지 올려줄수 있지.",
+    "english": "A Defender supports level 5, or 500 extra HP.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      20,
+      "예를들어 방어형 직업인 디펜더의 경우 레벨 5 즉 500포인트까지 올려줄수 있지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "A Defender supports level 5, or 500 extra HP."
+  },
+  {
+    "id": "tutorial-3db109c4e833",
+    "source": "하지만,디펜더로 레벨5까지 키웠더라도 레벨3이 한계인 나이트로 다시돌아온다면 실제로 적용되는 것은 300포인트밖에 안되.",
+    "english": "Even if raised to level 5 as a Defender, returning to Knight only applies 300 HP.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      21,
+      "하지만,디펜더로 레벨5까지 키웠더라도 레벨3이 한계인 나이트로 다시돌아온다면 실제로 적용되는 것은 300포인트밖에 안되.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Even if raised to level 5 as a Defender, returning to Knight only applies 300 HP."
+  },
+  {
+    "id": "tutorial-478ef65b35d5",
+    "source": "뿐만아니라 HP상승 어빌리티를 지원하지 않는 마법사류로 전직한다면 HP는 본인의 초기치로 돌아가고 말지.",
+    "english": "A mage class with no HP Up support returns HP to its original value.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      22,
+      "뿐만아니라 HP상승 어빌리티를 지원하지 않는 마법사류로 전직한다면 HP는 본인의 초기치로 돌아가고 말지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "A mage class with no HP Up support returns HP to its original value."
+  },
+  {
+    "id": "tutorial-e0348e1790fd",
+    "source": "그렇다면,지금까지 익힌것이 모두 날아가는 건가요?",
+    "english": "Then is everything I learned lost?",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      23,
+      "그렇다면,지금까지 익힌것이 모두 날아가는 건가요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Then is everything I learned lost?"
+  },
+  {
+    "id": "tutorial-8134fea1961f",
+    "source": "그렇지는 않아. 배워둔 어빌리티는 해당직업으로 돌아가면 다시 사용할수 있어.",
+    "english": "No. Learned abilities return when you switch back to that class.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      24,
+      "그렇지는 않아. 배워둔 어빌리티는 해당직업으로 돌아가면 다시 사용할수 있어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "No. Learned abilities return when you switch back to that class."
+  },
+  {
+    "id": "tutorial-af3ccc60fc65",
+    "source": "이런건 필살기나 마법도 마찬가지니 주의하도록.",
+    "english": "This applies to magic and special moves.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      25,
+      "이런건 필살기나 마법도 마찬가지니 주의하도록.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "This applies to magic and special moves."
+  },
+  {
+    "id": "tutorial-939cd6fa8879",
+    "source": "또,여러가지 어빌리티를 익혀가다 보면 새로운 직업으로 전직이 가능한데",
+    "english": "Learning abilities can unlock new classes.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      26,
+      "또,여러가지 어빌리티를 익혀가다 보면 새로운 직업으로 전직이 가능한데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Learning abilities can unlock new classes."
+  },
+  {
+    "id": "tutorial-3313d87c1ec3",
+    "source": "새로 나오는 직업은 지금까지 익힌 어빌리티와 관련이 있어.",
+    "english": "New classes depend on abilities you have learned.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      27,
+      "새로 나오는 직업은 지금까지 익힌 어빌리티와 관련이 있어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "New classes depend on abilities you have learned."
+  },
+  {
+    "id": "tutorial-f7ee187d920b",
+    "source": "예를들어 움직임이 중요한 스카우트의 경우 DEX를 키워주면 생기고",
+    "english": "Raise DEX to unlock the mobile Scout class.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      28,
+      "예를들어 움직임이 중요한 스카우트의 경우 DEX를 키워주면 생기고",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Raise DEX to unlock the mobile Scout class."
+  },
+  {
+    "id": "tutorial-5e583b34a01f",
+    "source": "방어력이 중요한 디펜더는 AC를 키워주면 생기고",
+    "english": "Raise AC to unlock Defender.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      29,
+      "방어력이 중요한 디펜더는 AC를 키워주면 생기고",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Raise AC to unlock Defender."
+  },
+  {
+    "id": "tutorial-de66d6a1ce7c",
+    "source": "공격력이 중요한 돌격기사는 STR을 키워주면 생기지.",
+    "english": "Raise STR to unlock Assault Knight.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      30,
+      "공격력이 중요한 돌격기사는 STR을 키워주면 생기지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Raise STR to unlock Assault Knight."
+  },
+  {
+    "id": "tutorial-db66dcd7de4f",
+    "source": "물론 세 직업모두 검법을 레벨2까지 키워야 얻을수 있지",
+    "english": "All three also require Swordsmanship level 2.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      31,
+      "물론 세 직업모두 검법을 레벨2까지 키워야 얻을수 있지",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "All three also require Swordsmanship level 2."
+  },
+  {
+    "id": "tutorial-65d494bf10eb",
+    "source": "검법이요?",
+    "english": "Sword?",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      32,
+      "검법이요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Sword?"
+  },
+  {
+    "id": "tutorial-5c461c700544",
+    "source": "각 나라마다 자신들의 검법이 존재하는데 이 어빌리티자체로는 아무런 기능이 없지만 보다 고급직업으로 전직하기 위해서는 반드시 필요한 어빌리티지.",
+    "english": "Each nation has its own sword style. It has no direct effect, but is required for advanced classes.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      33,
+      "각 나라마다 자신들의 검법이 존재하는데 이 어빌리티자체로는 아무런 기능이 없지만 보다 고급직업으로 전직하기 위해서는 반드시 필요한 어빌리티지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Each nation has its own sword style. It has no direct effect, but is required for advanced classes."
+  },
+  {
+    "id": "tutorial-3fe4d20871e5",
+    "source": "그리고,몇몇 명검들에는 초필살기가 내재되어 있는데 내 유성검에는 헬 스트라이크라는 초필살기가 있지.",
+    "english": "Some famous swords hold ultimate attacks. My Meteor Sword has Hell Strike.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      34,
+      "그리고,몇몇 명검들에는 초필살기가 내재되어 있는데 내 유성검에는 헬 스트라이크라는 초필살기가 있지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Some famous swords hold ultimate attacks. My Meteor Sword has Hell Strike."
+  },
+  {
+    "id": "tutorial-024fc7717576",
+    "source": "하지만,아무나 명검을 가진다고 초필살기를 사용할수 있는 것은 아니고 고급직업에서 얻을수 있는 '초필살기 제어'라는 어빌리티가 있어야 초필살기를 쓸수 있어.",
+    "english": "A famous sword is not enough. You also need the Ultimate Control ability from an advanced class.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      35,
+      "하지만,아무나 명검을 가진다고 초필살기를 사용할수 있는 것은 아니고 고급직업에서 얻을수 있는 '초필살기 제어'라는 어빌리티가 있어야 초필살기를 쓸수 있어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "A famous sword is not enough. You also need the Ultimate Control ability from an advanced class."
+  },
+  {
+    "id": "tutorial-0b111d5cc927",
+    "source": "또,몇몇 특수한 초필살기의 경우에는 특정한 인물만이 쓸수 있다는 점도 명심하고.",
+    "english": "Some ultimate attacks can only be used by certain people.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      36,
+      "또,몇몇 특수한 초필살기의 경우에는 특정한 인물만이 쓸수 있다는 점도 명심하고.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Some ultimate attacks can only be used by certain people."
+  },
+  {
+    "id": "tutorial-a4f0c400de5e",
+    "source": "비슷한 능력으로 '소환가능'이라는 어빌리티가 있는데",
+    "english": "There is a similar ability called Summoning.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      37,
+      "비슷한 능력으로 '소환가능'이라는 어빌리티가 있는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "There is a similar ability called Summoning."
+  },
+  {
+    "id": "tutorial-5dfd66825af1",
+    "source": "세계 곳곳에 있다는 각종 소환수들을 불러낼수 있는 능력이야.",
+    "english": "It summons creatures found throughout the world.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      38,
+      "세계 곳곳에 있다는 각종 소환수들을 불러낼수 있는 능력이야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "It summons creatures found throughout the world."
+  },
+  {
+    "id": "tutorial-7bc3e4779718",
+    "source": "물론 그 소환수에 해당하는 아이템을 장비해야 쓸수 있겠지?",
+    "english": "You must equip that summon's matching item too.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      39,
+      "물론 그 소환수에 해당하는 아이템을 장비해야 쓸수 있겠지?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "You must equip that summon's matching item too."
+  },
+  {
+    "id": "tutorial-082d6ae6b09f",
+    "source": "즉,소환이건 초필살기이건 어빌리티와 무기...둘다 만족해야 사용할수 있고",
+    "english": "Summons and ultimate attacks need both the ability and the weapon.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      40,
+      "즉,소환이건 초필살기이건 어빌리티와 무기...둘다 만족해야 사용할수 있고",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Summons and ultimate attacks need both the ability and the weapon."
+  },
+  {
+    "id": "tutorial-d97a6569b1b7",
+    "source": "몇몇 주요한 초 필살기는 특정한 캐릭터만 쓸수 있다고 정리될수 있겠지.",
+    "english": "Some major ultimate attacks are limited to specific characters.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      41,
+      "몇몇 주요한 초 필살기는 특정한 캐릭터만 쓸수 있다고 정리될수 있겠지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Some major ultimate attacks are limited to specific characters."
+  },
+  {
+    "id": "tutorial-dbac0c904a26",
+    "source": "전직과 어빌리티에 관한 내용 숙지후 남서쪽 통로로 이동",
+    "english": "Learn classes and abilities; use southwest passage.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      42,
+      "전직과 어빌리티에 관한 내용 숙지후 남서쪽 통로로 이동",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Learn classes and abilities; use southwest passage."
+  },
+  {
+    "id": "tutorial-8f301154f208",
+    "source": "자,이제 대충 이 층에서의 볼일은 끝난것 같으니 남서쪽을 통해 다음 층으로 내려가도록 하자.",
+    "english": "We are done here. Take the southwest passage down.",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      43,
+      "자,이제 대충 이 층에서의 볼일은 끝난것 같으니 남서쪽을 통해 다음 층으로 내려가도록 하자.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "We are done here. Take the southwest passage down."
+  },
+  {
+    "id": "tutorial-9d28a39fbee0",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0416.dlg",
+    "template": [
+      "0416.dlg",
+      44,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-214e6cbac91c",
+    "source": "무영릉 3F",
+    "english": "Tomb 3F",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      1,
+      "무영릉 3F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 3F"
+  },
+  {
+    "id": "tutorial-d0928a09f062",
+    "source": "온도시스템에 대하여 숙지후 서쪽통로로 이동",
+    "english": "Learn temperature; take the west passage.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      2,
+      "온도시스템에 대하여 숙지후 서쪽통로로 이동",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Learn temperature; take the west passage."
+  },
+  {
+    "id": "tutorial-cff511b8f94d",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-d478eacd6668",
+    "source": "자,너도 온도에 관해서는 어느정도 알고 있겠지?",
+    "english": "You know something about temperature, right?",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      4,
+      "자,너도 온도에 관해서는 어느정도 알고 있겠지?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "You know something about temperature, right?"
+  },
+  {
+    "id": "tutorial-992fa406ccca",
+    "source": "뭐,덥다 춥다정도는 알아요.",
+    "english": "I know hot and cold.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      5,
+      "뭐,덥다 춥다정도는 알아요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "I know hot and cold."
+  },
+  {
+    "id": "tutorial-7f4a8951175d",
+    "source": "화면위의 데이터박스를 살펴보면 가로로 길게 그려진 온도계가 있는데 왼쪽의 파란색부분으로 게이지가 이동할수록 춥다는 이야기고, 오른쪽의 붉은쪽으로 이동할수록 덥다는 이야기이지.",
+    "english": "The gauge in the top data box is a thermometer. Moving left into blue means colder; right into red means hotter.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      6,
+      "화면위의 데이터박스를 살펴보면 가로로 길게 그려진 온도계가 있는데 왼쪽의 파란색부분으로 게이지가 이동할수록 춥다는 이야기고, 오른쪽의 붉은쪽으로 이동할수록 덥다는 이야기이지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "The gauge in the top data box is a thermometer. Moving left into blue means colder; right into red means hotter."
+  },
+  {
+    "id": "tutorial-5c06a804bcf2",
+    "source": "현재는 가운데 있으니 아주 쾌적한 상태네요.",
+    "english": "Centered means comfortable.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      7,
+      "현재는 가운데 있으니 아주 쾌적한 상태네요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Centered means comfortable."
+  },
+  {
+    "id": "tutorial-d5d4d27a31f9",
+    "source": "뭐,그렇긴 한데 이 동굴의 슬라임중 파란슬라임과 빨강슬라임은 주변의 온도를 조절하는 필드마법을 쓰니까 주의해야 한다.",
+    "english": "Yes, but blue and red slimes use field magic that changes the nearby temperature.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      8,
+      "뭐,그렇긴 한데 이 동굴의 슬라임중 파란슬라임과 빨강슬라임은 주변의 온도를 조절하는 필드마법을 쓰니까 주의해야 한다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Yes, but blue and red slimes use field magic that changes the nearby temperature."
+  },
+  {
+    "id": "tutorial-441b14d5018d",
+    "source": "필드마법이요?",
+    "english": "Field magic?",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      9,
+      "필드마법이요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Field magic?"
+  },
+  {
+    "id": "tutorial-c7b0acd088bd",
+    "source": "주변에 냉기나 열기를 생성시키는 마법인데 그 영역안에 들어간 캐릭터는 얼거나 타게되지.",
+    "english": "It creates cold or heat. Characters inside its area may freeze or burn.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      10,
+      "주변에 냉기나 열기를 생성시키는 마법인데 그 영역안에 들어간 캐릭터는 얼거나 타게되지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "It creates cold or heat. Characters inside its area may freeze or burn."
+  },
+  {
+    "id": "tutorial-d44682948720",
+    "source": "뭐,직접 보면 알수 있을거야.",
+    "english": "You will see.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      11,
+      "뭐,직접 보면 알수 있을거야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "You will see."
+  },
+  {
+    "id": "tutorial-15b5715f64a6",
+    "source": "어쨌든,기분좋은 곳은 아니니 어느정도 알겠으면 서쪽으로 해서 이곳을 빠져나가자고!",
+    "english": "Once you understand, leave this unpleasant place through the west.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      12,
+      "어쨌든,기분좋은 곳은 아니니 어느정도 알겠으면 서쪽으로 해서 이곳을 빠져나가자고!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Once you understand, leave this unpleasant place through the west."
+  },
+  {
+    "id": "tutorial-d2a6bbb5aa2f",
+    "source": "참,너 상자여는 방법은 알고 있냐?",
+    "english": "Know how to open chests?",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      13,
+      "참,너 상자여는 방법은 알고 있냐?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Know how to open chests?"
+  },
+  {
+    "id": "tutorial-28a3c6bd54aa",
+    "source": "상자요?",
+    "english": "Chests?",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      14,
+      "상자요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Chests?"
+  },
+  {
+    "id": "tutorial-cd09d770a027",
+    "source": "상자는 나무상자와 금속상자...두가지가 있는데",
+    "english": "There are wooden and metal chests.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      15,
+      "상자는 나무상자와 금속상자...두가지가 있는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "There are wooden and metal chests."
+  },
+  {
+    "id": "tutorial-9a41637064de",
+    "source": "나무상자는 그 바로 앞에 서서 다음턴까지 기다리면 아무나 열수 있지.",
+    "english": "Anyone can open wood chests: stand before one and wait a turn.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      16,
+      "나무상자는 그 바로 앞에 서서 다음턴까지 기다리면 아무나 열수 있지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Anyone can open wood chests: stand before one and wait a turn."
+  },
+  {
+    "id": "tutorial-bda1d69abbd9",
+    "source": "주의할점은 바로 정면에서만 열수 있다는 것과 다음턴까지 기다려야 한다는 점이지.",
+    "english": "You must face it from the front and wait until your next turn.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      17,
+      "주의할점은 바로 정면에서만 열수 있다는 것과 다음턴까지 기다려야 한다는 점이지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "You must face it from the front and wait until your next turn."
+  },
+  {
+    "id": "tutorial-02aa304a9ea5",
+    "source": "금속상자는...좀 열기 힘든데...어빌리티중에 '잠긴상자열기'라는 능력을 익혀야 되지.",
+    "english": "Metal chests require the Open Locked Chest ability.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      18,
+      "금속상자는...좀 열기 힘든데...어빌리티중에 '잠긴상자열기'라는 능력을 익혀야 되지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Metal chests require the Open Locked Chest ability."
+  },
+  {
+    "id": "tutorial-7e19613781b8",
+    "source": "레인져나 스카우트계열 직업이 가지고 있는데",
+    "english": "Rangers and Scouts can learn it.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      19,
+      "레인져나 스카우트계열 직업이 가지고 있는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Rangers and Scouts can learn it."
+  },
+  {
+    "id": "tutorial-5f0862f7c6f8",
+    "source": "어빌리티를 얻더라도 다른직업으로 전직하면 어빌리티를 쓸수 없다는 점은 마찬가지 이지.",
+    "english": "After changing class, unsupported abilities cannot be used.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      20,
+      "어빌리티를 얻더라도 다른직업으로 전직하면 어빌리티를 쓸수 없다는 점은 마찬가지 이지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "After changing class, unsupported abilities cannot be used."
+  },
+  {
+    "id": "tutorial-6fdc45ec9ef3",
+    "source": "다음은...군단전투인데...지금 부하들이 없으니 일단 저 도마뱀녀석 친구들을 이용하자.",
+    "english": "Next is legion combat. We have no troops, so we will use those lizards.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      21,
+      "다음은...군단전투인데...지금 부하들이 없으니 일단 저 도마뱀녀석 친구들을 이용하자.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Next is legion combat. We have no troops, so we will use those lizards."
+  },
+  {
+    "id": "tutorial-636a777912d9",
+    "source": "다음 동굴에서 전투가 시작되면 배치메뉴가 뜰텐데 용병을 달아주고 싶은 캐릭터의 얼굴을 오른쪽으로 클릭하면 각종 메뉴가 뜨게되지.",
+    "english": "At the next battle, deployment opens. Right-click a character portrait to assign mercenaries and other options.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      22,
+      "다음 동굴에서 전투가 시작되면 배치메뉴가 뜰텐데 용병을 달아주고 싶은 캐릭터의 얼굴을 오른쪽으로 클릭하면 각종 메뉴가 뜨게되지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "At the next battle, deployment opens. Right-click a character portrait to assign mercenaries and other options."
+  },
+  {
+    "id": "tutorial-ce73c4c7ee43",
+    "source": "뭐,조금 복잡하지만 한번해보면 알거야.",
+    "english": "It sounds complex, but try it once.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      23,
+      "뭐,조금 복잡하지만 한번해보면 알거야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "It sounds complex, but try it once."
+  },
+  {
+    "id": "tutorial-3413e5f98bb7",
+    "source": "그리고,뜻대로 배치하지 못했을때는 메인메뉴에서 전투처음부터를  선택해서 다시한번 /n해보면 될테고...",
+    "english": "If deployment goes wrong, choose Restart in the main menu and try again.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      24,
+      "그리고,뜻대로 배치하지 못했을때는 메인메뉴에서 전투처음부터를  선택해서 다시한번 /n해보면 될테고...",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "If deployment goes wrong, choose Restart in the main menu and try again."
+  },
+  {
+    "id": "tutorial-c999c8ec8c5b",
+    "source": "꾸꾸!",
+    "english": "Kuku!",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      25,
+      "꾸꾸!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Kuku!"
+  },
+  {
+    "id": "tutorial-25b1da8cce6e",
+    "source": "그래,여기 이녀석은 잠긴상자를 여는 능력을 가지고 있으니 한번 테스트해 보도록!",
+    "english": "This one can open locked chests. Test that ability now.",
+    "status": "translated",
+    "context": "0417.dlg",
+    "template": [
+      "0417.dlg",
+      26,
+      "그래,여기 이녀석은 잠긴상자를 여는 능력을 가지고 있으니 한번 테스트해 보도록!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "This one can open locked chests. Test that ability now."
+  },
+  {
+    "id": "tutorial-1296a50fd372",
+    "source": "무영릉 4F",
+    "english": "Tomb 4F",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      1,
+      "무영릉 4F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 4F"
+  },
+  {
+    "id": "tutorial-9d7f1dee099b",
+    "source": "적 부대의 전멸",
+    "english": "Defeat enemies",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      2,
+      "적 부대의 전멸",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Defeat enemies"
+  },
+  {
+    "id": "tutorial-7ed1f7445060",
+    "source": "아군 부대의 전멸",
+    "english": "All allies lost",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      3,
+      "아군 부대의 전멸",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "All allies lost"
+  },
+  {
+    "id": "tutorial-74087230e76d",
+    "source": "자,한번 군단전투를 해 볼까?",
+    "english": "Ready to try legion combat?",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      4,
+      "자,한번 군단전투를 해 볼까?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Ready to try legion combat?"
+  },
+  {
+    "id": "tutorial-93f2daaf7166",
+    "source": "군단전투라고 특별히 다를것은 없는데 주의할점은 평소의 어빌리티를 사용하지 못한다는 점이지.",
+    "english": "Legion combat is similar, but you cannot use normal abilities.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      5,
+      "군단전투라고 특별히 다를것은 없는데 주의할점은 평소의 어빌리티를 사용하지 못한다는 점이지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Legion combat is similar, but you cannot use normal abilities."
+  },
+  {
+    "id": "tutorial-0982334bea7e",
+    "source": "파란영역으로 이동,붉은영역으로 공격...알겠지?",
+    "english": "Blue is movement; red is attack.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      6,
+      "파란영역으로 이동,붉은영역으로 공격...알겠지?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Blue is movement; red is attack."
+  },
+  {
+    "id": "tutorial-025ae3f952f1",
+    "source": "군단상태에서 어빌리티를 쓰면 여러가지 군단명령어가 나오는데",
+    "english": "Using Ability in a legion shows several legion commands.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      7,
+      "군단상태에서 어빌리티를 쓰면 여러가지 군단명령어가 나오는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Using Ability in a legion shows several legion commands."
+  },
+  {
+    "id": "tutorial-9852a27027e6",
+    "source": "이들은 크게 두가지로 구분될수 있어.",
+    "english": "They fall into two groups.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      8,
+      "이들은 크게 두가지로 구분될수 있어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "They fall into two groups."
+  },
+  {
+    "id": "tutorial-9c28abbc7905",
+    "source": "이동과 공격을 동시에 하는 명령과 제자리에서 공격만 하는 공격이 있는데",
+    "english": "Some move and attack together; others attack in place.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      9,
+      "이동과 공격을 동시에 하는 명령과 제자리에서 공격만 하는 공격이 있는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Some move and attack together; others attack in place."
+  },
+  {
+    "id": "tutorial-2c0c5db774fa",
+    "source": "후자의 경우에는 공격후 이동하거나 제자리서 회복할수가 있는데",
+    "english": "After attacking in place, move or recover.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      10,
+      "후자의 경우에는 공격후 이동하거나 제자리서 회복할수가 있는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "After attacking in place, move or recover."
+  },
+  {
+    "id": "tutorial-9b009c09a646",
+    "source": "'풍림화산','유유자적','방약무인'이 여기에 해당하지.",
+    "english": "Tactics, Skirmish, and Rampage attack in place.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      11,
+      "'풍림화산','유유자적','방약무인'이 여기에 해당하지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tactics, Skirmish, and Rampage attack in place."
+  },
+  {
+    "id": "tutorial-bc4fc4f33360",
+    "source": "세부적인 차이는 공격의 적극성에서 찾을수 있는데 ",
+    "english": "They differ in aggression.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      12,
+      "세부적인 차이는 공격의 적극성에서 찾을수 있는데 ",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "They differ in aggression."
+  },
+  {
+    "id": "tutorial-bfab89954e09",
+    "source": "풍림화산의 경우에는 지정한 캐릭터만, 유유자적의 경우에는 그 근방의 캐릭터만, 방약무인은 근방의 아무나 공격할수 있는 상대를 공격하지.",
+    "english": "Tactics attacks the chosen foe. Skirmish attacks nearby foes. Rampage attacks any reachable foe.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      13,
+      "풍림화산의 경우에는 지정한 캐릭터만, 유유자적의 경우에는 그 근방의 캐릭터만, 방약무인은 근방의 아무나 공격할수 있는 상대를 공격하지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tactics attacks the chosen foe. Skirmish attacks nearby foes. Rampage attacks any reachable foe."
+  },
+  {
+    "id": "tutorial-54c2335b05f5",
+    "source": "이동과 공격을 동시에하는 명령 역시 세가지가 있는데",
+    "english": "Three commands move and attack.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      14,
+      "이동과 공격을 동시에하는 명령 역시 세가지가 있는데",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Three commands move and attack."
+  },
+  {
+    "id": "tutorial-d6895bbac98b",
+    "source": "전광석화,질풍노도,경천동지가 여기 해당하지.",
+    "english": "Blitz, Charge, and Quake.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      15,
+      "전광석화,질풍노도,경천동지가 여기 해당하지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Blitz, Charge, and Quake."
+  },
+  {
+    "id": "tutorial-cf2df2b33ced",
+    "source": "직접 해보면 차이점을 느낄수 있을 거야.",
+    "english": "Try them to feel the differences.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      16,
+      "직접 해보면 차이점을 느낄수 있을 거야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Try them to feel the differences."
+  },
+  {
+    "id": "tutorial-ac251e4ef43c",
+    "source": "물론,특별히 명령을 지정해 주지 않을 경우에는 질풍도노로 행동한다는 점도 명심하고.",
+    "english": "Without a chosen command, the legion uses Charge by default.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      17,
+      "물론,특별히 명령을 지정해 주지 않을 경우에는 질풍도노로 행동한다는 점도 명심하고.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Without a chosen command, the legion uses Charge by default."
+  },
+  {
+    "id": "tutorial-1789a38b915b",
+    "source": "마지막 풍지박산은 군단해체명령인데, 해체된 군단은 자기 멋대로 움직이게 되지 주의하도록.",
+    "english": "Disband releases the legion. Its units then act independently.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      18,
+      "마지막 풍지박산은 군단해체명령인데, 해체된 군단은 자기 멋대로 움직이게 되지 주의하도록.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Disband releases the legion. Its units then act independently."
+  },
+  {
+    "id": "tutorial-088a8567cffd",
+    "source": "이곳의 적들을 상대하며 군단명령을 익혀 보도록 해라.",
+    "english": "Fight these enemies and practice legion commands.",
+    "status": "translated",
+    "context": "0418.dlg",
+    "template": [
+      "0418.dlg",
+      19,
+      "이곳의 적들을 상대하며 군단명령을 익혀 보도록 해라.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Fight these enemies and practice legion commands."
+  },
+  {
+    "id": "tutorial-5862c61b9384",
+    "source": "무영릉 5F",
+    "english": "Tomb 5F",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      1,
+      "무영릉 5F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 5F"
+  },
+  {
+    "id": "tutorial-5bbf87d24395",
+    "source": "6층으로 통하는 계단을 발견",
+    "english": "Find stairs to 6F",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      2,
+      "6층으로 통하는 계단을 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find stairs to 6F"
+  },
+  {
+    "id": "tutorial-63822c138f52",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-625b768c7969",
+    "source": "자,다음층으로 가자.",
+    "english": "Next floor.",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      4,
+      "자,다음층으로 가자.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Next floor."
+  },
+  {
+    "id": "tutorial-42bbb1c07f88",
+    "source": "/s3< 주의!!!>/n무영릉에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않습니다.",
+    "english": "/s3< WARNING! >/nTomb EXP, items, and funds/ndo not carry into the game.",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      5,
+      "/s3< 주의!!!>/n무영릉에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않습니다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "/s3< WARNING! >/nTomb EXP, items, and funds/ndo not carry into the game."
+  },
+  {
+    "id": "tutorial-6f4b00033f1c",
+    "source": "/s3< 주의!!!>/n무영릉에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않으며,/n전투도중 퀵세이브는 지원되지 않습니다.",
+    "english": "/s3< WARNING! >/nTomb rewards do not carry over./nQuick Save is unavailable in battle.",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      6,
+      "/s3< 주의!!!>/n무영릉에서 얻은 경험치와 아이템,자금등은 실제게임에 연결되지 않으며,/n전투도중 퀵세이브는 지원되지 않습니다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "/s3< WARNING! >/nTomb rewards do not carry over./nQuick Save is unavailable in battle."
+  },
+  {
+    "id": "tutorial-5c198eb83b46",
+    "source": "자 이제부터 진짜다,/n꼬마!",
+    "english": "Now it gets serious, kid!",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      7,
+      "자 이제부터 진짜다,/n꼬마!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Now it gets serious, kid!"
+  },
+  {
+    "id": "tutorial-db66ff86716a",
+    "source": "이 지하에는 뭐가 있는 거죠>",
+    "english": "What is down here?",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      8,
+      "이 지하에는 뭐가 있는 거죠>",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What is down here?"
+  },
+  {
+    "id": "tutorial-9414102d7a91",
+    "source": "이 지하에는 뭐가 있는 거죠?",
+    "english": "What is down here?",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      9,
+      "이 지하에는 뭐가 있는 거죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What is down here?"
+  },
+  {
+    "id": "tutorial-76a10d14dc11",
+    "source": "뭐,정말 멋진 보물들이 있지 않겠어?",
+    "english": "Maybe some wonderful treasure?",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      10,
+      "뭐,정말 멋진 보물들이 있지 않겠어?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Maybe some wonderful treasure?"
+  },
+  {
+    "id": "tutorial-166a35b605e5",
+    "source": "사실은 나도 잘 몰라.",
+    "english": "I do not know.",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      11,
+      "사실은 나도 잘 몰라.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "I do not know."
+  },
+  {
+    "id": "tutorial-972d81150d6e",
+    "source": "꾸우!",
+    "english": "Kuu!",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      12,
+      "꾸우!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Kuu!"
+  },
+  {
+    "id": "tutorial-9a06dcde48b6",
+    "source": "어쨌든,지루하겠지만 끝까지 내려가 보면 뭔가 있겠지.",
+    "english": "Maybe something waits at the bottom.",
+    "status": "translated",
+    "context": "0420.dlg",
+    "template": [
+      "0420.dlg",
+      13,
+      "어쨌든,지루하겠지만 끝까지 내려가 보면 뭔가 있겠지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Maybe something waits at the bottom."
+  },
+  {
+    "id": "tutorial-80e944f506e9",
+    "source": "무영릉 6F",
+    "english": "Tomb 6F",
+    "status": "translated",
+    "context": "0421.dlg",
+    "template": [
+      "0421.dlg",
+      1,
+      "무영릉 6F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 6F"
+  },
+  {
+    "id": "tutorial-a8f0ecdfb9b9",
+    "source": "7층으로 통하는 계단의 발견",
+    "english": "Find stairs to 7F",
+    "status": "translated",
+    "context": "0421.dlg",
+    "template": [
+      "0421.dlg",
+      2,
+      "7층으로 통하는 계단의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find stairs to 7F"
+  },
+  {
+    "id": "tutorial-7b82a1d87cbc",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0421.dlg",
+    "template": [
+      "0421.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-05f9f2f5c41f",
+    "source": "무영릉 7F",
+    "english": "Tomb 7F",
+    "status": "translated",
+    "context": "0422.dlg",
+    "template": [
+      "0422.dlg",
+      1,
+      "무영릉 7F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 7F"
+  },
+  {
+    "id": "tutorial-6ea2ea2e7d21",
+    "source": "8층으로 통하는 계단의 발견",
+    "english": "Find stairs to 8F",
+    "status": "translated",
+    "context": "0422.dlg",
+    "template": [
+      "0422.dlg",
+      2,
+      "8층으로 통하는 계단의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find stairs to 8F"
+  },
+  {
+    "id": "tutorial-9a93184f19ae",
+    "source": "무영릉 8F",
+    "english": "Tomb 8F",
+    "status": "translated",
+    "context": "0423.dlg",
+    "template": [
+      "0423.dlg",
+      1,
+      "무영릉 8F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 8F"
+  },
+  {
+    "id": "tutorial-c369148698e1",
+    "source": "9층으로 통하는 통로의 발견",
+    "english": "Find route to 9F",
+    "status": "translated",
+    "context": "0423.dlg",
+    "template": [
+      "0423.dlg",
+      2,
+      "9층으로 통하는 통로의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 9F"
+  },
+  {
+    "id": "tutorial-095cc5e270eb",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0423.dlg",
+    "template": [
+      "0423.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-6247e022d400",
+    "source": "무영릉 9F",
+    "english": "Tomb 9F",
+    "status": "translated",
+    "context": "0424.dlg",
+    "template": [
+      "0424.dlg",
+      1,
+      "무영릉 9F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 9F"
+  },
+  {
+    "id": "tutorial-10461a01628d",
+    "source": "10층으로 통하는 통로의 발견",
+    "english": "Find route to 10F",
+    "status": "translated",
+    "context": "0424.dlg",
+    "template": [
+      "0424.dlg",
+      2,
+      "10층으로 통하는 통로의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 10F"
+  },
+  {
+    "id": "tutorial-92736bb3f165",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0424.dlg",
+    "template": [
+      "0424.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-c939283d9a78",
+    "source": "무영릉 10F",
+    "english": "Tomb 10F",
+    "status": "translated",
+    "context": "0425.dlg",
+    "template": [
+      "0425.dlg",
+      1,
+      "무영릉 10F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 10F"
+  },
+  {
+    "id": "tutorial-37ef12591c31",
+    "source": "11층으로 통하는 통로의 발견",
+    "english": "Find route to 11F",
+    "status": "translated",
+    "context": "0425.dlg",
+    "template": [
+      "0425.dlg",
+      2,
+      "11층으로 통하는 통로의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 11F"
+  },
+  {
+    "id": "tutorial-7259e592768f",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0425.dlg",
+    "template": [
+      "0425.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-857ed5b2d351",
+    "source": "무영릉 11F",
+    "english": "Tomb 11F",
+    "status": "translated",
+    "context": "0426.dlg",
+    "template": [
+      "0426.dlg",
+      1,
+      "무영릉 11F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 11F"
+  },
+  {
+    "id": "tutorial-3340fa017b08",
+    "source": "12층으로 통하는 통로발견",
+    "english": "Find route to 12F",
+    "status": "translated",
+    "context": "0426.dlg",
+    "template": [
+      "0426.dlg",
+      2,
+      "12층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 12F"
+  },
+  {
+    "id": "tutorial-282ec9e79ac4",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0426.dlg",
+    "template": [
+      "0426.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-bd3ae5ce619f",
+    "source": "무영릉 12F",
+    "english": "Tomb 12F",
+    "status": "translated",
+    "context": "0427.dlg",
+    "template": [
+      "0427.dlg",
+      1,
+      "무영릉 12F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 12F"
+  },
+  {
+    "id": "tutorial-6273b4b11ad7",
+    "source": "13층으로 통하는 통로발견",
+    "english": "Find route to 13F",
+    "status": "translated",
+    "context": "0427.dlg",
+    "template": [
+      "0427.dlg",
+      2,
+      "13층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 13F"
+  },
+  {
+    "id": "tutorial-0396a81df9b0",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0427.dlg",
+    "template": [
+      "0427.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-26a020fad64e",
+    "source": "무영릉 13층",
+    "english": "Tomb 13F",
+    "status": "translated",
+    "context": "0428.dlg",
+    "template": [
+      "0428.dlg",
+      1,
+      "무영릉 13층",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 13F"
+  },
+  {
+    "id": "tutorial-b90a351d237d",
+    "source": "14층으로 통하는 통로발견",
+    "english": "Find route to 14F",
+    "status": "translated",
+    "context": "0428.dlg",
+    "template": [
+      "0428.dlg",
+      2,
+      "14층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 14F"
+  },
+  {
+    "id": "tutorial-3a1c88126366",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0428.dlg",
+    "template": [
+      "0428.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-fece12cebd76",
+    "source": "무영릉 14F",
+    "english": "Tomb 14F",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      1,
+      "무영릉 14F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 14F"
+  },
+  {
+    "id": "tutorial-d73a7c90fee3",
+    "source": "15층으로 통하는 통로발견",
+    "english": "Find route to 15F",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      2,
+      "15층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 15F"
+  },
+  {
+    "id": "tutorial-1852a4a0b064",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-0a33c98340ff",
+    "source": "근데...기파랑...",
+    "english": "Gipayrang...",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      4,
+      "근데...기파랑...",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Gipayrang..."
+  },
+  {
+    "id": "tutorial-4e5a3d06ee78",
+    "source": "왜그래?",
+    "english": "What?",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      5,
+      "왜그래?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What?"
+  },
+  {
+    "id": "tutorial-9d7fa0e575cc",
+    "source": "늘 가지고 다니는 그 낡은 칼은 뭐죠?",
+    "english": "What is that old sword you carry?",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      6,
+      "늘 가지고 다니는 그 낡은 칼은 뭐죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What is that old sword you carry?"
+  },
+  {
+    "id": "tutorial-3060942e870a",
+    "source": "이거...지옥도라고 하지.",
+    "english": "This is Jigokdo.",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      7,
+      "이거...지옥도라고 하지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "This is Jigokdo."
+  },
+  {
+    "id": "tutorial-1ff4285de9e6",
+    "source": "지옥도요?",
+    "english": "Jigokdo?",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      8,
+      "지옥도요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Jigokdo?"
+  },
+  {
+    "id": "tutorial-3eb1a6cbc72e",
+    "source": "꾸꾸",
+    "english": "Kuku",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      9,
+      "꾸꾸",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Kuku"
+  },
+  {
+    "id": "tutorial-56ed217d9175",
+    "source": "오래전에 쓰던 검인데...이젠 낡아서 더이상 사용할수 없게 되었어.",
+    "english": "I used it long ago. It is too worn to use normally now.",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      10,
+      "오래전에 쓰던 검인데...이젠 낡아서 더이상 사용할수 없게 되었어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "I used it long ago. It is too worn to use normally now."
+  },
+  {
+    "id": "tutorial-2fd453c91ddb",
+    "source": "아아...그런데 왜 가지고 다니죠?",
+    "english": "Why carry it?",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      11,
+      "아아...그런데 왜 가지고 다니죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Why carry it?"
+  },
+  {
+    "id": "tutorial-f7117b58658b",
+    "source": "그건 말이지...이 칼로만 나 기파랑이 자랑하는 초필살기를 쓸수 있기 때문이지.",
+    "english": "Only this sword can unleash my greatest ultimate attack.",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      12,
+      "그건 말이지...이 칼로만 나 기파랑이 자랑하는 초필살기를 쓸수 있기 때문이지.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Only this sword can unleash my greatest ultimate attack."
+  },
+  {
+    "id": "tutorial-3dba292b7bea",
+    "source": "그게 뭔데요?",
+    "english": "What is it?",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      13,
+      "그게 뭔데요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What is it?"
+  },
+  {
+    "id": "tutorial-072bd50458a7",
+    "source": "그건 말이야...음음...나중에 이야기해줄께.",
+    "english": "Well... I will tell you later.",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      14,
+      "그건 말이야...음음...나중에 이야기해줄께.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Well... I will tell you later."
+  },
+  {
+    "id": "tutorial-9affc4081578",
+    "source": "어쨌든,그 필살기는 칼에 너무 무리를 주기 때문에 일반검으로는 사용할수 없어.",
+    "english": "That attack strains the blade too much for an ordinary sword.",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      15,
+      "어쨌든,그 필살기는 칼에 너무 무리를 주기 때문에 일반검으로는 사용할수 없어.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "That attack strains the blade too much for an ordinary sword."
+  },
+  {
+    "id": "tutorial-d7eeec262075",
+    "source": "그리고,이 칼로도 아마...한번정도 밖에 더 사용을 못할거야.",
+    "english": "Even Jigokdo may survive only once more.",
+    "status": "translated",
+    "context": "0429.dlg",
+    "template": [
+      "0429.dlg",
+      16,
+      "그리고,이 칼로도 아마...한번정도 밖에 더 사용을 못할거야.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Even Jigokdo may survive only once more."
+  },
+  {
+    "id": "tutorial-77186e374fb7",
+    "source": "무영릉 15F",
+    "english": "Tomb 15F",
+    "status": "translated",
+    "context": "0430.dlg",
+    "template": [
+      "0430.dlg",
+      1,
+      "무영릉 15F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 15F"
+  },
+  {
+    "id": "tutorial-b943772678f9",
+    "source": "16층으로 통하는 통로발견",
+    "english": "Find route to 16F",
+    "status": "translated",
+    "context": "0430.dlg",
+    "template": [
+      "0430.dlg",
+      2,
+      "16층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 16F"
+  },
+  {
+    "id": "tutorial-1b8e713bea9e",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0430.dlg",
+    "template": [
+      "0430.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-7689a964cb4b",
+    "source": "무영릉 16F",
+    "english": "Tomb 16F",
+    "status": "translated",
+    "context": "0431.dlg",
+    "template": [
+      "0431.dlg",
+      1,
+      "무영릉 16F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 16F"
+  },
+  {
+    "id": "tutorial-68b916b8641f",
+    "source": "17층으로 통하는 통로발견",
+    "english": "Find route to 17F",
+    "status": "translated",
+    "context": "0431.dlg",
+    "template": [
+      "0431.dlg",
+      2,
+      "17층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 17F"
+  },
+  {
+    "id": "tutorial-c84d41a01300",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0431.dlg",
+    "template": [
+      "0431.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-ba2c115f3e6c",
+    "source": "무영릉 17F",
+    "english": "Tomb 17F",
+    "status": "translated",
+    "context": "0432.dlg",
+    "template": [
+      "0432.dlg",
+      1,
+      "무영릉 17F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 17F"
+  },
+  {
+    "id": "tutorial-389e76836855",
+    "source": "18층으로 통하는 통로발견",
+    "english": "Find route to 18F",
+    "status": "translated",
+    "context": "0432.dlg",
+    "template": [
+      "0432.dlg",
+      2,
+      "18층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 18F"
+  },
+  {
+    "id": "tutorial-c217c3b66df5",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0432.dlg",
+    "template": [
+      "0432.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-ade2397132eb",
+    "source": "무영릉 18F",
+    "english": "Tomb 18F",
+    "status": "translated",
+    "context": "0433.dlg",
+    "template": [
+      "0433.dlg",
+      1,
+      "무영릉 18F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 18F"
+  },
+  {
+    "id": "tutorial-a8b4a80a47b0",
+    "source": "19층으로 통하는 통로발견",
+    "english": "Find route to 19F",
+    "status": "translated",
+    "context": "0433.dlg",
+    "template": [
+      "0433.dlg",
+      2,
+      "19층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 19F"
+  },
+  {
+    "id": "tutorial-c8943c3ab5cd",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0433.dlg",
+    "template": [
+      "0433.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-8f2f66912963",
+    "source": "무영릉 19F",
+    "english": "Tomb 19F",
+    "status": "translated",
+    "context": "0434.dlg",
+    "template": [
+      "0434.dlg",
+      1,
+      "무영릉 19F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 19F"
+  },
+  {
+    "id": "tutorial-420656760d89",
+    "source": "20층으로 통하는 통로발견",
+    "english": "Find route to 20F",
+    "status": "translated",
+    "context": "0434.dlg",
+    "template": [
+      "0434.dlg",
+      2,
+      "20층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route to 20F"
+  },
+  {
+    "id": "tutorial-15d3c21c5909",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0434.dlg",
+    "template": [
+      "0434.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-bfa3a6906922",
+    "source": "무영릉 20F",
+    "english": "Tomb 20F",
+    "status": "translated",
+    "context": "0435.dlg",
+    "template": [
+      "0435.dlg",
+      1,
+      "무영릉 20F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 20F"
+  },
+  {
+    "id": "tutorial-acf9000b0fab",
+    "source": "최하층으로 통하는 통로발견",
+    "english": "Find the lowest floor",
+    "status": "translated",
+    "context": "0435.dlg",
+    "template": [
+      "0435.dlg",
+      2,
+      "최하층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find the lowest floor"
+  },
+  {
+    "id": "tutorial-a6c0cef9bed5",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0435.dlg",
+    "template": [
+      "0435.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-fde40c1aa3f2",
+    "source": "19층으로 돌아간다.",
+    "english": "Return to 19F",
+    "status": "translated",
+    "context": "0436.dlg",
+    "template": [
+      "0436.dlg",
+      1,
+      "19층으로 돌아간다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Return to 19F"
+  },
+  {
+    "id": "tutorial-04b43b2f4b5e",
+    "source": "무영릉 20F",
+    "english": "Tomb 20F",
+    "status": "translated",
+    "context": "0436.dlg",
+    "template": [
+      "0436.dlg",
+      2,
+      "무영릉 20F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 20F"
+  },
+  {
+    "id": "tutorial-3e506e27e33a",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0436.dlg",
+    "template": [
+      "0436.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-c7b66fc005bb",
+    "source": "무영릉 18F",
+    "english": "Tomb 18F",
+    "status": "translated",
+    "context": "0437.dlg",
+    "template": [
+      "0437.dlg",
+      1,
+      "무영릉 18F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 18F"
+  },
+  {
+    "id": "tutorial-0e606845a5c5",
+    "source": "아래층으로 통하는 통로 발견",
+    "english": "Find route down",
+    "status": "translated",
+    "context": "0437.dlg",
+    "template": [
+      "0437.dlg",
+      2,
+      "아래층으로 통하는 통로 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route down"
+  },
+  {
+    "id": "tutorial-75269432e070",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0437.dlg",
+    "template": [
+      "0437.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-2ddcc45fa105",
+    "source": "무영릉 17F",
+    "english": "Tomb 17F",
+    "status": "translated",
+    "context": "0438.dlg",
+    "template": [
+      "0438.dlg",
+      1,
+      "무영릉 17F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 17F"
+  },
+  {
+    "id": "tutorial-38906321730e",
+    "source": "아래층으로 통하는 통로의 발견",
+    "english": "Find route down",
+    "status": "translated",
+    "context": "0438.dlg",
+    "template": [
+      "0438.dlg",
+      2,
+      "아래층으로 통하는 통로의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route down"
+  },
+  {
+    "id": "tutorial-69028f891189",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0438.dlg",
+    "template": [
+      "0438.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-d718e2fbd443",
+    "source": "무영릉 15F",
+    "english": "Tomb 15F",
+    "status": "translated",
+    "context": "0439.dlg",
+    "template": [
+      "0439.dlg",
+      1,
+      "무영릉 15F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 15F"
+  },
+  {
+    "id": "tutorial-5b6ae2f67902",
+    "source": "아래층으로 통하는 통로발견",
+    "english": "Find route down",
+    "status": "translated",
+    "context": "0439.dlg",
+    "template": [
+      "0439.dlg",
+      2,
+      "아래층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route down"
+  },
+  {
+    "id": "tutorial-8609df8440de",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0439.dlg",
+    "template": [
+      "0439.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-de8e19927d93",
+    "source": "무영릉 13F",
+    "english": "Tomb 13F",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      1,
+      "무영릉 13F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 13F"
+  },
+  {
+    "id": "tutorial-b4fa85364530",
+    "source": "아래층으로 통하는 통로발견",
+    "english": "Find route down",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      2,
+      "아래층으로 통하는 통로발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route down"
+  },
+  {
+    "id": "tutorial-bc56ff1b56cc",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-4f24dc2bc3ec",
+    "source": "그런데,지옥도의 필살기 이름은 왜 안가르켜 주는 거죠?",
+    "english": "Why hide the name of Jigokdo's ultimate?",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      4,
+      "그런데,지옥도의 필살기 이름은 왜 안가르켜 주는 거죠?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Why hide the name of Jigokdo's ultimate?"
+  },
+  {
+    "id": "tutorial-ed1625ceb55a",
+    "source": "그건말야...하하하!",
+    "english": "Well... Ha ha ha!",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      5,
+      "그건말야...하하하!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Well... Ha ha ha!"
+  },
+  {
+    "id": "tutorial-1dedb22dc8c6",
+    "source": "꾸우",
+    "english": "Kuu.",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      6,
+      "꾸우",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Kuu."
+  },
+  {
+    "id": "tutorial-20c5f5bbcc32",
+    "source": "하하하...좀 촌스러워서 그래.",
+    "english": "Ha ha... The name is corny.",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      7,
+      "하하하...좀 촌스러워서 그래.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Ha ha... The name is corny."
+  },
+  {
+    "id": "tutorial-0eac47969166",
+    "source": "촌스럽다고요?",
+    "english": "Corny?",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      8,
+      "촌스럽다고요?",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Corny?"
+  },
+  {
+    "id": "tutorial-60efc9dcd283",
+    "source": "뭐,나도 스승님에게 전수받은 기술이니 어쩔수 없지 뭐.",
+    "english": "My master taught it to me, so I cannot change it.",
+    "status": "translated",
+    "context": "0440.dlg",
+    "template": [
+      "0440.dlg",
+      9,
+      "뭐,나도 스승님에게 전수받은 기술이니 어쩔수 없지 뭐.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "My master taught it to me, so I cannot change it."
+  },
+  {
+    "id": "tutorial-a3218ed73044",
+    "source": "무영릉 10층",
+    "english": "Tomb 10F",
+    "status": "translated",
+    "context": "0441.dlg",
+    "template": [
+      "0441.dlg",
+      1,
+      "무영릉 10층",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 10F"
+  },
+  {
+    "id": "tutorial-5e641c78e500",
+    "source": "아랫층으로 통하는 통로의 발견",
+    "english": "Find route down",
+    "status": "translated",
+    "context": "0441.dlg",
+    "template": [
+      "0441.dlg",
+      2,
+      "아랫층으로 통하는 통로의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route down"
+  },
+  {
+    "id": "tutorial-a1809b624e88",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0441.dlg",
+    "template": [
+      "0441.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-70cefece07ec",
+    "source": "무영릉 8층",
+    "english": "Tomb 8F",
+    "status": "translated",
+    "context": "0442.dlg",
+    "template": [
+      "0442.dlg",
+      1,
+      "무영릉 8층",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 8F"
+  },
+  {
+    "id": "tutorial-2ccbcd65d7ec",
+    "source": "아래로통하는 통로의 발견",
+    "english": "Find route down",
+    "status": "translated",
+    "context": "0442.dlg",
+    "template": [
+      "0442.dlg",
+      2,
+      "아래로통하는 통로의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route down"
+  },
+  {
+    "id": "tutorial-8db67a2363cb",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0442.dlg",
+    "template": [
+      "0442.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-904488228941",
+    "source": "무영릉 6F",
+    "english": "Tomb 6F",
+    "status": "translated",
+    "context": "0443.dlg",
+    "template": [
+      "0443.dlg",
+      1,
+      "무영릉 6F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 6F"
+  },
+  {
+    "id": "tutorial-21602a15d46a",
+    "source": "아래층으로 통하는 계단의 발견",
+    "english": "Find stairs down",
+    "status": "translated",
+    "context": "0443.dlg",
+    "template": [
+      "0443.dlg",
+      2,
+      "아래층으로 통하는 계단의 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find stairs down"
+  },
+  {
+    "id": "tutorial-fc1fe2345af4",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0443.dlg",
+    "template": [
+      "0443.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-7a4d3e410d4b",
+    "source": "무영릉 3F",
+    "english": "Tomb 3F",
+    "status": "translated",
+    "context": "0444.dlg",
+    "template": [
+      "0444.dlg",
+      1,
+      "무영릉 3F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 3F"
+  },
+  {
+    "id": "tutorial-49e8df8d70c7",
+    "source": "아래층으로 이동하는 통로를 발견",
+    "english": "Find route down",
+    "status": "translated",
+    "context": "0444.dlg",
+    "template": [
+      "0444.dlg",
+      2,
+      "아래층으로 이동하는 통로를 발견",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Find route down"
+  },
+  {
+    "id": "tutorial-f9afdc2f1b30",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0444.dlg",
+    "template": [
+      "0444.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-20035d2c1d09",
+    "source": "무영릉 1F",
+    "english": "Tomb 1F",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      1,
+      "무영릉 1F",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Tomb 1F"
+  },
+  {
+    "id": "tutorial-48f78f5692e7",
+    "source": "무영릉의 탈출",
+    "english": "Escape Tomb",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      2,
+      "무영릉의 탈출",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Escape Tomb"
+  },
+  {
+    "id": "tutorial-f452b50fac6b",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      3,
+      "살라딘의 사망",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "tutorial-fae43cdfc012",
+    "source": "자,이제 다왔군.",
+    "english": "Almost there.",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      4,
+      "자,이제 다왔군.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Almost there."
+  },
+  {
+    "id": "tutorial-e19fae6375aa",
+    "source": "정말 지겨운 던젼이군요.",
+    "english": "What a tiring dungeon.",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      5,
+      "정말 지겨운 던젼이군요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What a tiring dungeon."
+  },
+  {
+    "id": "tutorial-a7c2b2ede18d",
+    "source": "잠깐!",
+    "english": "Wait!",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      6,
+      "잠깐!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Wait!"
+  },
+  {
+    "id": "tutorial-52e603513f70",
+    "source": "왜 그러세요.",
+    "english": "What is it?",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      7,
+      "왜 그러세요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "What is it?"
+  },
+  {
+    "id": "tutorial-e80df6a77073",
+    "source": "너희들은 잠시 여기서 기다려라.",
+    "english": "You two, wait here.",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      8,
+      "너희들은 잠시 여기서 기다려라.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "You two, wait here."
+  },
+  {
+    "id": "tutorial-4dc800713c4e",
+    "source": "천수관음을 데리고 이곳을 빠져나갈순 없다.",
+    "english": "We cannot take Thousand Arms with us.",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      9,
+      "천수관음을 데리고 이곳을 빠져나갈순 없다.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "We cannot take Thousand Arms with us."
+  },
+  {
+    "id": "tutorial-8bdcbf3388fa",
+    "source": "흥,무슨소리!",
+    "english": "Hmph! What?",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      10,
+      "흥,무슨소리!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Hmph! What?"
+  },
+  {
+    "id": "tutorial-358efb5ea693",
+    "source": "꾹꾸...",
+    "english": "Kkukku",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      11,
+      "꾹꾸...",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Kkukku"
+  },
+  {
+    "id": "tutorial-d3365e07c4d6",
+    "source": "이녀석도 좋아하는 것 같은데요.",
+    "english": "It seems to like us too.",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      12,
+      "이녀석도 좋아하는 것 같은데요.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "It seems to like us too."
+  },
+  {
+    "id": "tutorial-950158a465f3",
+    "source": "우욱...",
+    "english": "Ugh...",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      13,
+      "우욱...",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Ugh..."
+  },
+  {
+    "id": "tutorial-0cc0b1ad61a9",
+    "source": "기파랑!",
+    "english": "Gipa!",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      14,
+      "기파랑!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Gipa!"
+  },
+  {
+    "id": "tutorial-41a4c9375171",
+    "source": "우윽.../n오지마! 꼬마.",
+    "english": "Ugh! Stay back, kid!",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      15,
+      "우윽.../n오지마! 꼬마.",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Ugh! Stay back, kid!"
+  },
+  {
+    "id": "tutorial-32dd742b8b8f",
+    "source": "그리고,잘 봐둬라!/n이것이 기파랑 최고의 필살기!/n/n/s4위풍당당/s1이다! ",
+    "english": "Watch closely! Gipayrang's greatest move! /s4Majestic Glory/s1!",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      16,
+      "그리고,잘 봐둬라!/n이것이 기파랑 최고의 필살기!/n/n/s4위풍당당/s1이다! ",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "Watch closely! Gipayrang's greatest move! /s4Majestic Glory/s1!"
+  },
+  {
+    "id": "tutorial-7923c7be2851",
+    "source": "/s5기파랑!!!",
+    "english": "/s5Gipa!!!",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      17,
+      "/s5기파랑!!!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "/s5Gipa!!!"
+  },
+  {
+    "id": "tutorial-9cc500558c70",
+    "source": "이정도냐!",
+    "english": "That all?",
+    "status": "translated",
+    "context": "0445.dlg",
+    "template": [
+      "0445.dlg",
+      18,
+      "이정도냐!",
+      null
+    ],
+    "translation_index": 3,
+    "baseline_english": "That all?"
+  }
+]

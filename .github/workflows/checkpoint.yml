@@ -1,0 +1,33 @@
+name: Translation checkpoint
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Validate translations and failure cases
+        run: |
+          python -m unittest discover -s tests -v
+          python tools/check_translation.py
+      - name: Build checkpoint without game files
+        run: python tools/build_checkpoint.py
+      - name: Publish progress summary
+        run: cat build/checkpoint/progress.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: checkpoint-${{ github.sha }}
+          path: build/checkpoint/*
+          if-no-files-found: error
+          retention-days: 90

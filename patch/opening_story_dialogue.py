@@ -276,3 +276,6 @@ OPENING_SPEAKER_NAME_MAP = {
     "무카파": "Mukafa",
     "무카발라": "Mukabala",
 }
+
+from catalogue_loader import load_group
+OPENING_STORY_MAP = load_group("opening")

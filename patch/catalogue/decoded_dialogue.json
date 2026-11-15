@@ -1,0 +1,380 @@
+[
+  {
+    "id": "decoded_dialogue-9d8a4763fbd2",
+    "source": "이제 곧 카디스입니다.",
+    "english": "Cardis is just ahead.",
+    "status": "translated",
+    "context": "Field line 01",
+    "template": [
+      "이제 곧 카디스입니다.",
+      null,
+      "Field line 01"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis is just ahead."
+  },
+  {
+    "id": "decoded_dialogue-39ba9aff2df1",
+    "source": "이대로 정면으로 공격하는 것은 자살행위나 다름이 없습니다.",
+    "english": "A frontal attack would be suicide.",
+    "status": "translated",
+    "context": "Field line 02",
+    "template": [
+      "이대로 정면으로 공격하는 것은 자살행위나 다름이 없습니다.",
+      null,
+      "Field line 02"
+    ],
+    "translation_index": 1,
+    "baseline_english": "A frontal attack would be suicide."
+  },
+  {
+    "id": "decoded_dialogue-083e17c3abfe",
+    "source": "이 근처일 텐데",
+    "english": "It is nearby",
+    "status": "translated",
+    "context": "Field line 03a",
+    "template": [
+      "이 근처일 텐데",
+      null,
+      "Field line 03a"
+    ],
+    "translation_index": 1,
+    "baseline_english": "It is nearby"
+  },
+  {
+    "id": "decoded_dialogue-1251881d047c",
+    "source": "자, 나를 따라오도록!",
+    "english": "Now, follow me!",
+    "status": "translated",
+    "context": "Field line 03b",
+    "template": [
+      "자, 나를 따라오도록!",
+      null,
+      "Field line 03b"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Now, follow me!"
+  },
+  {
+    "id": "decoded_dialogue-abc5224c0933",
+    "source": "이곳은...",
+    "english": "Here...",
+    "status": "translated",
+    "context": "Field line 04",
+    "template": [
+      "이곳은...",
+      null,
+      "Field line 04"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Here..."
+  },
+  {
+    "id": "decoded_dialogue-64e35f9fa7b5",
+    "source": "모두들 나를 따라 차례로 들어오도록!",
+    "english": "Everyone, follow me in single file!",
+    "status": "translated",
+    "context": "Field line 05",
+    "template": [
+      "모두들 나를 따라 차례로 들어오도록!",
+      null,
+      "Field line 05"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Everyone, follow me in single file!"
+  },
+  {
+    "id": "decoded_dialogue-c19c8d72ad40",
+    "source": "설마... 이곳이 카디스요새로 통하는 것입니까?",
+    "english": "Does this lead to Cardis Fortress?",
+    "status": "translated",
+    "context": "Field line 06",
+    "template": [
+      "설마... 이곳이 카디스요새로 통하는 것입니까?",
+      null,
+      "Field line 06"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Does this lead to Cardis Fortress?"
+  },
+  {
+    "id": "decoded_dialogue-ffad548aceeb",
+    "source": "카디스요새에 이런 통로가 있다는 이야기는 못 들었었는데...",
+    "english": "I never heard of a passage in Cardis Fortress...",
+    "status": "translated",
+    "context": "Field line 07",
+    "template": [
+      "카디스요새에 이런 통로가 있다는 이야기는 못 들었었는데...",
+      null,
+      "Field line 07"
+    ],
+    "translation_index": 1,
+    "baseline_english": "I never heard of a passage in Cardis Fortress..."
+  },
+  {
+    "id": "decoded_dialogue-630b7190a124",
+    "source": "아무도 모르니까 비밀통로 아닌가.",
+    "english": "That is why it is secret.",
+    "status": "translated",
+    "context": "Field line 08a",
+    "template": [
+      "아무도 모르니까 비밀통로 아닌가.",
+      null,
+      "Field line 08a"
+    ],
+    "translation_index": 1,
+    "baseline_english": "That is why it is secret."
+  },
+  {
+    "id": "decoded_dialogue-f3b06c28ab5c",
+    "source": "나를 못 믿겠다는 건가?",
+    "english": "You do not trust me?",
+    "status": "translated",
+    "context": "Field line 08b",
+    "template": [
+      "나를 못 믿겠다는 건가?",
+      null,
+      "Field line 08b"
+    ],
+    "translation_index": 1,
+    "baseline_english": "You do not trust me?"
+  },
+  {
+    "id": "decoded_dialogue-59e9d4fde43d",
+    "source": "아닙니다. 너무 뜻밖이어서...",
+    "english": "No. It was unexpected...",
+    "status": "translated",
+    "context": "Field line 09a",
+    "template": [
+      "아닙니다. 너무 뜻밖이어서...",
+      null,
+      "Field line 09a"
+    ],
+    "translation_index": 1,
+    "baseline_english": "No. It was unexpected..."
+  },
+  {
+    "id": "decoded_dialogue-e2e1c08e2732",
+    "source": "대장이 이런 곳의 통로를 알고 있을 줄이야...",
+    "english": "I never thought you knew this passage...",
+    "status": "translated",
+    "context": "Field line 09b",
+    "template": [
+      "대장이 이런 곳의 통로를 알고 있을 줄이야...",
+      null,
+      "Field line 09b"
+    ],
+    "translation_index": 1,
+    "baseline_english": "I never thought you knew this passage..."
+  },
+  {
+    "id": "decoded_dialogue-dc1c83613a45",
+    "source": "후후후... 누구에게나 비장의 무기는 하나쯤 있는 법이야.",
+    "english": "Heh heh... Everyone has a secret weapon.",
+    "status": "translated",
+    "context": "Field line 10a",
+    "template": [
+      "후후후... 누구에게나 비장의 무기는 하나쯤 있는 법이야.",
+      null,
+      "Field line 10a"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Heh heh... Everyone has a secret weapon."
+  },
+  {
+    "id": "decoded_dialogue-7ac76af26504",
+    "source": "모두들 서두르자고!",
+    "english": "Everyone, hurry!",
+    "status": "translated",
+    "context": "Field line 10b",
+    "template": [
+      "모두들 서두르자고!",
+      null,
+      "Field line 10b"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Everyone, hurry!"
+  },
+  {
+    "id": "decoded_dialogue-f817a0266c69",
+    "source": "이 동굴이 정말 카디스로  통할까요?",
+    "english": "Does this tunnel lead to Cardis?",
+    "status": "translated",
+    "context": "Battle line 01 buffer",
+    "template": [
+      "이 동굴이 정말 카디스로  통할까요?",
+      null,
+      "Battle line 01 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Does this tunnel lead to Cardis?"
+  },
+  {
+    "id": "decoded_dialogue-126f9f7d2628",
+    "source": "이 동굴이 정말 카디스로 통할까요?",
+    "english": "Does this tunnel lead to Cardis?",
+    "status": "translated",
+    "context": "Battle line 01 compact buffer",
+    "template": [
+      "이 동굴이 정말 카디스로 통할까요?",
+      null,
+      "Battle line 01 compact buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Does this tunnel lead to Cardis?"
+  },
+  {
+    "id": "decoded_dialogue-540cf7e40478",
+    "source": "그렇지만,정말 으시시 한데요.",
+    "english": "Still, it is really creepy.",
+    "status": "translated",
+    "context": "Battle line 02 buffer",
+    "template": [
+      "그렇지만,정말 으시시 한데요.",
+      null,
+      "Battle line 02 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Still, it is really creepy."
+  },
+  {
+    "id": "decoded_dialogue-fcd65c9874e5",
+    "source": "걱정말고 빨리 움직이기나 해!",
+    "english": "Stop worrying and hurry up!",
+    "status": "translated",
+    "context": "Battle line 03 buffer",
+    "template": [
+      "걱정말고 빨리 움직이기나 해!",
+      null,
+      "Battle line 03 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stop worrying and hurry up!"
+  },
+  {
+    "id": "decoded_dialogue-75c88649dd69",
+    "source": "입구를 발견했다!",
+    "english": "Entrance found!",
+    "status": "translated",
+    "context": "Battle line 04 buffer",
+    "template": [
+      "입구를 발견했다!",
+      null,
+      "Battle line 04 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Entrance found!"
+  },
+  {
+    "id": "decoded_dialogue-7bd4561ecaaa",
+    "source": "자,어서 위로 올라가 왕녀님을 구하도록 한다.",
+    "english": "Now, head up and rescue the princess.",
+    "status": "translated",
+    "context": "Battle line 05 buffer",
+    "template": [
+      "자,어서 위로 올라가 왕녀님을 구하도록 한다.",
+      null,
+      "Battle line 05 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Now, head up and rescue the princess."
+  },
+  {
+    "id": "decoded_dialogue-0715909e3093",
+    "source": "카디스 지하 통로",
+    "english": "Cardis Tunnel",
+    "status": "translated",
+    "context": "Battle line 06 buffer",
+    "template": [
+      "카디스 지하 통로",
+      null,
+      "Battle line 06 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis Tunnel"
+  },
+  {
+    "id": "decoded_dialogue-0c0fab98c8d4",
+    "source": "출구의 발견",
+    "english": "Find exit",
+    "status": "translated",
+    "context": "Battle line 07 buffer",
+    "template": [
+      "출구의 발견",
+      null,
+      "Battle line 07 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Find exit"
+  },
+  {
+    "id": "decoded_dialogue-92c9caccbb6f",
+    "source": "아군 부대의 전멸",
+    "english": "All allies lost",
+    "status": "translated",
+    "context": "Battle line 08 buffer",
+    "template": [
+      "아군 부대의 전멸",
+      null,
+      "Battle line 08 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "All allies lost"
+  },
+  {
+    "id": "decoded_dialogue-a5f07a47e159",
+    "source": "이 지역은 아지다하카의 서식지 근방이다.",
+    "english": "This is near an Azi Dahaka habitat.",
+    "status": "translated",
+    "context": "Battle line 09 buffer",
+    "template": [
+      "이 지역은 아지다하카의 서식지 근방이다.",
+      null,
+      "Battle line 09 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "This is near an Azi Dahaka habitat."
+  },
+  {
+    "id": "decoded_dialogue-04c230b721dd",
+    "source": "뭐,나하고 함께 다니면 별 문제는 없겠지만...",
+    "english": "Stay close. We should be safe.",
+    "status": "translated",
+    "context": "Battle line 10 buffer",
+    "template": [
+      "뭐,나하고 함께 다니면 별 문제는 없겠지만...",
+      null,
+      "Battle line 10 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stay close. We should be safe."
+  },
+  {
+    "id": "decoded_dialogue-4ca55d3863ce",
+    "source": "이녀석들 얌전히 있거라.",
+    "english": "Behave yourselves!",
+    "status": "translated",
+    "context": "Battle line 11 buffer",
+    "template": [
+      "이녀석들 얌전히 있거라.",
+      null,
+      "Battle line 11 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Behave yourselves!"
+  },
+  {
+    "id": "decoded_dialogue-5710f3703d9e",
+    "source": "꾸꾸...",
+    "english": "Kuku...",
+    "status": "translated",
+    "context": "Battle line 12 buffer",
+    "template": [
+      "꾸꾸...",
+      null,
+      "Battle line 12 buffer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Kuku..."
+  }
+]

@@ -1,0 +1,2606 @@
+[
+  {
+    "id": "maps-207ddb3125fe",
+    "source": "게이시르",
+    "english": "Geisir",
+    "status": "translated",
+    "context": "Geisir",
+    "template": [
+      "게이시르",
+      null,
+      "Geisir"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Geisir"
+  },
+  {
+    "id": "maps-c2eeb782c39f",
+    "source": "게이시르 남부",
+    "english": "Geisir S",
+    "status": "translated",
+    "context": "Southern Geisir",
+    "template": [
+      "게이시르 남부",
+      null,
+      "Southern Geisir"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Geisir S"
+  },
+  {
+    "id": "maps-54d93e2486da",
+    "source": "게이시르 남해",
+    "english": "GeisirSea",
+    "status": "translated",
+    "context": "Southern Geisir Sea",
+    "template": [
+      "게이시르 남해",
+      null,
+      "Southern Geisir Sea"
+    ],
+    "translation_index": 1,
+    "baseline_english": "GeisirSea"
+  },
+  {
+    "id": "maps-9926b8cd105a",
+    "source": "게이시르 시내",
+    "english": "GeisirCity",
+    "status": "translated",
+    "context": "Geisir city",
+    "template": [
+      "게이시르 시내",
+      null,
+      "Geisir city"
+    ],
+    "translation_index": 1,
+    "baseline_english": "GeisirCity"
+  },
+  {
+    "id": "maps-0508a14b9c38",
+    "source": "게이시르 제국령",
+    "english": "Empire",
+    "status": "translated",
+    "context": "Geisir imperial territory",
+    "template": [
+      "게이시르 제국령",
+      null,
+      "Geisir imperial territory"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Empire"
+  },
+  {
+    "id": "maps-884b190fc07f",
+    "source": "과학마법연구소",
+    "english": "Tech Lab",
+    "status": "translated",
+    "context": "Science magic laboratory",
+    "template": [
+      "과학마법연구소",
+      null,
+      "Science magic laboratory"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tech Lab"
+  },
+  {
+    "id": "maps-7f1e83a46b86",
+    "source": "과학마법 연구소",
+    "english": "Tech Lab",
+    "status": "translated",
+    "context": "Science magic laboratory spaced",
+    "template": [
+      "과학마법 연구소",
+      null,
+      "Science magic laboratory spaced"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tech Lab"
+  },
+  {
+    "id": "maps-29b174aaf966",
+    "source": "국경",
+    "english": "Edge",
+    "status": "translated",
+    "context": "Border",
+    "template": [
+      "국경",
+      null,
+      "Border"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Edge"
+  },
+  {
+    "id": "maps-66b729411865",
+    "source": "그릭",
+    "english": "Greek",
+    "status": "translated",
+    "context": "Greek",
+    "template": [
+      "그릭",
+      null,
+      "Greek"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Greek"
+  },
+  {
+    "id": "maps-2c8f3cd8efd8",
+    "source": "그린힐",
+    "english": "Green",
+    "status": "translated",
+    "context": "Green Hill",
+    "template": [
+      "그린힐",
+      null,
+      "Green Hill"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Green"
+  },
+  {
+    "id": "maps-262019e7c8fd",
+    "source": "나미비아",
+    "english": "Namibia",
+    "status": "translated",
+    "context": "Namibia",
+    "template": [
+      "나미비아",
+      null,
+      "Namibia"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Namibia"
+  },
+  {
+    "id": "maps-b32daaec9304",
+    "source": "난공불락",
+    "english": "No Entry",
+    "status": "translated",
+    "context": "Impregnable",
+    "template": [
+      "난공불락",
+      null,
+      "Impregnable"
+    ],
+    "translation_index": 1,
+    "baseline_english": "No Entry"
+  },
+  {
+    "id": "maps-c830ca046791",
+    "source": "남부 게이시르",
+    "english": "S.Geisir",
+    "status": "translated",
+    "context": "Southern Geisir",
+    "template": [
+      "남부 게이시르",
+      null,
+      "Southern Geisir"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S.Geisir"
+  },
+  {
+    "id": "maps-83b516236a03",
+    "source": "남부해",
+    "english": "S.Sea",
+    "status": "translated",
+    "context": "Southern Sea",
+    "template": [
+      "남부해",
+      null,
+      "Southern Sea"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S.Sea"
+  },
+  {
+    "id": "maps-79948bc2cf33",
+    "source": "노스프링스",
+    "english": "N.Spring",
+    "status": "translated",
+    "context": "North Springs",
+    "template": [
+      "노스프링스",
+      null,
+      "North Springs"
+    ],
+    "translation_index": 1,
+    "baseline_english": "N.Spring"
+  },
+  {
+    "id": "maps-31f213deaf0d",
+    "source": "노호트",
+    "english": "Nohot",
+    "status": "translated",
+    "context": "Nohot",
+    "template": [
+      "노호트",
+      null,
+      "Nohot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Nohot"
+  },
+  {
+    "id": "maps-2b3e9b417c31",
+    "source": "다갈",
+    "english": "Dagal",
+    "status": "translated",
+    "context": "Dagal",
+    "template": [
+      "다갈",
+      null,
+      "Dagal"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dagal"
+  },
+  {
+    "id": "maps-280da08a50a4",
+    "source": "다카마",
+    "english": "Dakama",
+    "status": "translated",
+    "context": "Dakama",
+    "template": [
+      "다카마",
+      null,
+      "Dakama"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dakama"
+  },
+  {
+    "id": "maps-db7e2df5d849",
+    "source": "다카마의 대상",
+    "english": "Dakama Convoy",
+    "status": "translated",
+    "context": "Dakama caravan",
+    "template": [
+      "다카마의 대상",
+      null,
+      "Dakama caravan"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dakama Convoy"
+  },
+  {
+    "id": "maps-38b7163fe596",
+    "source": "다린",
+    "english": "Darin",
+    "status": "translated",
+    "context": "Darin",
+    "template": [
+      "다린",
+      null,
+      "Darin"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Darin"
+  },
+  {
+    "id": "maps-5405b213f6c6",
+    "source": "레이징 라이온",
+    "english": "R.Lion",
+    "status": "translated",
+    "context": "Raging Lion",
+    "template": [
+      "레이징 라이온",
+      null,
+      "Raging Lion"
+    ],
+    "translation_index": 1,
+    "baseline_english": "R.Lion"
+  },
+  {
+    "id": "maps-97f44e465ed7",
+    "source": "로웬",
+    "english": "Lowen",
+    "status": "translated",
+    "context": "Lowen",
+    "template": [
+      "로웬",
+      null,
+      "Lowen"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Lowen"
+  },
+  {
+    "id": "maps-8d3ad5d22386",
+    "source": "리브르빌",
+    "english": "Libre",
+    "status": "translated",
+    "context": "Libreville",
+    "template": [
+      "리브르빌",
+      null,
+      "Libreville"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Libre"
+  },
+  {
+    "id": "maps-d595d1d83157",
+    "source": "리브레빌",
+    "english": "Libre",
+    "status": "translated",
+    "context": "Libreville alternate spelling",
+    "template": [
+      "리브레빌",
+      null,
+      "Libreville alternate spelling"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Libre"
+  },
+  {
+    "id": "maps-39f4d3974885",
+    "source": "리오스",
+    "english": "Rios",
+    "status": "translated",
+    "context": "Rios",
+    "template": [
+      "리오스",
+      null,
+      "Rios"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rios"
+  },
+  {
+    "id": "maps-094e7e3d655d",
+    "source": "모리스고",
+    "english": "Morris",
+    "status": "translated",
+    "context": "Morrisgow",
+    "template": [
+      "모리스고",
+      null,
+      "Morrisgow"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Morris"
+  },
+  {
+    "id": "maps-09499978702d",
+    "source": "모리스고우",
+    "english": "Morrisgow",
+    "status": "translated",
+    "context": "Morrisgow alternate spelling",
+    "template": [
+      "모리스고우",
+      null,
+      "Morrisgow alternate spelling"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Morrisgow"
+  },
+  {
+    "id": "maps-e0c8d41f613a",
+    "source": "버킹엄",
+    "english": "Buck",
+    "status": "translated",
+    "context": "Buckingham",
+    "template": [
+      "버킹엄",
+      null,
+      "Buckingham"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Buck"
+  },
+  {
+    "id": "maps-d1840aa469a6",
+    "source": "우드빌",
+    "english": "Wood",
+    "status": "translated",
+    "context": "Woodville",
+    "template": [
+      "우드빌",
+      null,
+      "Woodville"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wood"
+  },
+  {
+    "id": "maps-cc58dd6c5b9a",
+    "source": "우드빌 다리",
+    "english": "Wood Bridge",
+    "status": "translated",
+    "context": "Woodville Bridge",
+    "template": [
+      "우드빌 다리",
+      null,
+      "Woodville Bridge"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wood Bridge"
+  },
+  {
+    "id": "maps-7f39c0144011",
+    "source": "우드빌입구",
+    "english": "Wood Gate",
+    "status": "translated",
+    "context": "Woodville entrance",
+    "template": [
+      "우드빌입구",
+      null,
+      "Woodville entrance"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wood Gate"
+  },
+  {
+    "id": "maps-3f46d8ef57dd",
+    "source": "타카마",
+    "english": "Takama",
+    "status": "translated",
+    "context": "Takama",
+    "template": [
+      "타카마",
+      null,
+      "Takama"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Takama"
+  },
+  {
+    "id": "maps-0965df9d632e",
+    "source": "프리토리아",
+    "english": "Pretoria",
+    "status": "translated",
+    "context": "Pretoria",
+    "template": [
+      "프리토리아",
+      null,
+      "Pretoria"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pretoria"
+  },
+  {
+    "id": "maps-8b60c2b18f6d",
+    "source": "평원",
+    "english": "Plain",
+    "status": "translated",
+    "context": "Plains",
+    "template": [
+      "평원",
+      null,
+      "Plains"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Plain"
+  },
+  {
+    "id": "maps-ea88cc1281cf",
+    "source": "숲",
+    "english": "Wds",
+    "status": "translated",
+    "context": "Forest",
+    "template": [
+      "숲",
+      null,
+      "Forest"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wds"
+  },
+  {
+    "id": "maps-a1002126a523",
+    "source": "호수",
+    "english": "Lake",
+    "status": "translated",
+    "context": "Lake",
+    "template": [
+      "호수",
+      null,
+      "Lake"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Lake"
+  },
+  {
+    "id": "maps-751d7c05578f",
+    "source": "설산2",
+    "english": "Snow2",
+    "status": "translated",
+    "context": "Snow Mountain 2",
+    "template": [
+      "설산2",
+      null,
+      "Snow Mountain 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Snow2"
+  },
+  {
+    "id": "maps-b2fe21e5a48b",
+    "source": "산지",
+    "english": "Mtn",
+    "status": "translated",
+    "context": "Mountain region",
+    "template": [
+      "산지",
+      null,
+      "Mountain region"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mtn"
+  },
+  {
+    "id": "maps-78aab59a46bb",
+    "source": "산악대피소",
+    "english": "Mtn Shelter",
+    "status": "translated",
+    "context": "Mountain shelter",
+    "template": [
+      "산악대피소",
+      null,
+      "Mountain shelter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mtn Shelter"
+  },
+  {
+    "id": "maps-a6e576478ae2",
+    "source": "적 부대의 전멸",
+    "english": "Defeat enemies",
+    "status": "translated",
+    "context": "Defeat all enemies",
+    "template": [
+      "적 부대의 전멸",
+      null,
+      "Defeat all enemies"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Defeat enemies"
+  },
+  {
+    "id": "maps-dd94b1f6f3b7",
+    "source": "아군 부대의 전멸",
+    "english": "All allies lost",
+    "status": "translated",
+    "context": "All allies lost",
+    "template": [
+      "아군 부대의 전멸",
+      null,
+      "All allies lost"
+    ],
+    "translation_index": 1,
+    "baseline_english": "All allies lost"
+  },
+  {
+    "id": "maps-a884634d81c5",
+    "source": "살라딘의 사망",
+    "english": "Saladin falls",
+    "status": "translated",
+    "context": "Saladin falls",
+    "template": [
+      "살라딘의 사망",
+      null,
+      "Saladin falls"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Saladin falls"
+  },
+  {
+    "id": "maps-32bc95879b08",
+    "source": "보급지",
+    "english": "Supply",
+    "status": "translated",
+    "context": "Supply depot",
+    "template": [
+      "보급지",
+      null,
+      "Supply depot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Supply"
+  },
+  {
+    "id": "maps-d9dd027eef62",
+    "source": "적 방어부대를 격파하고 보급지를 파괴",
+    "english": "Break defenders; destroy supply",
+    "status": "translated",
+    "context": "Destroy defended supply depot",
+    "template": [
+      "적 방어부대를 격파하고 보급지를 파괴",
+      null,
+      "Destroy defended supply depot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Break defenders; destroy supply"
+  },
+  {
+    "id": "maps-9a5d8b236301",
+    "source": "가베라동굴",
+    "english": "GaberaCave",
+    "status": "translated",
+    "context": "Gabera Cave",
+    "template": [
+      "가베라동굴",
+      null,
+      "Gabera Cave"
+    ],
+    "translation_index": 1,
+    "baseline_english": "GaberaCave"
+  },
+  {
+    "id": "maps-8e44ddace87d",
+    "source": "게이시르해전",
+    "english": "Geisir War",
+    "status": "translated",
+    "context": "Geisir naval battle",
+    "template": [
+      "게이시르해전",
+      null,
+      "Geisir naval battle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Geisir War"
+  },
+  {
+    "id": "maps-aaa5692d61cd",
+    "source": "남극대륙",
+    "english": "S. Pole",
+    "status": "translated",
+    "context": "Antarctic continent",
+    "template": [
+      "남극대륙",
+      null,
+      "Antarctic continent"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S. Pole"
+  },
+  {
+    "id": "maps-54c0fe87f086",
+    "source": "안타 나나리보",
+    "english": "Antananarivo",
+    "status": "translated",
+    "context": "Antananarivo spaced",
+    "template": [
+      "안타 나나리보",
+      null,
+      "Antananarivo spaced"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Antananarivo"
+  },
+  {
+    "id": "maps-02485a2deb37",
+    "source": "안타나나리보",
+    "english": "Antananarivo",
+    "status": "translated",
+    "context": "Antananarivo",
+    "template": [
+      "안타나나리보",
+      null,
+      "Antananarivo"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Antananarivo"
+  },
+  {
+    "id": "maps-b8c535ea3713",
+    "source": "안타나나리보의 괴사",
+    "english": "Antana Blight",
+    "status": "translated",
+    "context": "Antananarivo blight",
+    "template": [
+      "안타나나리보의 괴사",
+      null,
+      "Antananarivo blight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Antana Blight"
+  },
+  {
+    "id": "maps-caa45c37435e",
+    "source": "라샤미아",
+    "english": "Rashamia",
+    "status": "translated",
+    "context": "Rashamia",
+    "template": [
+      "라샤미아",
+      null,
+      "Rashamia"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rashamia"
+  },
+  {
+    "id": "maps-bb28c7226ea3",
+    "source": "라자스타나",
+    "english": "Rajastana",
+    "status": "translated",
+    "context": "Rajastana",
+    "template": [
+      "라자스타나",
+      null,
+      "Rajastana"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rajastana"
+  },
+  {
+    "id": "maps-fb459c7eaf78",
+    "source": "레오카디오",
+    "english": "Leocadio",
+    "status": "translated",
+    "context": "Leocadio",
+    "template": [
+      "레오카디오",
+      null,
+      "Leocadio"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Leocadio"
+  },
+  {
+    "id": "maps-07f33b33d9c1",
+    "source": "무타나비",
+    "english": "Mutanabi",
+    "status": "translated",
+    "context": "Mutanabi",
+    "template": [
+      "무타나비",
+      null,
+      "Mutanabi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mutanabi"
+  },
+  {
+    "id": "maps-c917dca1df2c",
+    "source": "무타나비 시내",
+    "english": "Mutanabi City",
+    "status": "translated",
+    "context": "Mutanabi city",
+    "template": [
+      "무타나비 시내",
+      null,
+      "Mutanabi city"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mutanabi City"
+  },
+  {
+    "id": "maps-2ed1822d7128",
+    "source": "무휼",
+    "english": "Muhy",
+    "status": "translated",
+    "context": "Muhyul",
+    "template": [
+      "무휼",
+      null,
+      "Muhyul"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Muhy"
+  },
+  {
+    "id": "maps-3d459a133c75",
+    "source": "바다1",
+    "english": "Sea1",
+    "status": "translated",
+    "context": "Sea route 1",
+    "template": [
+      "바다1",
+      null,
+      "Sea route 1"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea1"
+  },
+  {
+    "id": "maps-5eb23cc94738",
+    "source": "바다2",
+    "english": "Sea2",
+    "status": "translated",
+    "context": "Sea route 2",
+    "template": [
+      "바다2",
+      null,
+      "Sea route 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea2"
+  },
+  {
+    "id": "maps-aac4bd3bf7ef",
+    "source": "바다3",
+    "english": "Sea3",
+    "status": "translated",
+    "context": "Sea route 3",
+    "template": [
+      "바다3",
+      null,
+      "Sea route 3"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea3"
+  },
+  {
+    "id": "maps-c90c470ca4de",
+    "source": "바다4",
+    "english": "Sea4",
+    "status": "translated",
+    "context": "Sea route 4",
+    "template": [
+      "바다4",
+      null,
+      "Sea route 4"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea4"
+  },
+  {
+    "id": "maps-b82b5f470028",
+    "source": "바다5",
+    "english": "Sea5",
+    "status": "translated",
+    "context": "Sea route 5",
+    "template": [
+      "바다5",
+      null,
+      "Sea route 5"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea5"
+  },
+  {
+    "id": "maps-7d1a09696ae6",
+    "source": "바다6",
+    "english": "Sea6",
+    "status": "translated",
+    "context": "Sea route 6",
+    "template": [
+      "바다6",
+      null,
+      "Sea route 6"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea6"
+  },
+  {
+    "id": "maps-81264c341875",
+    "source": "바다7",
+    "english": "Sea7",
+    "status": "translated",
+    "context": "Sea route 7",
+    "template": [
+      "바다7",
+      null,
+      "Sea route 7"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea7"
+  },
+  {
+    "id": "maps-dab29ea1c4cf",
+    "source": "바다9",
+    "english": "Sea9",
+    "status": "translated",
+    "context": "Sea route 9",
+    "template": [
+      "바다9",
+      null,
+      "Sea route 9"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea9"
+  },
+  {
+    "id": "maps-d5405006b196",
+    "source": "바다10",
+    "english": "Sea10",
+    "status": "translated",
+    "context": "Sea route 10",
+    "template": [
+      "바다10",
+      null,
+      "Sea route 10"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea10"
+  },
+  {
+    "id": "maps-709decfff62c",
+    "source": "바다11",
+    "english": "Sea11",
+    "status": "translated",
+    "context": "Sea route 11",
+    "template": [
+      "바다11",
+      null,
+      "Sea route 11"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea11"
+  },
+  {
+    "id": "maps-4729dea7ac40",
+    "source": "바루바",
+    "english": "Baruba",
+    "status": "translated",
+    "context": "Baruba",
+    "template": [
+      "바루바",
+      null,
+      "Baruba"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Baruba"
+  },
+  {
+    "id": "maps-edacc6a6ef4c",
+    "source": "바란",
+    "english": "Baran",
+    "status": "translated",
+    "context": "Baran",
+    "template": [
+      "바란",
+      null,
+      "Baran"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Baran"
+  },
+  {
+    "id": "maps-5ec76b6c883f",
+    "source": "바스라",
+    "english": "Basra",
+    "status": "translated",
+    "context": "Basra",
+    "template": [
+      "바스라",
+      null,
+      "Basra"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Basra"
+  },
+  {
+    "id": "maps-e8914c06bdc1",
+    "source": "바이도르",
+    "english": "Baidor",
+    "status": "translated",
+    "context": "Baidor",
+    "template": [
+      "바이도르",
+      null,
+      "Baidor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Baidor"
+  },
+  {
+    "id": "maps-11dff643655b",
+    "source": "백의검객",
+    "english": "W.Sword",
+    "status": "translated",
+    "context": "White Swordsman",
+    "template": [
+      "백의검객",
+      null,
+      "White Swordsman"
+    ],
+    "translation_index": 1,
+    "baseline_english": "W.Sword"
+  },
+  {
+    "id": "maps-f58025613bc0",
+    "source": "보물섬",
+    "english": "T.Isle",
+    "status": "translated",
+    "context": "Treasure Island",
+    "template": [
+      "보물섬",
+      null,
+      "Treasure Island"
+    ],
+    "translation_index": 1,
+    "baseline_english": "T.Isle"
+  },
+  {
+    "id": "maps-ede1515c86dd",
+    "source": "북요새",
+    "english": "N.Fort",
+    "status": "translated",
+    "context": "Northern Fortress",
+    "template": [
+      "북요새",
+      null,
+      "Northern Fortress"
+    ],
+    "translation_index": 1,
+    "baseline_english": "N.Fort"
+  },
+  {
+    "id": "maps-db790e8dfa68",
+    "source": "브로나디",
+    "english": "Bronadi",
+    "status": "translated",
+    "context": "Bronadi",
+    "template": [
+      "브로나디",
+      null,
+      "Bronadi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bronadi"
+  },
+  {
+    "id": "maps-da97d540e2f9",
+    "source": "브라스카",
+    "english": "Brasca",
+    "status": "translated",
+    "context": "Brasca",
+    "template": [
+      "브라스카",
+      null,
+      "Brasca"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Brasca"
+  },
+  {
+    "id": "maps-934c0446c8c4",
+    "source": "브리스카",
+    "english": "Briska",
+    "status": "translated",
+    "context": "Briska",
+    "template": [
+      "브리스카",
+      null,
+      "Briska"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Briska"
+  },
+  {
+    "id": "maps-03e5373e9032",
+    "source": "브리드",
+    "english": "Breed",
+    "status": "translated",
+    "context": "Breed",
+    "template": [
+      "브리드",
+      null,
+      "Breed"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Breed"
+  },
+  {
+    "id": "maps-8b61b1eac0a7",
+    "source": "브레드포트",
+    "english": "Bradford",
+    "status": "translated",
+    "context": "Bradford",
+    "template": [
+      "브레드포트",
+      null,
+      "Bradford"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bradford"
+  },
+  {
+    "id": "maps-288e88cf63f4",
+    "source": "브로다니",
+    "english": "Brodani",
+    "status": "translated",
+    "context": "Brodani",
+    "template": [
+      "브로다니",
+      null,
+      "Brodani"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Brodani"
+  },
+  {
+    "id": "maps-92638c66589a",
+    "source": "비어드링",
+    "english": "Beardrng",
+    "status": "translated",
+    "context": "Beardring",
+    "template": [
+      "비어드링",
+      null,
+      "Beardring"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Beardrng"
+  },
+  {
+    "id": "maps-f9b0c925bf94",
+    "source": "비프로스트",
+    "english": "Bifrost",
+    "status": "translated",
+    "context": "Bifrost",
+    "template": [
+      "비프로스트",
+      null,
+      "Bifrost"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bifrost"
+  },
+  {
+    "id": "maps-75550041266b",
+    "source": "빙원",
+    "english": "Ice",
+    "status": "translated",
+    "context": "Ice Field",
+    "template": [
+      "빙원",
+      null,
+      "Ice Field"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice"
+  },
+  {
+    "id": "maps-d52527adfa13",
+    "source": "사막",
+    "english": "Dune",
+    "status": "translated",
+    "context": "Desert",
+    "template": [
+      "사막",
+      null,
+      "Desert"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dune"
+  },
+  {
+    "id": "maps-ddb7930658e6",
+    "source": "사막1",
+    "english": "Dune1",
+    "status": "translated",
+    "context": "Desert 1",
+    "template": [
+      "사막1",
+      null,
+      "Desert 1"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dune1"
+  },
+  {
+    "id": "maps-ec2b9cb69993",
+    "source": "사막2",
+    "english": "Dune2",
+    "status": "translated",
+    "context": "Desert 2",
+    "template": [
+      "사막2",
+      null,
+      "Desert 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dune2"
+  },
+  {
+    "id": "maps-1964945cb909",
+    "source": "사막_샤른",
+    "english": "SharnDune",
+    "status": "translated",
+    "context": "Sharn Desert",
+    "template": [
+      "사막_샤른",
+      null,
+      "Sharn Desert"
+    ],
+    "translation_index": 1,
+    "baseline_english": "SharnDune"
+  },
+  {
+    "id": "maps-d97837de0fd0",
+    "source": "사막요새",
+    "english": "DuneFort",
+    "status": "translated",
+    "context": "Desert Fortress",
+    "template": [
+      "사막요새",
+      null,
+      "Desert Fortress"
+    ],
+    "translation_index": 1,
+    "baseline_english": "DuneFort"
+  },
+  {
+    "id": "maps-11972b66838e",
+    "source": "사막요새 카디스",
+    "english": "Cardis DuneFort",
+    "status": "translated",
+    "context": "Cardis Desert Fortress",
+    "template": [
+      "사막요새 카디스",
+      null,
+      "Cardis Desert Fortress"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis DuneFort"
+  },
+  {
+    "id": "maps-a0592092bccd",
+    "source": "사막산지",
+    "english": "Dune Mtn",
+    "status": "translated",
+    "context": "Desert mountain",
+    "template": [
+      "사막산지",
+      null,
+      "Desert mountain"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dune Mtn"
+  },
+  {
+    "id": "maps-97a7d075fb1a",
+    "source": "사막의 검",
+    "english": "DuneBlade",
+    "status": "translated",
+    "context": "Sword of the Desert",
+    "template": [
+      "사막의 검",
+      null,
+      "Sword of the Desert"
+    ],
+    "translation_index": 1,
+    "baseline_english": "DuneBlade"
+  },
+  {
+    "id": "maps-f277f5bdcd27",
+    "source": "사막의 광풍",
+    "english": "Dune Gale",
+    "status": "translated",
+    "context": "Desert Gale",
+    "template": [
+      "사막의 광풍",
+      null,
+      "Desert Gale"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dune Gale"
+  },
+  {
+    "id": "maps-45388fdf6cda",
+    "source": "사이럽스",
+    "english": "Syrups",
+    "status": "translated",
+    "context": "Syrups",
+    "template": [
+      "사이럽스",
+      null,
+      "Syrups"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Syrups"
+  },
+  {
+    "id": "maps-a5a505ce9051",
+    "source": "사이요스",
+    "english": "Saiyos",
+    "status": "translated",
+    "context": "Saiyos",
+    "template": [
+      "사이요스",
+      null,
+      "Saiyos"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Saiyos"
+  },
+  {
+    "id": "maps-18d186bafb1b",
+    "source": "시_바",
+    "english": "S_B",
+    "status": "translated",
+    "context": "Internal route S-B",
+    "template": [
+      "시_바",
+      null,
+      "Internal route S-B"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S_B"
+  },
+  {
+    "id": "maps-0fca8ee945fc",
+    "source": "시_아1",
+    "english": "S_A1",
+    "status": "translated",
+    "context": "Internal route S-A1",
+    "template": [
+      "시_아1",
+      null,
+      "Internal route S-A1"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S_A1"
+  },
+  {
+    "id": "maps-ae4e66e8a94d",
+    "source": "시_아2",
+    "english": "S_A2",
+    "status": "translated",
+    "context": "Internal route S-A2",
+    "template": [
+      "시_아2",
+      null,
+      "Internal route S-A2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S_A2"
+  },
+  {
+    "id": "maps-d125e4d0bb81",
+    "source": "시반 슈미터 본부",
+    "english": "Shiban HQ",
+    "status": "translated",
+    "context": "Shiban Schmitter HQ",
+    "template": [
+      "시반 슈미터 본부",
+      null,
+      "Shiban Schmitter HQ"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban HQ"
+  },
+  {
+    "id": "maps-025ff4b6169c",
+    "source": "시반 포트레스",
+    "english": "Shiban Fort",
+    "status": "translated",
+    "context": "Shiban Fortress",
+    "template": [
+      "시반 포트레스",
+      null,
+      "Shiban Fortress"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban Fort"
+  },
+  {
+    "id": "maps-b8ba59ea8ae8",
+    "source": "시반 포트리스",
+    "english": "Shiban Fort",
+    "status": "translated",
+    "context": "Shiban Fortress alternate spelling",
+    "template": [
+      "시반 포트리스",
+      null,
+      "Shiban Fortress alternate spelling"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban Fort"
+  },
+  {
+    "id": "maps-c1f7bdc85e55",
+    "source": "시반슈미터 본부",
+    "english": "Shiban HQ",
+    "status": "translated",
+    "context": "Shiban Schmitter HQ",
+    "template": [
+      "시반슈미터 본부",
+      null,
+      "Shiban Schmitter HQ"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban HQ"
+  },
+  {
+    "id": "maps-b6567266664e",
+    "source": "시반슈미터본부",
+    "english": "Shiban HQ",
+    "status": "translated",
+    "context": "Shiban Schmitter HQ",
+    "template": [
+      "시반슈미터본부",
+      null,
+      "Shiban Schmitter HQ"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shiban HQ"
+  },
+  {
+    "id": "maps-580d6e2c4402",
+    "source": "시지아",
+    "english": "Sijia",
+    "status": "translated",
+    "context": "Sijia",
+    "template": [
+      "시지아",
+      null,
+      "Sijia"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sijia"
+  },
+  {
+    "id": "maps-24b53f7f0d9d",
+    "source": "시지아 방어작전",
+    "english": "Defend Sijia",
+    "status": "translated",
+    "context": "Defend Sijia",
+    "template": [
+      "시지아 방어작전",
+      null,
+      "Defend Sijia"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Defend Sijia"
+  },
+  {
+    "id": "maps-e9f91ad1a83b",
+    "source": "아_자1",
+    "english": "A_J1",
+    "status": "translated",
+    "context": "Internal route A-J1",
+    "template": [
+      "아_자1",
+      null,
+      "Internal route A-J1"
+    ],
+    "translation_index": 1,
+    "baseline_english": "A_J1"
+  },
+  {
+    "id": "maps-896e48b3693a",
+    "source": "아드리아 노플",
+    "english": "Adria Nople",
+    "status": "translated",
+    "context": "Adrianople",
+    "template": [
+      "아드리아 노플",
+      null,
+      "Adrianople"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Adria Nople"
+  },
+  {
+    "id": "maps-0c16bb5692dc",
+    "source": "아드리아노플",
+    "english": "Adrianople",
+    "status": "translated",
+    "context": "Adrianople",
+    "template": [
+      "아드리아노플",
+      null,
+      "Adrianople"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Adrianople"
+  },
+  {
+    "id": "maps-3265064984fd",
+    "source": "아델라이데",
+    "english": "Adelaide",
+    "status": "translated",
+    "context": "Adelaide",
+    "template": [
+      "아델라이데",
+      null,
+      "Adelaide"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Adelaide"
+  },
+  {
+    "id": "maps-1cc576590870",
+    "source": "아부바크르",
+    "english": "Abu Bakr",
+    "status": "translated",
+    "context": "Abu Bakr",
+    "template": [
+      "아부바크르",
+      null,
+      "Abu Bakr"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Abu Bakr"
+  },
+  {
+    "id": "maps-459403732a23",
+    "source": "알리시나",
+    "english": "Alisina",
+    "status": "translated",
+    "context": "Alisina",
+    "template": [
+      "알리시나",
+      null,
+      "Alisina"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Alisina"
+  },
+  {
+    "id": "maps-8b4c06e33df3",
+    "source": "오카와리",
+    "english": "Okawari",
+    "status": "translated",
+    "context": "Okawari",
+    "template": [
+      "오카와리",
+      null,
+      "Okawari"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Okawari"
+  },
+  {
+    "id": "maps-06f3b93d298d",
+    "source": "오리미아",
+    "english": "Orimia",
+    "status": "translated",
+    "context": "Orimia",
+    "template": [
+      "오리미아",
+      null,
+      "Orimia"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Orimia"
+  },
+  {
+    "id": "maps-ae4d987799a2",
+    "source": "오호!/n이번챕터는 통째로 작전회인데 아직 안되네요..흐히/n깬걸로 해줄께롱!",
+    "english": "This war-council chapter is unfinished./nMarking it complete!",
+    "status": "translated",
+    "context": "Unfinished chapter notice",
+    "template": [
+      "오호!/n이번챕터는 통째로 작전회인데 아직 안되네요..흐히/n깬걸로 해줄께롱!",
+      null,
+      "Unfinished chapter notice"
+    ],
+    "translation_index": 1,
+    "baseline_english": "This war-council chapter is unfinished./nMarking it complete!"
+  },
+  {
+    "id": "maps-c03646e7ea8d",
+    "source": "우_시",
+    "english": "U_S",
+    "status": "translated",
+    "context": "Internal route U-S",
+    "template": [
+      "우_시",
+      null,
+      "Internal route U-S"
+    ],
+    "translation_index": 1,
+    "baseline_english": "U_S"
+  },
+  {
+    "id": "maps-9be07fea9dea",
+    "source": "우나비다",
+    "english": "Unavida",
+    "status": "translated",
+    "context": "Unavida",
+    "template": [
+      "우나비다",
+      null,
+      "Unavida"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Unavida"
+  },
+  {
+    "id": "maps-ea3df0e0fc34",
+    "source": "우다비나",
+    "english": "Udavina",
+    "status": "translated",
+    "context": "Udavina",
+    "template": [
+      "우다비나",
+      null,
+      "Udavina"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Udavina"
+  },
+  {
+    "id": "maps-f88cf2854334",
+    "source": "우다네나",
+    "english": "Udanena",
+    "status": "translated",
+    "context": "Udanena",
+    "template": [
+      "우다네나",
+      null,
+      "Udanena"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Udanena"
+  },
+  {
+    "id": "maps-7217e95d4ddf",
+    "source": "자마후자리",
+    "english": "Jamahujari",
+    "status": "translated",
+    "context": "Jamahujari",
+    "template": [
+      "자마후자리",
+      null,
+      "Jamahujari"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jamahujari"
+  },
+  {
+    "id": "maps-e36398112e53",
+    "source": "자비단",
+    "english": "Jabdan",
+    "status": "translated",
+    "context": "Jabidan",
+    "template": [
+      "자비단",
+      null,
+      "Jabidan"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jabdan"
+  },
+  {
+    "id": "maps-744aaef42b3e",
+    "source": "불타는 자비단",
+    "english": "Burn Jabdan",
+    "status": "translated",
+    "context": "Burning Jabidan",
+    "template": [
+      "불타는 자비단",
+      null,
+      "Burning Jabidan"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Burn Jabdan"
+  },
+  {
+    "id": "maps-692ab77b8e54",
+    "source": "광휘의 후예",
+    "english": "Light Heir",
+    "status": "translated",
+    "context": "Heir of Light",
+    "template": [
+      "광휘의 후예",
+      null,
+      "Heir of Light"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Light Heir"
+  },
+  {
+    "id": "maps-2a46ea87a529",
+    "source": "작전회의",
+    "english": "Council",
+    "status": "translated",
+    "context": "War Council",
+    "template": [
+      "작전회의",
+      null,
+      "War Council"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Council"
+  },
+  {
+    "id": "maps-04dd8d44f12f",
+    "source": "정글",
+    "english": "Jngl",
+    "status": "translated",
+    "context": "Jungle",
+    "template": [
+      "정글",
+      null,
+      "Jungle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jngl"
+  },
+  {
+    "id": "maps-b18275a0d3b8",
+    "source": "정글2",
+    "english": "Jngl2",
+    "status": "translated",
+    "context": "Jungle 2",
+    "template": [
+      "정글2",
+      null,
+      "Jungle 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jngl2"
+  },
+  {
+    "id": "maps-d7686dff8460",
+    "source": "정글3",
+    "english": "Jngl3",
+    "status": "translated",
+    "context": "Jungle 3",
+    "template": [
+      "정글3",
+      null,
+      "Jungle 3"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jngl3"
+  },
+  {
+    "id": "maps-b73388c86917",
+    "source": "초원",
+    "english": "Mead",
+    "status": "translated",
+    "context": "Grassland",
+    "template": [
+      "초원",
+      null,
+      "Grassland"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mead"
+  },
+  {
+    "id": "maps-6133a2cd6b2d",
+    "source": "카_시1",
+    "english": "C_S1",
+    "status": "translated",
+    "context": "Internal route C-S1",
+    "template": [
+      "카_시1",
+      null,
+      "Internal route C-S1"
+    ],
+    "translation_index": 1,
+    "baseline_english": "C_S1"
+  },
+  {
+    "id": "maps-61212b43d22b",
+    "source": "카_시2",
+    "english": "C_S2",
+    "status": "translated",
+    "context": "Internal route C-S2",
+    "template": [
+      "카_시2",
+      null,
+      "Internal route C-S2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "C_S2"
+  },
+  {
+    "id": "maps-84abcbbe4299",
+    "source": "카디스",
+    "english": "Cardis",
+    "status": "translated",
+    "context": "Cardis",
+    "template": [
+      "카디스",
+      null,
+      "Cardis"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis"
+  },
+  {
+    "id": "maps-fd9fd8cdecd4",
+    "source": "카디스 지하통로",
+    "english": "Cardis Tunnel",
+    "status": "translated",
+    "context": "Cardis underground passage",
+    "template": [
+      "카디스 지하통로",
+      null,
+      "Cardis underground passage"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis Tunnel"
+  },
+  {
+    "id": "maps-c3876613cdd3",
+    "source": "카디스공략",
+    "english": "Cardis Atk",
+    "status": "translated",
+    "context": "Attack on Cardis",
+    "template": [
+      "카디스공략",
+      null,
+      "Attack on Cardis"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cardis Atk"
+  },
+  {
+    "id": "maps-9952a0913078",
+    "source": "카디스요새",
+    "english": "CardisFort",
+    "status": "translated",
+    "context": "Cardis Fortress",
+    "template": [
+      "카디스요새",
+      null,
+      "Cardis Fortress"
+    ],
+    "translation_index": 1,
+    "baseline_english": "CardisFort"
+  },
+  {
+    "id": "maps-7c5ec78c64cf",
+    "source": "카로니니",
+    "english": "Karorini",
+    "status": "translated",
+    "context": "Karorini",
+    "template": [
+      "카로니니",
+      null,
+      "Karorini"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Karorini"
+  },
+  {
+    "id": "maps-ce5c470f0693",
+    "source": "카로리니",
+    "english": "Karorini",
+    "status": "translated",
+    "context": "Karorini",
+    "template": [
+      "카로리니",
+      null,
+      "Karorini"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Karorini"
+  },
+  {
+    "id": "maps-1cb67d1b9761",
+    "source": "칼리프본영",
+    "english": "Caliph HQ",
+    "status": "translated",
+    "context": "Caliph Headquarters",
+    "template": [
+      "칼리프본영",
+      null,
+      "Caliph Headquarters"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Caliph HQ"
+  },
+  {
+    "id": "maps-4e61b49c2aa4",
+    "source": "쿠에들란",
+    "english": "Quedlan",
+    "status": "translated",
+    "context": "Quedlan",
+    "template": [
+      "쿠에들란",
+      null,
+      "Quedlan"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Quedlan"
+  },
+  {
+    "id": "maps-9bfa923b8694",
+    "source": "쿠엔들란",
+    "english": "Quendlan",
+    "status": "translated",
+    "context": "Quendlan",
+    "template": [
+      "쿠엔들란",
+      null,
+      "Quendlan"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Quendlan"
+  },
+  {
+    "id": "maps-e2368591dd98",
+    "source": "카라카스",
+    "english": "Caracas",
+    "status": "translated",
+    "context": "Caracas",
+    "template": [
+      "카라카스",
+      null,
+      "Caracas"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Caracas"
+  },
+  {
+    "id": "maps-7f4410648e44",
+    "source": "콘웰",
+    "english": "Conwl",
+    "status": "translated",
+    "context": "Conwell",
+    "template": [
+      "콘웰",
+      null,
+      "Conwell"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Conwl"
+  },
+  {
+    "id": "maps-9d0066642812",
+    "source": "페리스",
+    "english": "Ferris",
+    "status": "translated",
+    "context": "Ferris",
+    "template": [
+      "페리스",
+      null,
+      "Ferris"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ferris"
+  },
+  {
+    "id": "maps-1e7949406673",
+    "source": "세픽스",
+    "english": "Sefix",
+    "status": "translated",
+    "context": "Sefix",
+    "template": [
+      "세픽스",
+      null,
+      "Sefix"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sefix"
+  },
+  {
+    "id": "maps-e17f87bf3593",
+    "source": "솔즈베리",
+    "english": "Salisbury",
+    "status": "translated",
+    "context": "Salisbury",
+    "template": [
+      "솔즈베리",
+      null,
+      "Salisbury"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Salisbury"
+  },
+  {
+    "id": "maps-45b8b62469bf",
+    "source": "솔즈베리다리",
+    "english": "Salisbury Br",
+    "status": "translated",
+    "context": "Salisbury Bridge",
+    "template": [
+      "솔즈베리다리",
+      null,
+      "Salisbury Bridge"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Salisbury Br"
+  },
+  {
+    "id": "maps-ce5661add82e",
+    "source": "헤이스팅스",
+    "english": "Hastings",
+    "status": "translated",
+    "context": "Hastings",
+    "template": [
+      "헤이스팅스",
+      null,
+      "Hastings"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hastings"
+  },
+  {
+    "id": "maps-f272aa867740",
+    "source": "웨이크필드",
+    "english": "Wakefield",
+    "status": "translated",
+    "context": "Wakefield",
+    "template": [
+      "웨이크필드",
+      null,
+      "Wakefield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wakefield"
+  },
+  {
+    "id": "maps-7f14008bc835",
+    "source": "프레스톤",
+    "english": "Preston",
+    "status": "translated",
+    "context": "Preston",
+    "template": [
+      "프레스톤",
+      null,
+      "Preston"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Preston"
+  },
+  {
+    "id": "maps-b70172a15f6c",
+    "source": "아스타니아",
+    "english": "Astania",
+    "status": "translated",
+    "context": "Astania",
+    "template": [
+      "아스타니아",
+      null,
+      "Astania"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Astania"
+  },
+  {
+    "id": "maps-c056d796c10d",
+    "source": "해안절벽",
+    "english": "Sea Cliff",
+    "status": "translated",
+    "context": "Coastal cliff",
+    "template": [
+      "해안절벽",
+      null,
+      "Coastal cliff"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea Cliff"
+  },
+  {
+    "id": "maps-ba1ed7076115",
+    "source": "백사장",
+    "english": "Beach",
+    "status": "translated",
+    "context": "Beach",
+    "template": [
+      "백사장",
+      null,
+      "Beach"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Beach"
+  },
+  {
+    "id": "maps-74634f67d047",
+    "source": "흑태자교 아지트",
+    "english": "Black Den",
+    "status": "translated",
+    "context": "Black Prince hideout",
+    "template": [
+      "흑태자교 아지트",
+      null,
+      "Black Prince hideout"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Black Den"
+  },
+  {
+    "id": "maps-28c5f03c1dc7",
+    "source": "자연형 던젼6",
+    "english": "Nat.Dungeon6",
+    "status": "translated",
+    "context": "Natural Dungeon 6",
+    "template": [
+      "자연형 던젼6",
+      null,
+      "Natural Dungeon 6"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Nat.Dungeon6"
+  },
+  {
+    "id": "maps-a492856acb89",
+    "source": "일반도시2",
+    "english": "City2",
+    "status": "translated",
+    "context": "Generic City 2",
+    "template": [
+      "일반도시2",
+      null,
+      "Generic City 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "City2"
+  },
+  {
+    "id": "maps-7c38c4ea7ac0",
+    "source": "시작",
+    "english": "Start",
+    "status": "translated",
+    "context": "Start",
+    "template": [
+      "시작",
+      null,
+      "Start"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Start"
+  },
+  {
+    "id": "maps-90857c4f524c",
+    "source": "경유지",
+    "english": "WPoint",
+    "status": "translated",
+    "context": "Waypoint",
+    "template": [
+      "경유지",
+      null,
+      "Waypoint"
+    ],
+    "translation_index": 1,
+    "baseline_english": "WPoint"
+  },
+  {
+    "id": "maps-79315cc980cf",
+    "source": "경유지2",
+    "english": "WPoint2",
+    "status": "translated",
+    "context": "Waypoint 2",
+    "template": [
+      "경유지2",
+      null,
+      "Waypoint 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "WPoint2"
+  },
+  {
+    "id": "maps-21699139d949",
+    "source": "막사",
+    "english": "Camp",
+    "status": "translated",
+    "context": "Camp",
+    "template": [
+      "막사",
+      null,
+      "Camp"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Camp"
+  },
+  {
+    "id": "maps-c8833fa1b52f",
+    "source": "불사조",
+    "english": "Phoenix",
+    "status": "translated",
+    "context": "Phoenix",
+    "template": [
+      "불사조",
+      null,
+      "Phoenix"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Phoenix"
+  },
+  {
+    "id": "maps-5b8992a962d6",
+    "source": "반기",
+    "english": "Rebel",
+    "status": "translated",
+    "context": "Revolt",
+    "template": [
+      "반기",
+      null,
+      "Revolt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rebel"
+  },
+  {
+    "id": "maps-462662910ace",
+    "source": "연구소",
+    "english": "Lab",
+    "status": "translated",
+    "context": "Laboratory",
+    "template": [
+      "연구소",
+      null,
+      "Laboratory"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Lab"
+  },
+  {
+    "id": "maps-28f1f9125b64",
+    "source": "머매니안 해",
+    "english": "MemmanianSea",
+    "status": "translated",
+    "context": "Memmanian Sea",
+    "template": [
+      "머매니안 해",
+      null,
+      "Memmanian Sea"
+    ],
+    "translation_index": 1,
+    "baseline_english": "MemmanianSea"
+  },
+  {
+    "id": "maps-2d41608defee",
+    "source": "영광의 크리사오르",
+    "english": "Glory Chrysaor",
+    "status": "translated",
+    "context": "Glorious Chrysaor",
+    "template": [
+      "영광의 크리사오르",
+      null,
+      "Glorious Chrysaor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Glory Chrysaor"
+  },
+  {
+    "id": "maps-2264bd89b988",
+    "source": "왕성탈환",
+    "english": "Retake",
+    "status": "translated",
+    "context": "Retake the Royal Castle",
+    "template": [
+      "왕성탈환",
+      null,
+      "Retake the Royal Castle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Retake"
+  },
+  {
+    "id": "maps-eb5075607da3",
+    "source": "동방밀사",
+    "english": "Envoy",
+    "status": "translated",
+    "context": "Eastern Envoy",
+    "template": [
+      "동방밀사",
+      null,
+      "Eastern Envoy"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Envoy"
+  },
+  {
+    "id": "maps-0e32af4fece5",
+    "source": "예니체리 얀 지슈카",
+    "english": "Jan Zizka",
+    "status": "translated",
+    "context": "Janissary Jan Zizka",
+    "template": [
+      "예니체리 얀 지슈카",
+      null,
+      "Janissary Jan Zizka"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jan Zizka"
+  },
+  {
+    "id": "maps-bd61783bd0a4",
+    "source": "투르 남부",
+    "english": "S. Tour",
+    "status": "translated",
+    "context": "Southern Tour",
+    "template": [
+      "투르 남부",
+      null,
+      "Southern Tour"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S. Tour"
+  },
+  {
+    "id": "maps-26823177e43f",
+    "source": "투르 동해",
+    "english": "E.TourSea",
+    "status": "translated",
+    "context": "Eastern Tour Sea",
+    "template": [
+      "투르 동해",
+      null,
+      "Eastern Tour Sea"
+    ],
+    "translation_index": 1,
+    "baseline_english": "E.TourSea"
+  },
+  {
+    "id": "maps-236a7bf844e1",
+    "source": "투르 북부",
+    "english": "N. Tour",
+    "status": "translated",
+    "context": "Northern Tour",
+    "template": [
+      "투르 북부",
+      null,
+      "Northern Tour"
+    ],
+    "translation_index": 1,
+    "baseline_english": "N. Tour"
+  },
+  {
+    "id": "maps-9b267f021517",
+    "source": "투르 서부",
+    "english": "W. Tour",
+    "status": "translated",
+    "context": "Western Tour",
+    "template": [
+      "투르 서부",
+      null,
+      "Western Tour"
+    ],
+    "translation_index": 1,
+    "baseline_english": "W. Tour"
+  },
+  {
+    "id": "maps-6569e991a2e6",
+    "source": "투르 중부",
+    "english": "C. Tour",
+    "status": "translated",
+    "context": "Central Tour",
+    "template": [
+      "투르 중부",
+      null,
+      "Central Tour"
+    ],
+    "translation_index": 1,
+    "baseline_english": "C. Tour"
+  },
+  {
+    "id": "maps-992f6a887d6c",
+    "source": "투르 칼리프령",
+    "english": "Caliph Tour",
+    "status": "translated",
+    "context": "Caliph Territory",
+    "template": [
+      "투르 칼리프령",
+      null,
+      "Caliph Territory"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Caliph Tour"
+  },
+  {
+    "id": "maps-b0d72040e9ea",
+    "source": "투르중부",
+    "english": "C.Tour",
+    "status": "translated",
+    "context": "Central Tour",
+    "template": [
+      "투르중부",
+      null,
+      "Central Tour"
+    ],
+    "translation_index": 1,
+    "baseline_english": "C.Tour"
+  },
+  {
+    "id": "maps-9a1f946082d1",
+    "source": "팬드래건",
+    "english": "Pendragon",
+    "status": "translated",
+    "context": "Pendragon",
+    "template": [
+      "팬드래건",
+      null,
+      "Pendragon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pendragon"
+  },
+  {
+    "id": "maps-a89d6d7e10b6",
+    "source": "팬드래건성",
+    "english": "P.Castle",
+    "status": "translated",
+    "context": "Pendragon Castle",
+    "template": [
+      "팬드래건성",
+      null,
+      "Pendragon Castle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "P.Castle"
+  },
+  {
+    "id": "maps-7309be191c81",
+    "source": "팬드래건 왕국",
+    "english": "P.Kingdom",
+    "status": "translated",
+    "context": "Kingdom of Pendragon",
+    "template": [
+      "팬드래건 왕국",
+      null,
+      "Kingdom of Pendragon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "P.Kingdom"
+  },
+  {
+    "id": "maps-63661dc53ef4",
+    "source": "팬드래건 북부",
+    "english": "N.Pendragon",
+    "status": "translated",
+    "context": "Northern Pendragon",
+    "template": [
+      "팬드래건 북부",
+      null,
+      "Northern Pendragon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "N.Pendragon"
+  },
+  {
+    "id": "maps-d16c12981367",
+    "source": "팬드래건 중부",
+    "english": "C.Pendragon",
+    "status": "translated",
+    "context": "Central Pendragon",
+    "template": [
+      "팬드래건 중부",
+      null,
+      "Central Pendragon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "C.Pendragon"
+  },
+  {
+    "id": "maps-58547af51729",
+    "source": "팬드래건 남부",
+    "english": "S.Pendragon",
+    "status": "translated",
+    "context": "Southern Pendragon",
+    "template": [
+      "팬드래건 남부",
+      null,
+      "Southern Pendragon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "S.Pendragon"
+  },
+  {
+    "id": "maps-44db5135f7a7",
+    "source": "팬드래건 동부",
+    "english": "E.Pendragon",
+    "status": "translated",
+    "context": "Eastern Pendragon",
+    "template": [
+      "팬드래건 동부",
+      null,
+      "Eastern Pendragon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "E.Pendragon"
+  },
+  {
+    "id": "maps-5a3825c2da19",
+    "source": "버몬트",
+    "english": "Vermont",
+    "status": "translated",
+    "context": "Vermont",
+    "template": [
+      "버몬트",
+      null,
+      "Vermont"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Vermont"
+  },
+  {
+    "id": "maps-e199003182e9",
+    "source": "레이지 오브 라이언",
+    "english": "Rage of Lion",
+    "status": "translated",
+    "context": "Rage of Lion",
+    "template": [
+      "레이지 오브 라이언",
+      null,
+      "Rage of Lion"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rage of Lion"
+  },
+  {
+    "id": "maps-458093e67e78",
+    "source": "티비앙",
+    "english": "Tibian",
+    "status": "translated",
+    "context": "Tibian",
+    "template": [
+      "티비앙",
+      null,
+      "Tibian"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tibian"
+  },
+  {
+    "id": "maps-c1a5f70084f0",
+    "source": "포위망 돌파",
+    "english": "BreakOut",
+    "status": "translated",
+    "context": "Break the Encirclement",
+    "template": [
+      "포위망 돌파",
+      null,
+      "Break the Encirclement"
+    ],
+    "translation_index": 1,
+    "baseline_english": "BreakOut"
+  },
+  {
+    "id": "maps-8f6a764221fb",
+    "source": "폭풍도",
+    "english": "Storm",
+    "status": "translated",
+    "context": "Storm Island",
+    "template": [
+      "폭풍도",
+      null,
+      "Storm Island"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Storm"
+  },
+  {
+    "id": "maps-1a46e6c1e2ce",
+    "source": "항구 티비앙",
+    "english": "Port Tibian",
+    "status": "translated",
+    "context": "Port Tibian",
+    "template": [
+      "항구 티비앙",
+      null,
+      "Port Tibian"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Port Tibian"
+  },
+  {
+    "id": "maps-ddb947577137",
+    "source": "해전1",
+    "english": "Sea1",
+    "status": "translated",
+    "context": "Naval Battle 1",
+    "template": [
+      "해전1",
+      null,
+      "Naval Battle 1"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea1"
+  },
+  {
+    "id": "maps-c0b921ba7d48",
+    "source": "해전2",
+    "english": "Sea2",
+    "status": "translated",
+    "context": "Naval Battle 2",
+    "template": [
+      "해전2",
+      null,
+      "Naval Battle 2"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea2"
+  },
+  {
+    "id": "maps-37b4aff0fd4a",
+    "source": "해전3",
+    "english": "Sea3",
+    "status": "translated",
+    "context": "Naval Battle 3",
+    "template": [
+      "해전3",
+      null,
+      "Naval Battle 3"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea3"
+  }
+]

@@ -449,3 +449,6 @@ DATABASE_TEXT_MAP = [
     ("썬더볼트용", "Thunderbolt Gear", "Item Thunderbolt Gear"),
     ("마장기용_130", "Mecha Gear 130", "Item Mecha Gear 130"),
 ]
+
+from catalogue_loader import load_group
+DATABASE_TEXT_MAP = load_group("database")

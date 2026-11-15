@@ -1,0 +1,6162 @@
+[
+  {
+    "id": "database-3da9a700202d",
+    "source": "세검 장비",
+    "english": "Rapier Equip",
+    "status": "translated",
+    "context": "Ability Rapier Equip",
+    "template": [
+      "세검 장비",
+      null,
+      "Ability Rapier Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rapier Equip"
+  },
+  {
+    "id": "database-bb2928e13ca6",
+    "source": "장검 장비",
+    "english": "Longsword Eq",
+    "status": "translated",
+    "context": "Ability Longsword Equip",
+    "template": [
+      "장검 장비",
+      null,
+      "Ability Longsword Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Longsword Eq"
+  },
+  {
+    "id": "database-8c8f3dd72b3f",
+    "source": "슈미터 장비",
+    "english": "Schmitter Eq",
+    "status": "translated",
+    "context": "Ability Schmitter Equip",
+    "template": [
+      "슈미터 장비",
+      null,
+      "Ability Schmitter Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Schmitter Eq"
+  },
+  {
+    "id": "database-e2f66bfc7d86",
+    "source": "대검 장비",
+    "english": "Greatsword Eq",
+    "status": "translated",
+    "context": "Ability Greatsword Equip",
+    "template": [
+      "대검 장비",
+      null,
+      "Ability Greatsword Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Greatsword Eq"
+  },
+  {
+    "id": "database-fdd193b6f988",
+    "source": "단검 장비",
+    "english": "Dagger Equip",
+    "status": "translated",
+    "context": "Ability Dagger Equip",
+    "template": [
+      "단검 장비",
+      null,
+      "Ability Dagger Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dagger Equip"
+  },
+  {
+    "id": "database-5445fe00d50b",
+    "source": "빔소드 장비",
+    "english": "Beam Sword Eq",
+    "status": "translated",
+    "context": "Ability Beam Sword Equip",
+    "template": [
+      "빔소드 장비",
+      null,
+      "Ability Beam Sword Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Beam Sword Eq"
+  },
+  {
+    "id": "database-6dbb4b5108f7",
+    "source": "권총 장비",
+    "english": "Pistol Equip",
+    "status": "translated",
+    "context": "Ability Pistol Equip",
+    "template": [
+      "권총 장비",
+      null,
+      "Ability Pistol Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pistol Equip"
+  },
+  {
+    "id": "database-9690ad8203a9",
+    "source": "라이플 장비",
+    "english": "Rifle Equip",
+    "status": "translated",
+    "context": "Ability Rifle Equip",
+    "template": [
+      "라이플 장비",
+      null,
+      "Ability Rifle Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rifle Equip"
+  },
+  {
+    "id": "database-2a29e4606578",
+    "source": "빔라이플 장비",
+    "english": "Beam Rifle Eq",
+    "status": "translated",
+    "context": "Ability Beam Rifle Equip",
+    "template": [
+      "빔라이플 장비",
+      null,
+      "Ability Beam Rifle Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Beam Rifle Eq"
+  },
+  {
+    "id": "database-3f22986ea0ce",
+    "source": "활 장비",
+    "english": "Bow Equip",
+    "status": "translated",
+    "context": "Ability Bow Equip",
+    "template": [
+      "활 장비",
+      null,
+      "Ability Bow Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bow Equip"
+  },
+  {
+    "id": "database-58fbf97c3f85",
+    "source": "창 장비",
+    "english": "Spear Equip",
+    "status": "translated",
+    "context": "Ability Spear Equip",
+    "template": [
+      "창 장비",
+      null,
+      "Ability Spear Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Spear Equip"
+  },
+  {
+    "id": "database-0a6dea8836c7",
+    "source": "써크렛 장비",
+    "english": "Circlet Equip",
+    "status": "translated",
+    "context": "Ability Circlet Equip",
+    "template": [
+      "써크렛 장비",
+      null,
+      "Ability Circlet Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Circlet Equip"
+  },
+  {
+    "id": "database-887e0493e9d3",
+    "source": "갑옷 장착",
+    "english": "Armor Equip",
+    "status": "translated",
+    "context": "Ability Armor Equip",
+    "template": [
+      "갑옷 장착",
+      null,
+      "Ability Armor Equip"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Armor Equip"
+  },
+  {
+    "id": "database-00befc0b7452",
+    "source": "연",
+    "english": "Yeon",
+    "status": "translated",
+    "context": "Ability Yeon",
+    "template": [
+      "연",
+      null,
+      "Ability Yeon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Yeon"
+  },
+  {
+    "id": "database-3befc05750bb",
+    "source": "살",
+    "english": "Sal",
+    "status": "translated",
+    "context": "Ability Sal",
+    "template": [
+      "살",
+      null,
+      "Ability Sal"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sal"
+  },
+  {
+    "id": "database-0cb1aa07c087",
+    "source": "비",
+    "english": "Bi",
+    "status": "translated",
+    "context": "Ability Bi",
+    "template": [
+      "비",
+      null,
+      "Ability Bi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bi"
+  },
+  {
+    "id": "database-dd2babec1af3",
+    "source": "혼",
+    "english": "Hon",
+    "status": "translated",
+    "context": "Ability Hon",
+    "template": [
+      "혼",
+      null,
+      "Ability Hon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hon"
+  },
+  {
+    "id": "database-e9dbbb0610b6",
+    "source": "파",
+    "english": "Pa",
+    "status": "translated",
+    "context": "Ability Pa",
+    "template": [
+      "파",
+      null,
+      "Ability Pa"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pa"
+  },
+  {
+    "id": "database-d05abb8e5893",
+    "source": "초",
+    "english": "Cho",
+    "status": "translated",
+    "context": "Ability Cho",
+    "template": [
+      "초",
+      null,
+      "Ability Cho"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cho"
+  },
+  {
+    "id": "database-f7c4a460d6ae",
+    "source": "참",
+    "english": "Cham",
+    "status": "translated",
+    "context": "Ability Cham",
+    "template": [
+      "참",
+      null,
+      "Ability Cham"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cham"
+  },
+  {
+    "id": "database-55a57b5a6aed",
+    "source": "격",
+    "english": "Gyeok",
+    "status": "translated",
+    "context": "Ability Gyeok",
+    "template": [
+      "격",
+      null,
+      "Ability Gyeok"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Gyeok"
+  },
+  {
+    "id": "database-a811205164c0",
+    "source": "광",
+    "english": "Gwang",
+    "status": "translated",
+    "context": "Ability Gwang",
+    "template": [
+      "광",
+      null,
+      "Ability Gwang"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Gwang"
+  },
+  {
+    "id": "database-4884281f2662",
+    "source": "화이어 블레이드",
+    "english": "Fire Blade",
+    "status": "translated",
+    "context": "Ability Fire Blade",
+    "template": [
+      "화이어 블레이드",
+      null,
+      "Ability Fire Blade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fire Blade"
+  },
+  {
+    "id": "database-598e4836cc8e",
+    "source": "화이어 애로우",
+    "english": "Fire Arrow",
+    "status": "translated",
+    "context": "Ability Fire Arrow",
+    "template": [
+      "화이어 애로우",
+      null,
+      "Ability Fire Arrow"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fire Arrow"
+  },
+  {
+    "id": "database-c27ab088b978",
+    "source": "화이어 볼",
+    "english": "Fireball",
+    "status": "translated",
+    "context": "Ability Fireball",
+    "template": [
+      "화이어 볼",
+      null,
+      "Ability Fireball"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fireball"
+  },
+  {
+    "id": "database-0702874f5a5b",
+    "source": "화이어 필드",
+    "english": "Fire Field",
+    "status": "translated",
+    "context": "Ability Fire Field",
+    "template": [
+      "화이어 필드",
+      null,
+      "Ability Fire Field"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fire Field"
+  },
+  {
+    "id": "database-fd85d5fbda68",
+    "source": "메테오",
+    "english": "Meteor",
+    "status": "translated",
+    "context": "Ability Meteor",
+    "template": [
+      "메테오",
+      null,
+      "Ability Meteor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Meteor"
+  },
+  {
+    "id": "database-e1f15f2b8999",
+    "source": "아이스 블레이드",
+    "english": "Ice Blade",
+    "status": "translated",
+    "context": "Ability Ice Blade",
+    "template": [
+      "아이스 블레이드",
+      null,
+      "Ability Ice Blade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice Blade"
+  },
+  {
+    "id": "database-82e1e290bce4",
+    "source": "아이스 미사일",
+    "english": "Ice Missile",
+    "status": "translated",
+    "context": "Ability Ice Missile",
+    "template": [
+      "아이스 미사일",
+      null,
+      "Ability Ice Missile"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice Missile"
+  },
+  {
+    "id": "database-6bac09bea95e",
+    "source": "아이스 실드",
+    "english": "Ice Shield",
+    "status": "translated",
+    "context": "Ability Ice Shield",
+    "template": [
+      "아이스 실드",
+      null,
+      "Ability Ice Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice Shield"
+  },
+  {
+    "id": "database-d4836f718c48",
+    "source": "프로즌 아이스",
+    "english": "Frozen Ice",
+    "status": "translated",
+    "context": "Ability Frozen Ice",
+    "template": [
+      "프로즌 아이스",
+      null,
+      "Ability Frozen Ice"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Frozen Ice"
+  },
+  {
+    "id": "database-cdc5fcd40328",
+    "source": "문 라이트",
+    "english": "Moonlight",
+    "status": "translated",
+    "context": "Ability Moonlight",
+    "template": [
+      "문 라이트",
+      null,
+      "Ability Moonlight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Moonlight"
+  },
+  {
+    "id": "database-2d7fca65acba",
+    "source": "썬더 블레이드",
+    "english": "Thunder Blade",
+    "status": "translated",
+    "context": "Ability Thunder Blade",
+    "template": [
+      "썬더 블레이드",
+      null,
+      "Ability Thunder Blade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Thunder Blade"
+  },
+  {
+    "id": "database-fca5e8fa0610",
+    "source": "라이트닝 볼츠",
+    "english": "Lightning Bolt",
+    "status": "translated",
+    "context": "Ability Lightning Bolts",
+    "template": [
+      "라이트닝 볼츠",
+      null,
+      "Ability Lightning Bolts"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Lightning Bolt"
+  },
+  {
+    "id": "database-1d409a23584c",
+    "source": "쇼크 웨이브",
+    "english": "Shock Wave",
+    "status": "translated",
+    "context": "Ability Shock Wave",
+    "template": [
+      "쇼크 웨이브",
+      null,
+      "Ability Shock Wave"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shock Wave"
+  },
+  {
+    "id": "database-6806f2117e8d",
+    "source": "에너지 필드",
+    "english": "Energy Field",
+    "status": "translated",
+    "context": "Ability Energy Field",
+    "template": [
+      "에너지 필드",
+      null,
+      "Ability Energy Field"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Energy Field"
+  },
+  {
+    "id": "database-878828fb0a5a",
+    "source": "썬더스탐",
+    "english": "Thunderstorm",
+    "status": "translated",
+    "context": "Ability Thunderstorm",
+    "template": [
+      "썬더스탐",
+      null,
+      "Ability Thunderstorm"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Thunderstorm"
+  },
+  {
+    "id": "database-51fc6d119f67",
+    "source": "힐",
+    "english": "Heal",
+    "status": "translated",
+    "context": "Ability Heal",
+    "template": [
+      "힐",
+      null,
+      "Ability Heal"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Heal"
+  },
+  {
+    "id": "database-75078e19eba9",
+    "source": "블래스",
+    "english": "Bless",
+    "status": "translated",
+    "context": "Ability Bless",
+    "template": [
+      "블래스",
+      null,
+      "Ability Bless"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bless"
+  },
+  {
+    "id": "database-50bd834db776",
+    "source": "큐어",
+    "english": "Cure",
+    "status": "translated",
+    "context": "Ability Cure",
+    "template": [
+      "큐어",
+      null,
+      "Ability Cure"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cure"
+  },
+  {
+    "id": "database-b42b097392fd",
+    "source": "힐 윈드",
+    "english": "Heal Wind",
+    "status": "translated",
+    "context": "Ability Heal Wind",
+    "template": [
+      "힐 윈드",
+      null,
+      "Ability Heal Wind"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Heal Wind"
+  },
+  {
+    "id": "database-fc41a24e7445",
+    "source": "썬 라이트",
+    "english": "Sunlight",
+    "status": "translated",
+    "context": "Ability Sunlight",
+    "template": [
+      "썬 라이트",
+      null,
+      "Ability Sunlight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sunlight"
+  },
+  {
+    "id": "database-6efaa5c4a5fc",
+    "source": "스피디",
+    "english": "Speed",
+    "status": "translated",
+    "context": "Ability Speed",
+    "template": [
+      "스피디",
+      null,
+      "Ability Speed"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Speed"
+  },
+  {
+    "id": "database-aed2ddb228a6",
+    "source": "버써크",
+    "english": "Berserk",
+    "status": "translated",
+    "context": "Ability Berserk",
+    "template": [
+      "버써크",
+      null,
+      "Ability Berserk"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Berserk"
+  },
+  {
+    "id": "database-7a830371e41e",
+    "source": "디케이(삭제예정)",
+    "english": "Decay",
+    "status": "translated",
+    "context": "Ability Decay",
+    "template": [
+      "디케이(삭제예정)",
+      null,
+      "Ability Decay"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Decay"
+  },
+  {
+    "id": "database-1311659d3a61",
+    "source": "배리어",
+    "english": "Barrier",
+    "status": "translated",
+    "context": "Ability Barrier",
+    "template": [
+      "배리어",
+      null,
+      "Ability Barrier"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Barrier"
+  },
+  {
+    "id": "database-6abcc7e6b517",
+    "source": "커즈",
+    "english": "Curse",
+    "status": "translated",
+    "context": "Ability Curse",
+    "template": [
+      "커즈",
+      null,
+      "Ability Curse"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Curse"
+  },
+  {
+    "id": "database-ae87e7653556",
+    "source": "쉐도우 실드",
+    "english": "Shadow Shield",
+    "status": "translated",
+    "context": "Ability Shadow Shield",
+    "template": [
+      "쉐도우 실드",
+      null,
+      "Ability Shadow Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shadow Shield"
+  },
+  {
+    "id": "database-7be6735b84ae",
+    "source": "블러드 러스트",
+    "english": "Bloodlust",
+    "status": "translated",
+    "context": "Ability Bloodlust",
+    "template": [
+      "블러드 러스트",
+      null,
+      "Ability Bloodlust"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bloodlust"
+  },
+  {
+    "id": "database-b63f4f1fbb84",
+    "source": "킬링 필드",
+    "english": "Killing Field",
+    "status": "translated",
+    "context": "Ability Killing Field",
+    "template": [
+      "킬링 필드",
+      null,
+      "Ability Killing Field"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Killing Field"
+  },
+  {
+    "id": "database-ba5b74d07609",
+    "source": "네크로",
+    "english": "Necro",
+    "status": "translated",
+    "context": "Ability Necro",
+    "template": [
+      "네크로",
+      null,
+      "Ability Necro"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Necro"
+  },
+  {
+    "id": "database-b396e095083c",
+    "source": "아마게돈",
+    "english": "Armageddon",
+    "status": "translated",
+    "context": "Ability Armageddon",
+    "template": [
+      "아마게돈",
+      null,
+      "Ability Armageddon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Armageddon"
+  },
+  {
+    "id": "database-743edbd08516",
+    "source": "도발",
+    "english": "Taunt",
+    "status": "translated",
+    "context": "Ability Taunt",
+    "template": [
+      "도발",
+      null,
+      "Ability Taunt"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Taunt"
+  },
+  {
+    "id": "database-b341fc2742db",
+    "source": "잠긴상자열기",
+    "english": "Unlock Chest",
+    "status": "translated",
+    "context": "Ability Unlock Chest",
+    "template": [
+      "잠긴상자열기",
+      null,
+      "Ability Unlock Chest"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Unlock Chest"
+  },
+  {
+    "id": "database-163cbc81ccd1",
+    "source": "수리(짤림)",
+    "english": "Repair",
+    "status": "translated",
+    "context": "Ability Repair",
+    "template": [
+      "수리(짤림)",
+      null,
+      "Ability Repair"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Repair"
+  },
+  {
+    "id": "database-a0c991be9755",
+    "source": "댓쉬",
+    "english": "Dash",
+    "status": "translated",
+    "context": "Ability Dash",
+    "template": [
+      "댓쉬",
+      null,
+      "Ability Dash"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dash"
+  },
+  {
+    "id": "database-bad711d2bc07",
+    "source": "집중",
+    "english": "Focus",
+    "status": "translated",
+    "context": "Ability Focus",
+    "template": [
+      "집중",
+      null,
+      "Ability Focus"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Focus"
+  },
+  {
+    "id": "database-a9d97ee774a0",
+    "source": "저격",
+    "english": "Snipe",
+    "status": "translated",
+    "context": "Ability Snipe",
+    "template": [
+      "저격",
+      null,
+      "Ability Snipe"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Snipe"
+  },
+  {
+    "id": "database-f217e94967c2",
+    "source": "매수(짤림)",
+    "english": "Bribe",
+    "status": "translated",
+    "context": "Ability Bribe",
+    "template": [
+      "매수(짤림)",
+      null,
+      "Ability Bribe"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bribe"
+  },
+  {
+    "id": "database-b10363856e81",
+    "source": "기도",
+    "english": "Pray",
+    "status": "translated",
+    "context": "Ability Pray",
+    "template": [
+      "기도",
+      null,
+      "Ability Pray"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pray"
+  },
+  {
+    "id": "database-5d0398df7061",
+    "source": "희생",
+    "english": "Sacrifice",
+    "status": "translated",
+    "context": "Ability Sacrifice",
+    "template": [
+      "희생",
+      null,
+      "Ability Sacrifice"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sacrifice"
+  },
+  {
+    "id": "database-16d16a7d8ac1",
+    "source": "해체대법",
+    "english": "Disassemble",
+    "status": "translated",
+    "context": "Ability Disassemble",
+    "template": [
+      "해체대법",
+      null,
+      "Ability Disassemble"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Disassemble"
+  },
+  {
+    "id": "database-d85c601a9f5d",
+    "source": "최면",
+    "english": "Hypnosis",
+    "status": "translated",
+    "context": "Ability Hypnosis",
+    "template": [
+      "최면",
+      null,
+      "Ability Hypnosis"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hypnosis"
+  },
+  {
+    "id": "database-070698b84746",
+    "source": "폭주",
+    "english": "Rampage",
+    "status": "translated",
+    "context": "Ability Rampage",
+    "template": [
+      "폭주",
+      null,
+      "Ability Rampage"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rampage"
+  },
+  {
+    "id": "database-09b0c0a8e282",
+    "source": "지뢰설치",
+    "english": "Place Mine",
+    "status": "translated",
+    "context": "Ability Place Mine",
+    "template": [
+      "지뢰설치",
+      null,
+      "Ability Place Mine"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Place Mine"
+  },
+  {
+    "id": "database-8507ca8c890b",
+    "source": "워프",
+    "english": "Warp",
+    "status": "translated",
+    "context": "Ability Warp",
+    "template": [
+      "워프",
+      null,
+      "Ability Warp"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Warp"
+  },
+  {
+    "id": "database-d312fc7b7e43",
+    "source": "방어",
+    "english": "Guard",
+    "status": "translated",
+    "context": "Ability Guard",
+    "template": [
+      "방어",
+      null,
+      "Ability Guard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Guard"
+  },
+  {
+    "id": "database-9885e6092aa3",
+    "source": "회피",
+    "english": "Evade",
+    "status": "translated",
+    "context": "Ability Evade",
+    "template": [
+      "회피",
+      null,
+      "Ability Evade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Evade"
+  },
+  {
+    "id": "database-2b4a6ae1861d",
+    "source": "반격",
+    "english": "Riposte",
+    "status": "translated",
+    "context": "Ability Riposte",
+    "template": [
+      "반격",
+      null,
+      "Ability Riposte"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Riposte"
+  },
+  {
+    "id": "database-a80bd78e2511",
+    "source": "역습",
+    "english": "Counter",
+    "status": "translated",
+    "context": "Ability Counter",
+    "template": [
+      "역습",
+      null,
+      "Ability Counter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Counter"
+  },
+  {
+    "id": "database-b6da1958adda",
+    "source": "완전방어",
+    "english": "Full Guard",
+    "status": "translated",
+    "context": "Ability Full Guard",
+    "template": [
+      "완전방어",
+      null,
+      "Ability Full Guard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Full Guard"
+  },
+  {
+    "id": "database-fd7154613196",
+    "source": "조언",
+    "english": "Advice",
+    "status": "translated",
+    "context": "Ability Advice",
+    "template": [
+      "조언",
+      null,
+      "Ability Advice"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Advice"
+  },
+  {
+    "id": "database-8a7638e28d03",
+    "source": "암살",
+    "english": "Assassinate",
+    "status": "translated",
+    "context": "Ability Assassinate",
+    "template": [
+      "암살",
+      null,
+      "Ability Assassinate"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Assassinate"
+  },
+  {
+    "id": "database-f53c67326b98",
+    "source": "탐색(짤림)",
+    "english": "Search",
+    "status": "translated",
+    "context": "Ability Search",
+    "template": [
+      "탐색(짤림)",
+      null,
+      "Ability Search"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Search"
+  },
+  {
+    "id": "database-449c78bf9aeb",
+    "source": "열혈",
+    "english": "Hot Blood",
+    "status": "translated",
+    "context": "Ability Hot Blood",
+    "template": [
+      "열혈",
+      null,
+      "Ability Hot Blood"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hot Blood"
+  },
+  {
+    "id": "database-47022c5e9809",
+    "source": "강탈",
+    "english": "Steal",
+    "status": "translated",
+    "context": "Ability Steal",
+    "template": [
+      "강탈",
+      null,
+      "Ability Steal"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Steal"
+  },
+  {
+    "id": "database-1806dfd42658",
+    "source": "사막 적응",
+    "english": "Desert Adapt",
+    "status": "translated",
+    "context": "Ability Desert Adaptation",
+    "template": [
+      "사막 적응",
+      null,
+      "Ability Desert Adaptation"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Desert Adapt"
+  },
+  {
+    "id": "database-f349cd45ba96",
+    "source": "정글 적응",
+    "english": "Jungle Adapt",
+    "status": "translated",
+    "context": "Ability Jungle Adaptation",
+    "template": [
+      "정글 적응",
+      null,
+      "Ability Jungle Adaptation"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jungle Adapt"
+  },
+  {
+    "id": "database-06fdbc6f870a",
+    "source": "동굴 적응",
+    "english": "Cave Adapt",
+    "status": "translated",
+    "context": "Ability Cave Adaptation",
+    "template": [
+      "동굴 적응",
+      null,
+      "Ability Cave Adaptation"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cave Adapt"
+  },
+  {
+    "id": "database-9813af82a237",
+    "source": "산지 적응",
+    "english": "Mountain Adapt",
+    "status": "translated",
+    "context": "Ability Mountain Adaptation",
+    "template": [
+      "산지 적응",
+      null,
+      "Ability Mountain Adaptation"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mountain Adapt"
+  },
+  {
+    "id": "database-7df465dda25c",
+    "source": "극지 적응",
+    "english": "Arctic Adapt",
+    "status": "translated",
+    "context": "Ability Arctic Adaptation",
+    "template": [
+      "극지 적응",
+      null,
+      "Ability Arctic Adaptation"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Arctic Adapt"
+  },
+  {
+    "id": "database-0ebff968e35d",
+    "source": "바다 적응",
+    "english": "Sea Adapt",
+    "status": "translated",
+    "context": "Ability Sea Adaptation",
+    "template": [
+      "바다 적응",
+      null,
+      "Ability Sea Adaptation"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sea Adapt"
+  },
+  {
+    "id": "database-ae683332b81c",
+    "source": "아수라파천무",
+    "english": "Asura Dance",
+    "status": "translated",
+    "context": "Ability Asura Heaven Dance",
+    "template": [
+      "아수라파천무",
+      null,
+      "Ability Asura Heaven Dance"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Asura Dance"
+  },
+  {
+    "id": "database-856f7f72c833",
+    "source": "천지파열무",
+    "english": "Heaven-Earth",
+    "status": "translated",
+    "context": "Ability Heaven-Earth Rend",
+    "template": [
+      "천지파열무",
+      null,
+      "Ability Heaven-Earth Rend"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Heaven-Earth"
+  },
+  {
+    "id": "database-4d9ddc57f548",
+    "source": "폭풍검",
+    "english": "Storm Sword",
+    "status": "translated",
+    "context": "Ability Storm Sword",
+    "template": [
+      "폭풍검",
+      null,
+      "Ability Storm Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Storm Sword"
+  },
+  {
+    "id": "database-332ae0227e66",
+    "source": "풍아열공참",
+    "english": "Fang Sky Slash",
+    "status": "translated",
+    "context": "Ability Fang Sky Slash",
+    "template": [
+      "풍아열공참",
+      null,
+      "Ability Fang Sky Slash"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fang Sky Slash"
+  },
+  {
+    "id": "database-a35ce5e182e8",
+    "source": "헬 스트라이크",
+    "english": "Hell Strike",
+    "status": "translated",
+    "context": "Ability Hell Strike",
+    "template": [
+      "헬 스트라이크",
+      null,
+      "Ability Hell Strike"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hell Strike"
+  },
+  {
+    "id": "database-512cf9a65e1b",
+    "source": "블리자드 스탐",
+    "english": "Blizzard Storm",
+    "status": "translated",
+    "context": "Ability Blizzard Storm",
+    "template": [
+      "블리자드 스탐",
+      null,
+      "Ability Blizzard Storm"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Blizzard Storm"
+  },
+  {
+    "id": "database-9237c8dcf998",
+    "source": "지하드",
+    "english": "Jihad",
+    "status": "translated",
+    "context": "Ability Jihad",
+    "template": [
+      "지하드",
+      null,
+      "Ability Jihad"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jihad"
+  },
+  {
+    "id": "database-83a9d9021f3c",
+    "source": "설화난영참",
+    "english": "Snow Slash",
+    "status": "translated",
+    "context": "Ability Snow Blossom Slash",
+    "template": [
+      "설화난영참",
+      null,
+      "Ability Snow Blossom Slash"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Snow Slash"
+  },
+  {
+    "id": "database-6c698bb94491",
+    "source": "비연참",
+    "english": "Flying Swallow",
+    "status": "translated",
+    "context": "Ability Flying Swallow",
+    "template": [
+      "비연참",
+      null,
+      "Ability Flying Swallow"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Flying Swallow"
+  },
+  {
+    "id": "database-40b86df9d747",
+    "source": "새틀라이트 어택",
+    "english": "Satellite Atk",
+    "status": "translated",
+    "context": "Ability Satellite Attack",
+    "template": [
+      "새틀라이트 어택",
+      null,
+      "Ability Satellite Attack"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Satellite Atk"
+  },
+  {
+    "id": "database-f0af4f9eb376",
+    "source": "마룡광아탄",
+    "english": "Dragon Shot",
+    "status": "translated",
+    "context": "Ability Demon Dragon Shot",
+    "template": [
+      "마룡광아탄",
+      null,
+      "Ability Demon Dragon Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dragon Shot"
+  },
+  {
+    "id": "database-7f3e630f527c",
+    "source": "플라즈마 슬래쉬",
+    "english": "Plasma Slash",
+    "status": "translated",
+    "context": "Ability Plasma Slash",
+    "template": [
+      "플라즈마 슬래쉬",
+      null,
+      "Ability Plasma Slash"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Plasma Slash"
+  },
+  {
+    "id": "database-f7263bff992a",
+    "source": "혈랑마혼",
+    "english": "Blood Wolf",
+    "status": "translated",
+    "context": "Ability Blood Wolf Soul",
+    "template": [
+      "혈랑마혼",
+      null,
+      "Ability Blood Wolf Soul"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Blood Wolf"
+  },
+  {
+    "id": "database-c9cbae6f50f3",
+    "source": "헬카이트",
+    "english": "Hellkite",
+    "status": "translated",
+    "context": "Ability Hellkite",
+    "template": [
+      "헬카이트",
+      null,
+      "Ability Hellkite"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hellkite"
+  },
+  {
+    "id": "database-8a6787d7d123",
+    "source": "어비스 네레이드",
+    "english": "Abyss Nereid",
+    "status": "translated",
+    "context": "Ability Abyss Nereid",
+    "template": [
+      "어비스 네레이드",
+      null,
+      "Ability Abyss Nereid"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Abyss Nereid"
+  },
+  {
+    "id": "database-b46d514b0c52",
+    "source": "타이타니아",
+    "english": "Titania",
+    "status": "translated",
+    "context": "Ability Titania",
+    "template": [
+      "타이타니아",
+      null,
+      "Ability Titania"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Titania"
+  },
+  {
+    "id": "database-1a357d9a7a1a",
+    "source": "머스펠 헤임",
+    "english": "Muspelheim",
+    "status": "translated",
+    "context": "Ability Muspelheim",
+    "template": [
+      "머스펠 헤임",
+      null,
+      "Ability Muspelheim"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Muspelheim"
+  },
+  {
+    "id": "database-e76a0e978b82",
+    "source": "천수관음",
+    "english": "Thousand Arms",
+    "status": "translated",
+    "context": "Ability Thousand Arms",
+    "template": [
+      "천수관음",
+      null,
+      "Ability Thousand Arms"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Thousand Arms"
+  },
+  {
+    "id": "database-650d3ed50429",
+    "source": "묵호자",
+    "english": "Mukhoja",
+    "status": "translated",
+    "context": "Ability Mukhoja",
+    "template": [
+      "묵호자",
+      null,
+      "Ability Mukhoja"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mukhoja"
+  },
+  {
+    "id": "database-f12fd76d9b46",
+    "source": "JAM소환(삭제예정)",
+    "english": "JAM Summon",
+    "status": "translated",
+    "context": "Ability JAM Summon",
+    "template": [
+      "JAM소환(삭제예정)",
+      null,
+      "Ability JAM Summon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "JAM Summon"
+  },
+  {
+    "id": "database-3c8b09ea73ed",
+    "source": "소드브레이크",
+    "english": "Sword Break",
+    "status": "translated",
+    "context": "Ability Sword Break",
+    "template": [
+      "소드브레이크",
+      null,
+      "Ability Sword Break"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sword Break"
+  },
+  {
+    "id": "database-c2f1fe51df03",
+    "source": "미사일",
+    "english": "Missile",
+    "status": "translated",
+    "context": "Ability Missile",
+    "template": [
+      "미사일",
+      null,
+      "Ability Missile"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Missile"
+  },
+  {
+    "id": "database-177333155438",
+    "source": "다탄두 미사일",
+    "english": "Multiwarhead",
+    "status": "translated",
+    "context": "Ability Multiwarhead Missile",
+    "template": [
+      "다탄두 미사일",
+      null,
+      "Ability Multiwarhead Missile"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Multiwarhead"
+  },
+  {
+    "id": "database-63a856c514fd",
+    "source": "레이져",
+    "english": "Laser",
+    "status": "translated",
+    "context": "Ability Laser",
+    "template": [
+      "레이져",
+      null,
+      "Ability Laser"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Laser"
+  },
+  {
+    "id": "database-bd4364c3b6d7",
+    "source": "확산 레이져",
+    "english": "Spread Laser",
+    "status": "translated",
+    "context": "Ability Spread Laser",
+    "template": [
+      "확산 레이져",
+      null,
+      "Ability Spread Laser"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Spread Laser"
+  },
+  {
+    "id": "database-071f0f272964",
+    "source": "버스터 포",
+    "english": "Buster Cannon",
+    "status": "translated",
+    "context": "Ability Buster Cannon",
+    "template": [
+      "버스터 포",
+      null,
+      "Ability Buster Cannon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Buster Cannon"
+  },
+  {
+    "id": "database-f5dfd6867ce8",
+    "source": "9연사 기관총",
+    "english": "9-Shot MG",
+    "status": "translated",
+    "context": "Ability Nine Shot Machine Gun",
+    "template": [
+      "9연사 기관총",
+      null,
+      "Ability Nine Shot Machine Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "9-Shot MG"
+  },
+  {
+    "id": "database-253d4f61184c",
+    "source": "소환 능력",
+    "english": "Summoning",
+    "status": "translated",
+    "context": "Ability Summoning",
+    "template": [
+      "소환 능력",
+      null,
+      "Ability Summoning"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Summoning"
+  },
+  {
+    "id": "database-927a13831094",
+    "source": "초필살기 제어",
+    "english": "Ultimate Ctrl",
+    "status": "translated",
+    "context": "Ability Ultimate Control",
+    "template": [
+      "초필살기 제어",
+      null,
+      "Ability Ultimate Control"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ultimate Ctrl"
+  },
+  {
+    "id": "database-55dbc807ebfb",
+    "source": "아론다이트탑승",
+    "english": "Ride Arondight",
+    "status": "translated",
+    "context": "Ability Ride Arondight",
+    "template": [
+      "아론다이트탑승",
+      null,
+      "Ability Ride Arondight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ride Arondight"
+  },
+  {
+    "id": "database-c050ae55e192",
+    "source": "마장기탑승",
+    "english": "Ride Mecha",
+    "status": "translated",
+    "context": "Ability Ride Mecha",
+    "template": [
+      "마장기탑승",
+      null,
+      "Ability Ride Mecha"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ride Mecha"
+  },
+  {
+    "id": "database-17c835f44e16",
+    "source": "아지다하카탑승",
+    "english": "Ride Dahaka",
+    "status": "translated",
+    "context": "Ability Ride Azi Dahaka",
+    "template": [
+      "아지다하카탑승",
+      null,
+      "Ability Ride Azi Dahaka"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ride Dahaka"
+  },
+  {
+    "id": "database-866d483f313e",
+    "source": "비룡탑승",
+    "english": "Ride Wyvern",
+    "status": "translated",
+    "context": "Ability Ride Wyvern",
+    "template": [
+      "비룡탑승",
+      null,
+      "Ability Ride Wyvern"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ride Wyvern"
+  },
+  {
+    "id": "database-9876101beeca",
+    "source": "비행기탑승",
+    "english": "Ride Aircraft",
+    "status": "translated",
+    "context": "Ability Ride Aircraft",
+    "template": [
+      "비행기탑승",
+      null,
+      "Ability Ride Aircraft"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ride Aircraft"
+  },
+  {
+    "id": "database-baee7459a987",
+    "source": "탱크탑승",
+    "english": "Ride Tank",
+    "status": "translated",
+    "context": "Ability Ride Tank",
+    "template": [
+      "탱크탑승",
+      null,
+      "Ability Ride Tank"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ride Tank"
+  },
+  {
+    "id": "database-6e32d8133653",
+    "source": "과학지식",
+    "english": "Science",
+    "status": "translated",
+    "context": "Ability Science Knowledge",
+    "template": [
+      "과학지식",
+      null,
+      "Ability Science Knowledge"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Science"
+  },
+  {
+    "id": "database-e3c4eb5f4e9b",
+    "source": "쌍검술",
+    "english": "Dual Wield",
+    "status": "translated",
+    "context": "Ability Dual Wield",
+    "template": [
+      "쌍검술",
+      null,
+      "Ability Dual Wield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dual Wield"
+  },
+  {
+    "id": "database-5d76ae1b2c85",
+    "source": "제국검법",
+    "english": "Imperial Sword",
+    "status": "translated",
+    "context": "Ability Imperial Sword Style",
+    "template": [
+      "제국검법",
+      null,
+      "Ability Imperial Sword Style"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Imperial Sword"
+  },
+  {
+    "id": "database-ac71d882cbd2",
+    "source": "왕국검법",
+    "english": "Kingdom Sword",
+    "status": "translated",
+    "context": "Ability Kingdom Sword Style",
+    "template": [
+      "왕국검법",
+      null,
+      "Ability Kingdom Sword Style"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Kingdom Sword"
+  },
+  {
+    "id": "database-259c21427c10",
+    "source": "앙그라법전",
+    "english": "Angra Text",
+    "status": "translated",
+    "context": "Ability Angra Scripture",
+    "template": [
+      "앙그라법전",
+      null,
+      "Ability Angra Scripture"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Angra Text"
+  },
+  {
+    "id": "database-0c7256613a73",
+    "source": "암흑마법",
+    "english": "Dark Magic",
+    "status": "translated",
+    "context": "Ability Dark Magic",
+    "template": [
+      "암흑마법",
+      null,
+      "Ability Dark Magic"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dark Magic"
+  },
+  {
+    "id": "database-f145c8bd3c02",
+    "source": "한제국검법",
+    "english": "Han Sword",
+    "status": "translated",
+    "context": "Ability Han Sword Style",
+    "template": [
+      "한제국검법",
+      null,
+      "Ability Han Sword Style"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Han Sword"
+  },
+  {
+    "id": "database-bc10c3aa4518",
+    "source": "전략",
+    "english": "Strategy",
+    "status": "translated",
+    "context": "Ability Strategy",
+    "template": [
+      "전략",
+      null,
+      "Ability Strategy"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Strategy"
+  },
+  {
+    "id": "database-9cd86c72e3ad",
+    "source": "술탄의 검",
+    "english": "Sultan's Sword",
+    "status": "translated",
+    "context": "Ability Sultans Sword",
+    "template": [
+      "술탄의 검",
+      null,
+      "Ability Sultans Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sultan's Sword"
+  },
+  {
+    "id": "database-c9671ea4f33a",
+    "source": "칼리프의 성전",
+    "english": "Caliph Crusade",
+    "status": "translated",
+    "context": "Ability Caliphs Crusade",
+    "template": [
+      "칼리프의 성전",
+      null,
+      "Ability Caliphs Crusade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Caliph Crusade"
+  },
+  {
+    "id": "database-b152a401903c",
+    "source": "패자의 왕관",
+    "english": "Victor Crown",
+    "status": "translated",
+    "context": "Ability Conquerors Crown",
+    "template": [
+      "패자의 왕관",
+      null,
+      "Ability Conquerors Crown"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Victor Crown"
+  },
+  {
+    "id": "database-583e1a0cecc7",
+    "source": "특수직업",
+    "english": "Special Class",
+    "status": "translated",
+    "context": "Ability Special Class",
+    "template": [
+      "특수직업",
+      null,
+      "Ability Special Class"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Special Class"
+  },
+  {
+    "id": "database-0f0c78a502cb",
+    "source": "릴렌트러스",
+    "english": "Relentless",
+    "status": "translated",
+    "context": "Ability Relentless",
+    "template": [
+      "릴렌트러스",
+      null,
+      "Ability Relentless"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Relentless"
+  },
+  {
+    "id": "database-5e48a86ab55f",
+    "source": "용병제어1-3",
+    "english": "Merc Ctrl 1-3",
+    "status": "translated",
+    "context": "Ability Mercenary Control",
+    "template": [
+      "용병제어1-3",
+      null,
+      "Ability Mercenary Control"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Ctrl 1-3"
+  },
+  {
+    "id": "database-fee3118b66ae",
+    "source": "용병2연사1-3",
+    "english": "Merc 2-Shot",
+    "status": "translated",
+    "context": "Ability Mercenary Double Shot",
+    "template": [
+      "용병2연사1-3",
+      null,
+      "Ability Mercenary Double Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc 2-Shot"
+  },
+  {
+    "id": "database-55e8b1cc55d5",
+    "source": "용병3연사1-3",
+    "english": "Merc 3-Shot",
+    "status": "translated",
+    "context": "Ability Mercenary Triple Shot",
+    "template": [
+      "용병3연사1-3",
+      null,
+      "Ability Mercenary Triple Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc 3-Shot"
+  },
+  {
+    "id": "database-eadd0992f6db",
+    "source": "용병던지기1-3",
+    "english": "Merc Throw 1-3",
+    "status": "translated",
+    "context": "Ability Mercenary Throw",
+    "template": [
+      "용병던지기1-3",
+      null,
+      "Ability Mercenary Throw"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Throw 1-3"
+  },
+  {
+    "id": "database-77e90c9f055e",
+    "source": "용병부메랑1-3",
+    "english": "Merc Boomerang",
+    "status": "translated",
+    "context": "Ability Mercenary Boomerang",
+    "template": [
+      "용병부메랑1-3",
+      null,
+      "Ability Mercenary Boomerang"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Boomerang"
+  },
+  {
+    "id": "database-48b3a62dd429",
+    "source": "용병기관총1-3",
+    "english": "Merc MG",
+    "status": "translated",
+    "context": "Ability Mercenary Machine Gun",
+    "template": [
+      "용병기관총1-3",
+      null,
+      "Ability Mercenary Machine Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc MG"
+  },
+  {
+    "id": "database-7ae9a352c261",
+    "source": "용병바즈카1-3",
+    "english": "Merc Bazooka",
+    "status": "translated",
+    "context": "Ability Mercenary Bazooka",
+    "template": [
+      "용병바즈카1-3",
+      null,
+      "Ability Mercenary Bazooka"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Bazooka"
+  },
+  {
+    "id": "database-1178c1f9d682",
+    "source": "용병쌍권총1-3",
+    "english": "Merc Dual Gun",
+    "status": "translated",
+    "context": "Ability Mercenary Dual Pistols",
+    "template": [
+      "용병쌍권총1-3",
+      null,
+      "Ability Mercenary Dual Pistols"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Dual Gun"
+  },
+  {
+    "id": "database-9a1edc99be10",
+    "source": "용병빔라이플1-3",
+    "english": "Merc Beam Gun",
+    "status": "translated",
+    "context": "Ability Mercenary Beam Rifle",
+    "template": [
+      "용병빔라이플1-3",
+      null,
+      "Ability Mercenary Beam Rifle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Beam Gun"
+  },
+  {
+    "id": "database-fa1459ad6c17",
+    "source": "용병파공격",
+    "english": "Merc Wave",
+    "status": "translated",
+    "context": "Ability Mercenary Wave",
+    "template": [
+      "용병파공격",
+      null,
+      "Ability Mercenary Wave"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Merc Wave"
+  },
+  {
+    "id": "database-96c508206a1d",
+    "source": "권총연사",
+    "english": "Pistol Burst",
+    "status": "translated",
+    "context": "Ability Pistol Burst",
+    "template": [
+      "권총연사",
+      null,
+      "Ability Pistol Burst"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pistol Burst"
+  },
+  {
+    "id": "database-51cfe0e2efbd",
+    "source": "필살 6연사",
+    "english": "Finisher x6",
+    "status": "translated",
+    "context": "Ability Finisher Six Shot",
+    "template": [
+      "필살 6연사",
+      null,
+      "Ability Finisher Six Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Finisher x6"
+  },
+  {
+    "id": "database-7bd171831dc4",
+    "source": "포격",
+    "english": "Bombard",
+    "status": "translated",
+    "context": "Ability Bombard",
+    "template": [
+      "포격",
+      null,
+      "Ability Bombard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bombard"
+  },
+  {
+    "id": "database-430a500e93d9",
+    "source": "공폭탄",
+    "english": "Air Bomb",
+    "status": "translated",
+    "context": "Ability Air Bomb",
+    "template": [
+      "공폭탄",
+      null,
+      "Ability Air Bomb"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Air Bomb"
+  },
+  {
+    "id": "database-af09e54bc533",
+    "source": "3연사",
+    "english": "3-Shot",
+    "status": "translated",
+    "context": "Ability Three Shot",
+    "template": [
+      "3연사",
+      null,
+      "Ability Three Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "3-Shot"
+  },
+  {
+    "id": "database-d506d4e12957",
+    "source": "6연사",
+    "english": "6-Shot",
+    "status": "translated",
+    "context": "Ability Six Shot",
+    "template": [
+      "6연사",
+      null,
+      "Ability Six Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "6-Shot"
+  },
+  {
+    "id": "database-9b3b1cc1951e",
+    "source": "9연사",
+    "english": "9-Shot",
+    "status": "translated",
+    "context": "Ability Nine Shot",
+    "template": [
+      "9연사",
+      null,
+      "Ability Nine Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "9-Shot"
+  },
+  {
+    "id": "database-cf4895b6e361",
+    "source": "버스터 캐논",
+    "english": "Buster Cannon",
+    "status": "translated",
+    "context": "Ability Buster Cannon Heavy",
+    "template": [
+      "버스터 캐논",
+      null,
+      "Ability Buster Cannon Heavy"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Buster Cannon"
+  },
+  {
+    "id": "database-06e9d3a4a1c1",
+    "source": "레이저 캐논",
+    "english": "Laser Cannon",
+    "status": "translated",
+    "context": "Ability Laser Cannon",
+    "template": [
+      "레이저 캐논",
+      null,
+      "Ability Laser Cannon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Laser Cannon"
+  },
+  {
+    "id": "database-93aa5449820b",
+    "source": "자주포",
+    "english": "SP Gun",
+    "status": "translated",
+    "context": "Ability Self-Propelled Gun",
+    "template": [
+      "자주포",
+      null,
+      "Ability Self-Propelled Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "SP Gun"
+  },
+  {
+    "id": "database-131fadbe0761",
+    "source": "폭격",
+    "english": "Bombing",
+    "status": "translated",
+    "context": "Ability Bombing",
+    "template": [
+      "폭격",
+      null,
+      "Ability Bombing"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bombing"
+  },
+  {
+    "id": "database-276639dcdc50",
+    "source": "버스터 런쳐",
+    "english": "Buster Launch",
+    "status": "translated",
+    "context": "Ability Buster Launcher",
+    "template": [
+      "버스터 런쳐",
+      null,
+      "Ability Buster Launcher"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Buster Launch"
+  },
+  {
+    "id": "database-48d02741055e",
+    "source": "롱 레이져",
+    "english": "Long Laser",
+    "status": "translated",
+    "context": "Ability Long Laser",
+    "template": [
+      "롱 레이져",
+      null,
+      "Ability Long Laser"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Long Laser"
+  },
+  {
+    "id": "database-a8393790f8bb",
+    "source": "컨디션이상",
+    "english": "Status Effect",
+    "status": "translated",
+    "context": "Ability Status Effect",
+    "template": [
+      "컨디션이상",
+      null,
+      "Ability Status Effect"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Status Effect"
+  },
+  {
+    "id": "database-7edbf12024ee",
+    "source": "혼란",
+    "english": "Confusion",
+    "status": "translated",
+    "context": "Ability Confusion",
+    "template": [
+      "혼란",
+      null,
+      "Ability Confusion"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Confusion"
+  },
+  {
+    "id": "database-05074d6f49ee",
+    "source": "중독",
+    "english": "Poison",
+    "status": "translated",
+    "context": "Ability Poison",
+    "template": [
+      "중독",
+      null,
+      "Ability Poison"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Poison"
+  },
+  {
+    "id": "database-b9d498ac6538",
+    "source": "내리기",
+    "english": "Dismount",
+    "status": "translated",
+    "context": "Ability Dismount",
+    "template": [
+      "내리기",
+      null,
+      "Ability Dismount"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dismount"
+  },
+  {
+    "id": "database-9793cd44d5e9",
+    "source": "사이드 슬레이더",
+    "english": "Side Slider",
+    "status": "translated",
+    "context": "Ability Side Slider",
+    "template": [
+      "사이드 슬레이더",
+      null,
+      "Ability Side Slider"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Side Slider"
+  },
+  {
+    "id": "database-1ae4ad62facf",
+    "source": "천노탄",
+    "english": "Wrath Shot",
+    "status": "translated",
+    "context": "Ability Wrath Shot",
+    "template": [
+      "천노탄",
+      null,
+      "Ability Wrath Shot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wrath Shot"
+  },
+  {
+    "id": "database-474cfdfa52f6",
+    "source": "다크 라이트",
+    "english": "Dark Light",
+    "status": "translated",
+    "context": "Ability Dark Light",
+    "template": [
+      "다크 라이트",
+      null,
+      "Ability Dark Light"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dark Light"
+  },
+  {
+    "id": "database-47c198097b6c",
+    "source": "다하카 돌격",
+    "english": "Dahaka Charge",
+    "status": "translated",
+    "context": "Ability Dahaka Charge",
+    "template": [
+      "다하카 돌격",
+      null,
+      "Ability Dahaka Charge"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dahaka Charge"
+  },
+  {
+    "id": "database-f86567034e2e",
+    "source": "다하카 두번 물기",
+    "english": "Dahaka 2x Bite",
+    "status": "translated",
+    "context": "Ability Dahaka Double Bite",
+    "template": [
+      "다하카 두번 물기",
+      null,
+      "Ability Dahaka Double Bite"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dahaka 2x Bite"
+  },
+  {
+    "id": "database-90367ec98a53",
+    "source": "다하카 꽉 물기",
+    "english": "Dahaka Grip",
+    "status": "translated",
+    "context": "Ability Dahaka Grip Bite",
+    "template": [
+      "다하카 꽉 물기",
+      null,
+      "Ability Dahaka Grip Bite"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dahaka Grip"
+  },
+  {
+    "id": "database-47aae31c3af6",
+    "source": "다하카 애교",
+    "english": "Dahaka Charm",
+    "status": "translated",
+    "context": "Ability Dahaka Charm",
+    "template": [
+      "다하카 애교",
+      null,
+      "Ability Dahaka Charm"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dahaka Charm"
+  },
+  {
+    "id": "database-14cd1dad6653",
+    "source": "다하카 분노",
+    "english": "Dahaka Fury",
+    "status": "translated",
+    "context": "Ability Dahaka Fury",
+    "template": [
+      "다하카 분노",
+      null,
+      "Ability Dahaka Fury"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dahaka Fury"
+  },
+  {
+    "id": "database-a7229072aeea",
+    "source": "퓨리 오브 화이어",
+    "english": "Fury of Fire",
+    "status": "translated",
+    "context": "Ability Fury of Fire",
+    "template": [
+      "퓨리 오브 화이어",
+      null,
+      "Ability Fury of Fire"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fury of Fire"
+  },
+  {
+    "id": "database-638b0be7e2bf",
+    "source": "가베라의 저주",
+    "english": "Gabera Curse",
+    "status": "translated",
+    "context": "Ability Gabera Curse",
+    "template": [
+      "가베라의 저주",
+      null,
+      "Ability Gabera Curse"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Gabera Curse"
+  },
+  {
+    "id": "database-71346e0a92b9",
+    "source": "묵호파",
+    "english": "Mukho Wave",
+    "status": "translated",
+    "context": "Ability Mukho Wave",
+    "template": [
+      "묵호파",
+      null,
+      "Ability Mukho Wave"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mukho Wave"
+  },
+  {
+    "id": "database-a2338ea15177",
+    "source": "슈미터",
+    "english": "Schmitter",
+    "status": "translated",
+    "context": "Job Schmitter",
+    "template": [
+      "슈미터",
+      null,
+      "Job Schmitter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Schmitter"
+  },
+  {
+    "id": "database-892ad3bcf158",
+    "source": "에스코트",
+    "english": "Escort",
+    "status": "translated",
+    "context": "Job Escort",
+    "template": [
+      "에스코트",
+      null,
+      "Job Escort"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Escort"
+  },
+  {
+    "id": "database-c4cb2435d7ef",
+    "source": "사막 레인져",
+    "english": "Desert Ranger",
+    "status": "translated",
+    "context": "Job Desert Ranger",
+    "template": [
+      "사막 레인져",
+      null,
+      "Job Desert Ranger"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Desert Ranger"
+  },
+  {
+    "id": "database-2825ec4dbb13",
+    "source": "정글 레인져",
+    "english": "Jungle Ranger",
+    "status": "translated",
+    "context": "Job Jungle Ranger",
+    "template": [
+      "정글 레인져",
+      null,
+      "Job Jungle Ranger"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jungle Ranger"
+  },
+  {
+    "id": "database-169f1e90e562",
+    "source": "해적",
+    "english": "Pirate",
+    "status": "translated",
+    "context": "Job Pirate",
+    "template": [
+      "해적",
+      null,
+      "Job Pirate"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pirate"
+  },
+  {
+    "id": "database-0806f31b98d2",
+    "source": "투사",
+    "english": "Fighter",
+    "status": "translated",
+    "context": "Job Fighter",
+    "template": [
+      "투사",
+      null,
+      "Job Fighter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fighter"
+  },
+  {
+    "id": "database-80832cb58f4f",
+    "source": "어절트 슈미터",
+    "english": "Assault Schmitter",
+    "status": "translated",
+    "context": "Job Assault Schmitter",
+    "template": [
+      "어절트 슈미터",
+      null,
+      "Job Assault Schmitter"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Assault Schmitter"
+  },
+  {
+    "id": "database-7055a146671f",
+    "source": "수크라",
+    "english": "Sukra",
+    "status": "translated",
+    "context": "Job Sukra",
+    "template": [
+      "수크라",
+      null,
+      "Job Sukra"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sukra"
+  },
+  {
+    "id": "database-ad257e2da0dc",
+    "source": "카빌라카",
+    "english": "Kabilaka",
+    "status": "translated",
+    "context": "Job Kabilaka",
+    "template": [
+      "카빌라카",
+      null,
+      "Job Kabilaka"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Kabilaka"
+  },
+  {
+    "id": "database-0f0220161ae8",
+    "source": "마하즈리다",
+    "english": "Mahazrida",
+    "status": "translated",
+    "context": "Job Mahazrida",
+    "template": [
+      "마하즈리다",
+      null,
+      "Job Mahazrida"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mahazrida"
+  },
+  {
+    "id": "database-33987adce469",
+    "source": "티아마타",
+    "english": "Tiamata",
+    "status": "translated",
+    "context": "Job Tiamata",
+    "template": [
+      "티아마타",
+      null,
+      "Job Tiamata"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tiamata"
+  },
+  {
+    "id": "database-18d10ced40af",
+    "source": "시반 블레이드",
+    "english": "Shivan Blade",
+    "status": "translated",
+    "context": "Job Shivan Blade",
+    "template": [
+      "시반 블레이드",
+      null,
+      "Job Shivan Blade"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shivan Blade"
+  },
+  {
+    "id": "database-9868494bc399",
+    "source": "시바라몬",
+    "english": "Shibaramon",
+    "status": "translated",
+    "context": "Job Shibaramon",
+    "template": [
+      "시바라몬",
+      null,
+      "Job Shibaramon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shibaramon"
+  },
+  {
+    "id": "database-e235621cd03d",
+    "source": "시반 에이커",
+    "english": "Shivan Aker",
+    "status": "translated",
+    "context": "Job Shivan Aker",
+    "template": [
+      "시반 에이커",
+      null,
+      "Job Shivan Aker"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shivan Aker"
+  },
+  {
+    "id": "database-030fe75570fa",
+    "source": "시반 가이스트",
+    "english": "Shivan Geist",
+    "status": "translated",
+    "context": "Job Shivan Geist",
+    "template": [
+      "시반 가이스트",
+      null,
+      "Job Shivan Geist"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shivan Geist"
+  },
+  {
+    "id": "database-52bd4534bf75",
+    "source": "나이트",
+    "english": "Knight",
+    "status": "translated",
+    "context": "Job Knight",
+    "template": [
+      "나이트",
+      null,
+      "Job Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Knight"
+  },
+  {
+    "id": "database-39aa114baba7",
+    "source": "디펜더",
+    "english": "Defender",
+    "status": "translated",
+    "context": "Job Defender",
+    "template": [
+      "디펜더",
+      null,
+      "Job Defender"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Defender"
+  },
+  {
+    "id": "database-9e1333a22f99",
+    "source": "스카우트",
+    "english": "Scout",
+    "status": "translated",
+    "context": "Job Scout",
+    "template": [
+      "스카우트",
+      null,
+      "Job Scout"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Scout"
+  },
+  {
+    "id": "database-fe87b52b20e2",
+    "source": "돌격기사",
+    "english": "Assault Knight",
+    "status": "translated",
+    "context": "Job Assault Knight",
+    "template": [
+      "돌격기사",
+      null,
+      "Job Assault Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Assault Knight"
+  },
+  {
+    "id": "database-721c51be63e6",
+    "source": "전투기사",
+    "english": "Combat Knight",
+    "status": "translated",
+    "context": "Job Combat Knight",
+    "template": [
+      "전투기사",
+      null,
+      "Job Combat Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Combat Knight"
+  },
+  {
+    "id": "database-c85d842702ba",
+    "source": "마법기사",
+    "english": "Magic Knight",
+    "status": "translated",
+    "context": "Job Magic Knight",
+    "template": [
+      "마법기사",
+      null,
+      "Job Magic Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Magic Knight"
+  },
+  {
+    "id": "database-c8c0a781d6f1",
+    "source": "검투사",
+    "english": "Gladiator",
+    "status": "translated",
+    "context": "Job Gladiator",
+    "template": [
+      "검투사",
+      null,
+      "Job Gladiator"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Gladiator"
+  },
+  {
+    "id": "database-25bac9fe2a34",
+    "source": "K.G",
+    "english": "K.G",
+    "status": "translated",
+    "context": "Job K.G",
+    "template": [
+      "K.G",
+      null,
+      "Job K.G"
+    ],
+    "translation_index": 1,
+    "baseline_english": "K.G"
+  },
+  {
+    "id": "database-8554a4b0ed5b",
+    "source": "로열 나이트",
+    "english": "Royal Knight",
+    "status": "translated",
+    "context": "Job Royal Knight",
+    "template": [
+      "로열 나이트",
+      null,
+      "Job Royal Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Royal Knight"
+  },
+  {
+    "id": "database-85c60c7b65bb",
+    "source": "그랜드 나이트",
+    "english": "Grand Knight",
+    "status": "translated",
+    "context": "Job Grand Knight",
+    "template": [
+      "그랜드 나이트",
+      null,
+      "Job Grand Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Grand Knight"
+  },
+  {
+    "id": "database-dff261a561a6",
+    "source": "참모",
+    "english": "Strategist",
+    "status": "translated",
+    "context": "Job Strategist",
+    "template": [
+      "참모",
+      null,
+      "Job Strategist"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Strategist"
+  },
+  {
+    "id": "database-40784ba8d881",
+    "source": "성기사단",
+    "english": "Holy Knights",
+    "status": "translated",
+    "context": "Job Holy Knights",
+    "template": [
+      "성기사단",
+      null,
+      "Job Holy Knights"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Holy Knights"
+  },
+  {
+    "id": "database-0ea823c1f873",
+    "source": "크루세이더",
+    "english": "Crusader",
+    "status": "translated",
+    "context": "Job Crusader",
+    "template": [
+      "크루세이더",
+      null,
+      "Job Crusader"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Crusader"
+  },
+  {
+    "id": "database-2ba168b74a97",
+    "source": "크림슨 크루세이더",
+    "english": "Crimson Crusader",
+    "status": "translated",
+    "context": "Job Crimson Crusader",
+    "template": [
+      "크림슨 크루세이더",
+      null,
+      "Job Crimson Crusader"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Crimson Crusader"
+  },
+  {
+    "id": "database-866bae983f58",
+    "source": "대공",
+    "english": "Grand Duke",
+    "status": "translated",
+    "context": "Job Grand Duke",
+    "template": [
+      "대공",
+      null,
+      "Job Grand Duke"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Grand Duke"
+  },
+  {
+    "id": "database-1f23cd5ea846",
+    "source": "병사",
+    "english": "Soldier",
+    "status": "translated",
+    "context": "Job Soldier",
+    "template": [
+      "병사",
+      null,
+      "Job Soldier"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Soldier"
+  },
+  {
+    "id": "database-c7874e69c930",
+    "source": "중장병",
+    "english": "Heavy Infantry",
+    "status": "translated",
+    "context": "Job Heavy Infantry",
+    "template": [
+      "중장병",
+      null,
+      "Job Heavy Infantry"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Heavy Infantry"
+  },
+  {
+    "id": "database-b4c62011f61e",
+    "source": "돌격병",
+    "english": "Stormtrooper",
+    "status": "translated",
+    "context": "Job Stormtrooper",
+    "template": [
+      "돌격병",
+      null,
+      "Job Stormtrooper"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stormtrooper"
+  },
+  {
+    "id": "database-d5ab9660463d",
+    "source": "스나이퍼",
+    "english": "Sniper",
+    "status": "translated",
+    "context": "Job Sniper",
+    "template": [
+      "스나이퍼",
+      null,
+      "Job Sniper"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sniper"
+  },
+  {
+    "id": "database-4b1c492700bf",
+    "source": "베테랑",
+    "english": "Veteran",
+    "status": "translated",
+    "context": "Job Veteran",
+    "template": [
+      "베테랑",
+      null,
+      "Job Veteran"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Veteran"
+  },
+  {
+    "id": "database-f3b636f7edfe",
+    "source": "파이크",
+    "english": "Pike",
+    "status": "translated",
+    "context": "Job Pike",
+    "template": [
+      "파이크",
+      null,
+      "Job Pike"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pike"
+  },
+  {
+    "id": "database-119a54fbaf17",
+    "source": "가드",
+    "english": "Guard",
+    "status": "translated",
+    "context": "Job Guard",
+    "template": [
+      "가드",
+      null,
+      "Job Guard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Guard"
+  },
+  {
+    "id": "database-c19821abdba6",
+    "source": "로열가드",
+    "english": "Royal Guard",
+    "status": "translated",
+    "context": "Job Royal Guard",
+    "template": [
+      "로열가드",
+      null,
+      "Job Royal Guard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Royal Guard"
+  },
+  {
+    "id": "database-8430907185c9",
+    "source": "제네럴",
+    "english": "General",
+    "status": "translated",
+    "context": "Job General",
+    "template": [
+      "제네럴",
+      null,
+      "Job General"
+    ],
+    "translation_index": 1,
+    "baseline_english": "General"
+  },
+  {
+    "id": "database-24a8b02f7ac3",
+    "source": "마법사",
+    "english": "Mage",
+    "status": "translated",
+    "context": "Job Mage",
+    "template": [
+      "마법사",
+      null,
+      "Job Mage"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mage"
+  },
+  {
+    "id": "database-538d3f5af736",
+    "source": "화이어 마스터",
+    "english": "Fire Master",
+    "status": "translated",
+    "context": "Job Fire Master",
+    "template": [
+      "화이어 마스터",
+      null,
+      "Job Fire Master"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fire Master"
+  },
+  {
+    "id": "database-e900d86696d3",
+    "source": "아이스 마스터",
+    "english": "Ice Master",
+    "status": "translated",
+    "context": "Job Ice Master",
+    "template": [
+      "아이스 마스터",
+      null,
+      "Job Ice Master"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice Master"
+  },
+  {
+    "id": "database-d02053159ae9",
+    "source": "썬더 마스터",
+    "english": "Thunder Master",
+    "status": "translated",
+    "context": "Job Thunder Master",
+    "template": [
+      "썬더 마스터",
+      null,
+      "Job Thunder Master"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Thunder Master"
+  },
+  {
+    "id": "database-72c1f6632c92",
+    "source": "마에스트로",
+    "english": "Maestro",
+    "status": "translated",
+    "context": "Job Maestro",
+    "template": [
+      "마에스트로",
+      null,
+      "Job Maestro"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Maestro"
+  },
+  {
+    "id": "database-a0d22b637482",
+    "source": "위자드",
+    "english": "Wizard",
+    "status": "translated",
+    "context": "Job Wizard",
+    "template": [
+      "위자드",
+      null,
+      "Job Wizard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wizard"
+  },
+  {
+    "id": "database-f9782c01ba8a",
+    "source": "과학자",
+    "english": "Scientist",
+    "status": "translated",
+    "context": "Job Scientist",
+    "template": [
+      "과학자",
+      null,
+      "Job Scientist"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Scientist"
+  },
+  {
+    "id": "database-6ab6ac89133d",
+    "source": "연금술사",
+    "english": "Alchemist",
+    "status": "translated",
+    "context": "Job Alchemist",
+    "template": [
+      "연금술사",
+      null,
+      "Job Alchemist"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Alchemist"
+  },
+  {
+    "id": "database-8cf649c16269",
+    "source": "물리학자",
+    "english": "Physicist",
+    "status": "translated",
+    "context": "Job Physicist",
+    "template": [
+      "물리학자",
+      null,
+      "Job Physicist"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Physicist"
+  },
+  {
+    "id": "database-4b63e0229e01",
+    "source": "의학자",
+    "english": "Medic",
+    "status": "translated",
+    "context": "Job Medic",
+    "template": [
+      "의학자",
+      null,
+      "Job Medic"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Medic"
+  },
+  {
+    "id": "database-e71796b365ee",
+    "source": "지리학자",
+    "english": "Geographer",
+    "status": "translated",
+    "context": "Job Geographer",
+    "template": [
+      "지리학자",
+      null,
+      "Job Geographer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Geographer"
+  },
+  {
+    "id": "database-8e1fa9fad28c",
+    "source": "프로페서",
+    "english": "Professor",
+    "status": "translated",
+    "context": "Job Professor",
+    "template": [
+      "프로페서",
+      null,
+      "Job Professor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Professor"
+  },
+  {
+    "id": "database-8c08c9c02324",
+    "source": "파티마",
+    "english": "Fatima",
+    "status": "translated",
+    "context": "Job Fatima",
+    "template": [
+      "파티마",
+      null,
+      "Job Fatima"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fatima"
+  },
+  {
+    "id": "database-4151f52cfd98",
+    "source": "제국기사",
+    "english": "Imperial Knight",
+    "status": "translated",
+    "context": "Job Imperial Knight",
+    "template": [
+      "제국기사",
+      null,
+      "Job Imperial Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Imperial Knight"
+  },
+  {
+    "id": "database-686b56503d80",
+    "source": "암흑기사",
+    "english": "Dark Knight",
+    "status": "translated",
+    "context": "Job Dark Knight",
+    "template": [
+      "암흑기사",
+      null,
+      "Job Dark Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dark Knight"
+  },
+  {
+    "id": "database-acf83de31469",
+    "source": "아크나이트",
+    "english": "Arc Knight",
+    "status": "translated",
+    "context": "Job Arc Knight",
+    "template": [
+      "아크나이트",
+      null,
+      "Job Arc Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Arc Knight"
+  },
+  {
+    "id": "database-ea57757a2b87",
+    "source": "패러딘",
+    "english": "Paladin",
+    "status": "translated",
+    "context": "Job Paladin",
+    "template": [
+      "패러딘",
+      null,
+      "Job Paladin"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Paladin"
+  },
+  {
+    "id": "database-7060ff128b4f",
+    "source": "임페리얼 패러딘",
+    "english": "Imperial Paladin",
+    "status": "translated",
+    "context": "Job Imperial Paladin",
+    "template": [
+      "임페리얼 패러딘",
+      null,
+      "Job Imperial Paladin"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Imperial Paladin"
+  },
+  {
+    "id": "database-bd6d230bd686",
+    "source": "파일럿",
+    "english": "Pilot",
+    "status": "translated",
+    "context": "Job Pilot",
+    "template": [
+      "파일럿",
+      null,
+      "Job Pilot"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pilot"
+  },
+  {
+    "id": "database-ed4dd84d8e32",
+    "source": "에이스",
+    "english": "Ace",
+    "status": "translated",
+    "context": "Job Ace",
+    "template": [
+      "에이스",
+      null,
+      "Job Ace"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ace"
+  },
+  {
+    "id": "database-8fc395d5d140",
+    "source": "스파이",
+    "english": "Spy",
+    "status": "translated",
+    "context": "Job Spy",
+    "template": [
+      "스파이",
+      null,
+      "Job Spy"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Spy"
+  },
+  {
+    "id": "database-980ec99f372b",
+    "source": "오피서",
+    "english": "Officer",
+    "status": "translated",
+    "context": "Job Officer",
+    "template": [
+      "오피서",
+      null,
+      "Job Officer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Officer"
+  },
+  {
+    "id": "database-60d89c4a4d9e",
+    "source": "스페셜 오피서",
+    "english": "Special Officer",
+    "status": "translated",
+    "context": "Job Special Officer",
+    "template": [
+      "스페셜 오피서",
+      null,
+      "Job Special Officer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Special Officer"
+  },
+  {
+    "id": "database-5c1b2419f37c",
+    "source": "L.T.K",
+    "english": "L.T.K",
+    "status": "translated",
+    "context": "Job L.T.K",
+    "template": [
+      "L.T.K",
+      null,
+      "Job L.T.K"
+    ],
+    "translation_index": 1,
+    "baseline_english": "L.T.K"
+  },
+  {
+    "id": "database-3396aae63e2d",
+    "source": "발키리",
+    "english": "Valkyrie",
+    "status": "translated",
+    "context": "Job Valkyrie",
+    "template": [
+      "발키리",
+      null,
+      "Job Valkyrie"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Valkyrie"
+  },
+  {
+    "id": "database-d5e1a0c252d0",
+    "source": "제국발키리",
+    "english": "Imperial Valkyrie",
+    "status": "translated",
+    "context": "Job Imperial Valkyrie",
+    "template": [
+      "제국발키리",
+      null,
+      "Job Imperial Valkyrie"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Imperial Valkyrie"
+  },
+  {
+    "id": "database-2a170b517791",
+    "source": "워락",
+    "english": "Warlock",
+    "status": "translated",
+    "context": "Job Warlock",
+    "template": [
+      "워락",
+      null,
+      "Job Warlock"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Warlock"
+  },
+  {
+    "id": "database-bf0fb84a7456",
+    "source": "세이지",
+    "english": "Sage",
+    "status": "translated",
+    "context": "Job Sage",
+    "template": [
+      "세이지",
+      null,
+      "Job Sage"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sage"
+  },
+  {
+    "id": "database-61ec60e3489f",
+    "source": "현자",
+    "english": "Sage Master",
+    "status": "translated",
+    "context": "Job Sage Master",
+    "template": [
+      "현자",
+      null,
+      "Job Sage Master"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sage Master"
+  },
+  {
+    "id": "database-588e12c957e9",
+    "source": "예니체리",
+    "english": "Janissary",
+    "status": "translated",
+    "context": "Job Janissary",
+    "template": [
+      "예니체리",
+      null,
+      "Job Janissary"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Janissary"
+  },
+  {
+    "id": "database-42332d60f516",
+    "source": "칼리프",
+    "english": "Caliph",
+    "status": "translated",
+    "context": "Job Caliph",
+    "template": [
+      "칼리프",
+      null,
+      "Job Caliph"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Caliph"
+  },
+  {
+    "id": "database-7c70d48741c1",
+    "source": "알 가지",
+    "english": "Al Ghazi",
+    "status": "translated",
+    "context": "Job Al Ghazi",
+    "template": [
+      "알 가지",
+      null,
+      "Job Al Ghazi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Al Ghazi"
+  },
+  {
+    "id": "database-ef27b9763295",
+    "source": "바시 바조크",
+    "english": "Bashi-Bazouk",
+    "status": "translated",
+    "context": "Job Bashi-Bazouk",
+    "template": [
+      "바시 바조크",
+      null,
+      "Job Bashi-Bazouk"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bashi-Bazouk"
+  },
+  {
+    "id": "database-3d24c6cd0cfa",
+    "source": "스파히",
+    "english": "Sipahi",
+    "status": "translated",
+    "context": "Job Sipahi",
+    "template": [
+      "스파히",
+      null,
+      "Job Sipahi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sipahi"
+  },
+  {
+    "id": "database-924f96b1585b",
+    "source": "어쌔신",
+    "english": "Assassin",
+    "status": "translated",
+    "context": "Job Assassin",
+    "template": [
+      "어쌔신",
+      null,
+      "Job Assassin"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Assassin"
+  },
+  {
+    "id": "database-ce3dfadb8e30",
+    "source": "무슬림",
+    "english": "Muslim",
+    "status": "translated",
+    "context": "Job Muslim",
+    "template": [
+      "무슬림",
+      null,
+      "Job Muslim"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Muslim"
+  },
+  {
+    "id": "database-75dd7faf1b8c",
+    "source": "카이슬림",
+    "english": "Kaislim",
+    "status": "translated",
+    "context": "Job Kaislim",
+    "template": [
+      "카이슬림",
+      null,
+      "Job Kaislim"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Kaislim"
+  },
+  {
+    "id": "database-e85230d8cf0a",
+    "source": "사이슬림",
+    "english": "Saislim",
+    "status": "translated",
+    "context": "Job Saislim",
+    "template": [
+      "사이슬림",
+      null,
+      "Job Saislim"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Saislim"
+  },
+  {
+    "id": "database-c328190fb396",
+    "source": "자이슬림",
+    "english": "Zaislim",
+    "status": "translated",
+    "context": "Job Zaislim",
+    "template": [
+      "자이슬림",
+      null,
+      "Job Zaislim"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Zaislim"
+  },
+  {
+    "id": "database-20b4764341bf",
+    "source": "바라몬",
+    "english": "Baramon",
+    "status": "translated",
+    "context": "Job Baramon",
+    "template": [
+      "바라몬",
+      null,
+      "Job Baramon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Baramon"
+  },
+  {
+    "id": "database-55d425965bcc",
+    "source": "화랑",
+    "english": "Hwarang",
+    "status": "translated",
+    "context": "Job Hwarang",
+    "template": [
+      "화랑",
+      null,
+      "Job Hwarang"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hwarang"
+  },
+  {
+    "id": "database-32bc3f96bbf4",
+    "source": "조의선인",
+    "english": "Joui Seonin",
+    "status": "translated",
+    "context": "Job Joui Seonin",
+    "template": [
+      "조의선인",
+      null,
+      "Job Joui Seonin"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Joui Seonin"
+  },
+  {
+    "id": "database-54836a02151a",
+    "source": "레인져",
+    "english": "Ranger",
+    "status": "translated",
+    "context": "Job Ranger",
+    "template": [
+      "레인져",
+      null,
+      "Job Ranger"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ranger"
+  },
+  {
+    "id": "database-b54c517428cc",
+    "source": "아키비",
+    "english": "Akibi",
+    "status": "translated",
+    "context": "Job Akibi",
+    "template": [
+      "아키비",
+      null,
+      "Job Akibi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Akibi"
+  },
+  {
+    "id": "database-cfa6f9ea00f2",
+    "source": "킹",
+    "english": "King",
+    "status": "translated",
+    "context": "Job King",
+    "template": [
+      "킹",
+      null,
+      "Job King"
+    ],
+    "translation_index": 1,
+    "baseline_english": "King"
+  },
+  {
+    "id": "database-4c58e5dc33d6",
+    "source": "드래군",
+    "english": "Dragoon",
+    "status": "translated",
+    "context": "Job Dragoon",
+    "template": [
+      "드래군",
+      null,
+      "Job Dragoon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dragoon"
+  },
+  {
+    "id": "database-dba9d983d8d3",
+    "source": "광신도",
+    "english": "Fanatic",
+    "status": "translated",
+    "context": "Job Fanatic",
+    "template": [
+      "광신도",
+      null,
+      "Job Fanatic"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fanatic"
+  },
+  {
+    "id": "database-d09c50e5dccc",
+    "source": "데스 나이트",
+    "english": "Death Knight",
+    "status": "translated",
+    "context": "Job Death Knight",
+    "template": [
+      "데스 나이트",
+      null,
+      "Job Death Knight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Death Knight"
+  },
+  {
+    "id": "database-3fee671612de",
+    "source": "네크로맨서",
+    "english": "Necromancer",
+    "status": "translated",
+    "context": "Job Necromancer",
+    "template": [
+      "네크로맨서",
+      null,
+      "Job Necromancer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Necromancer"
+  },
+  {
+    "id": "database-7c746923f89b",
+    "source": "교주",
+    "english": "Cult Master",
+    "status": "translated",
+    "context": "Job Cult Master",
+    "template": [
+      "교주",
+      null,
+      "Job Cult Master"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cult Master"
+  },
+  {
+    "id": "database-5482793098d6",
+    "source": "아지다하카",
+    "english": "Azi Dahaka",
+    "status": "translated",
+    "context": "Job Azi Dahaka",
+    "template": [
+      "아지다하카",
+      null,
+      "Job Azi Dahaka"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Azi Dahaka"
+  },
+  {
+    "id": "database-66c8ac0acb1a",
+    "source": "단검",
+    "english": "Dagger",
+    "status": "translated",
+    "context": "Item Dagger",
+    "template": [
+      "단검",
+      null,
+      "Item Dagger"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dagger"
+  },
+  {
+    "id": "database-716345a0ba5d",
+    "source": "어쎄신 대거",
+    "english": "Assassin Dagger",
+    "status": "translated",
+    "context": "Item Assassin Dagger",
+    "template": [
+      "어쎄신 대거",
+      null,
+      "Item Assassin Dagger"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Assassin Dagger"
+  },
+  {
+    "id": "database-47cd8fa348fc",
+    "source": "스틸레토",
+    "english": "Stiletto",
+    "status": "translated",
+    "context": "Item Stiletto",
+    "template": [
+      "스틸레토",
+      null,
+      "Item Stiletto"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stiletto"
+  },
+  {
+    "id": "database-a0094a76274d",
+    "source": "은장도",
+    "english": "Silver Dagger",
+    "status": "translated",
+    "context": "Item Silver Dagger",
+    "template": [
+      "은장도",
+      null,
+      "Item Silver Dagger"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Silver Dagger"
+  },
+  {
+    "id": "database-2e4da5ea6cee",
+    "source": "그라디우스",
+    "english": "Gladius",
+    "status": "translated",
+    "context": "Item Gladius",
+    "template": [
+      "그라디우스",
+      null,
+      "Item Gladius"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Gladius"
+  },
+  {
+    "id": "database-5c9b8dee84b8",
+    "source": "레이피어",
+    "english": "Rapier",
+    "status": "translated",
+    "context": "Item Rapier",
+    "template": [
+      "레이피어",
+      null,
+      "Item Rapier"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rapier"
+  },
+  {
+    "id": "database-66a146e41720",
+    "source": "샤벨",
+    "english": "Sabre",
+    "status": "translated",
+    "context": "Item Sabre",
+    "template": [
+      "샤벨",
+      null,
+      "Item Sabre"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sabre"
+  },
+  {
+    "id": "database-5f7010782813",
+    "source": "에스톡",
+    "english": "Estoc",
+    "status": "translated",
+    "context": "Item Estoc",
+    "template": [
+      "에스톡",
+      null,
+      "Item Estoc"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Estoc"
+  },
+  {
+    "id": "database-c64b86912643",
+    "source": "카산드라",
+    "english": "Cassandra",
+    "status": "translated",
+    "context": "Item Cassandra",
+    "template": [
+      "카산드라",
+      null,
+      "Item Cassandra"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Cassandra"
+  },
+  {
+    "id": "database-2ad3cf127326",
+    "source": "유리검",
+    "english": "Glass Sword",
+    "status": "translated",
+    "context": "Item Glass Sword",
+    "template": [
+      "유리검",
+      null,
+      "Item Glass Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Glass Sword"
+  },
+  {
+    "id": "database-b89a2a42376d",
+    "source": "그람",
+    "english": "Gram",
+    "status": "translated",
+    "context": "Item Gram",
+    "template": [
+      "그람",
+      null,
+      "Item Gram"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Gram"
+  },
+  {
+    "id": "database-ad387e8c8a50",
+    "source": "실피드",
+    "english": "Sylphid",
+    "status": "translated",
+    "context": "Item Sylphid",
+    "template": [
+      "실피드",
+      null,
+      "Item Sylphid"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sylphid"
+  },
+  {
+    "id": "database-1cd5b6d7c6ed",
+    "source": "수련검",
+    "english": "Training Sword",
+    "status": "translated",
+    "context": "Item Training Sword",
+    "template": [
+      "수련검",
+      null,
+      "Item Training Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Training Sword"
+  },
+  {
+    "id": "database-51bdd7546cf4",
+    "source": "숏소드",
+    "english": "Short Sword",
+    "status": "translated",
+    "context": "Item Short Sword",
+    "template": [
+      "숏소드",
+      null,
+      "Item Short Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Short Sword"
+  },
+  {
+    "id": "database-5a891be0c6bb",
+    "source": "롱소드",
+    "english": "Long Sword",
+    "status": "translated",
+    "context": "Item Long Sword",
+    "template": [
+      "롱소드",
+      null,
+      "Item Long Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Long Sword"
+  },
+  {
+    "id": "database-7960d87a0b00",
+    "source": "실버소드",
+    "english": "Silver Sword",
+    "status": "translated",
+    "context": "Item Silver Sword",
+    "template": [
+      "실버소드",
+      null,
+      "Item Silver Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Silver Sword"
+  },
+  {
+    "id": "database-f00e0658b5d3",
+    "source": "다크소드",
+    "english": "Dark Sword",
+    "status": "translated",
+    "context": "Item Dark Sword",
+    "template": [
+      "다크소드",
+      null,
+      "Item Dark Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dark Sword"
+  },
+  {
+    "id": "database-ed7f750929b1",
+    "source": "크리사오르",
+    "english": "Chrysaor",
+    "status": "translated",
+    "context": "Item Chrysaor",
+    "template": [
+      "크리사오르",
+      null,
+      "Item Chrysaor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Chrysaor"
+  },
+  {
+    "id": "database-9028a9412be6",
+    "source": "마인검",
+    "english": "Demon Sword",
+    "status": "translated",
+    "context": "Item Demon Sword",
+    "template": [
+      "마인검",
+      null,
+      "Item Demon Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Demon Sword"
+  },
+  {
+    "id": "database-bbd0ff2c297a",
+    "source": "듀렌달",
+    "english": "Durandal",
+    "status": "translated",
+    "context": "Item Durandal",
+    "template": [
+      "듀렌달",
+      null,
+      "Item Durandal"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Durandal"
+  },
+  {
+    "id": "database-059e39412cda",
+    "source": "블릿츠",
+    "english": "Blitz",
+    "status": "translated",
+    "context": "Item Blitz",
+    "template": [
+      "블릿츠",
+      null,
+      "Item Blitz"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Blitz"
+  },
+  {
+    "id": "database-75706942d37f",
+    "source": "크리사오르SE",
+    "english": "Chrysaor SE",
+    "status": "translated",
+    "context": "Item Chrysaor SE",
+    "template": [
+      "크리사오르SE",
+      null,
+      "Item Chrysaor SE"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Chrysaor SE"
+  },
+  {
+    "id": "database-2340007270d4",
+    "source": "플래쉬 소드",
+    "english": "Flash Sword",
+    "status": "translated",
+    "context": "Item Flash Sword",
+    "template": [
+      "플래쉬 소드",
+      null,
+      "Item Flash Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Flash Sword"
+  },
+  {
+    "id": "database-df4b03e0b6df",
+    "source": "유성검",
+    "english": "Meteor Sword",
+    "status": "translated",
+    "context": "Item Meteor Sword",
+    "template": [
+      "유성검",
+      null,
+      "Item Meteor Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Meteor Sword"
+  },
+  {
+    "id": "database-40a7e8064e71",
+    "source": "엑스칼리버",
+    "english": "Excalibur",
+    "status": "translated",
+    "context": "Item Excalibur",
+    "template": [
+      "엑스칼리버",
+      null,
+      "Item Excalibur"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Excalibur"
+  },
+  {
+    "id": "database-825709ba153b",
+    "source": "바리사다 II",
+    "english": "Barisada II",
+    "status": "translated",
+    "context": "Item Barisada II",
+    "template": [
+      "바리사다 II",
+      null,
+      "Item Barisada II"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Barisada II"
+  },
+  {
+    "id": "database-3f4124224f1f",
+    "source": "브로드소드",
+    "english": "Broadsword",
+    "status": "translated",
+    "context": "Item Broadsword",
+    "template": [
+      "브로드소드",
+      null,
+      "Item Broadsword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Broadsword"
+  },
+  {
+    "id": "database-59632db6182f",
+    "source": "바스타드소드",
+    "english": "Bastard Sword",
+    "status": "translated",
+    "context": "Item Bastard Sword",
+    "template": [
+      "바스타드소드",
+      null,
+      "Item Bastard Sword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bastard Sword"
+  },
+  {
+    "id": "database-9798aa2069a0",
+    "source": "그레이트소드",
+    "english": "Greatsword",
+    "status": "translated",
+    "context": "Item Greatsword",
+    "template": [
+      "그레이트소드",
+      null,
+      "Item Greatsword"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Greatsword"
+  },
+  {
+    "id": "database-7d69d42bb5a5",
+    "source": "클레이모어",
+    "english": "Claymore",
+    "status": "translated",
+    "context": "Item Claymore",
+    "template": [
+      "클레이모어",
+      null,
+      "Item Claymore"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Claymore"
+  },
+  {
+    "id": "database-9ef1fc3b90bb",
+    "source": "아르마다",
+    "english": "Armada",
+    "status": "translated",
+    "context": "Item Armada",
+    "template": [
+      "아르마다",
+      null,
+      "Item Armada"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Armada"
+  },
+  {
+    "id": "database-0e2df39a72fb",
+    "source": "스타더스트",
+    "english": "Stardust",
+    "status": "translated",
+    "context": "Item Stardust",
+    "template": [
+      "스타더스트",
+      null,
+      "Item Stardust"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stardust"
+  },
+  {
+    "id": "database-2af35f6e69f8",
+    "source": "멸살지옥검",
+    "english": "Hellslayer",
+    "status": "translated",
+    "context": "Item Hellslayer",
+    "template": [
+      "멸살지옥검",
+      null,
+      "Item Hellslayer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hellslayer"
+  },
+  {
+    "id": "database-70517acde2af",
+    "source": "스탐블링거",
+    "english": "Stormbringer",
+    "status": "translated",
+    "context": "Item Stormbringer",
+    "template": [
+      "스탐블링거",
+      null,
+      "Item Stormbringer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stormbringer"
+  },
+  {
+    "id": "database-15a3ece6b148",
+    "source": "다마스커스",
+    "english": "Damascus",
+    "status": "translated",
+    "context": "Item Damascus",
+    "template": [
+      "다마스커스",
+      null,
+      "Item Damascus"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Damascus"
+  },
+  {
+    "id": "database-8eb89ad17fe7",
+    "source": "자마드 아그니",
+    "english": "Jamad Agni",
+    "status": "translated",
+    "context": "Item Jamad Agni",
+    "template": [
+      "자마드 아그니",
+      null,
+      "Item Jamad Agni"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jamad Agni"
+  },
+  {
+    "id": "database-f724e6a5f5cd",
+    "source": "언월도",
+    "english": "Guandao",
+    "status": "translated",
+    "context": "Item Guandao",
+    "template": [
+      "언월도",
+      null,
+      "Item Guandao"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Guandao"
+  },
+  {
+    "id": "database-c92f41f69b24",
+    "source": "브리트라",
+    "english": "Vritra",
+    "status": "translated",
+    "context": "Item Vritra",
+    "template": [
+      "브리트라",
+      null,
+      "Item Vritra"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Vritra"
+  },
+  {
+    "id": "database-8cd42b147c7f",
+    "source": "돌격소총",
+    "english": "A.Rifle",
+    "status": "translated",
+    "context": "Item Assault Rifle",
+    "template": [
+      "돌격소총",
+      null,
+      "Item Assault Rifle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "A.Rifle"
+  },
+  {
+    "id": "database-8afaecaa326c",
+    "source": "스나이퍼 건",
+    "english": "Sniper Gun",
+    "status": "translated",
+    "context": "Item Sniper Gun",
+    "template": [
+      "스나이퍼 건",
+      null,
+      "Item Sniper Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sniper Gun"
+  },
+  {
+    "id": "database-d9da33c2e256",
+    "source": "테슈브",
+    "english": "Teshub",
+    "status": "translated",
+    "context": "Item Teshub",
+    "template": [
+      "테슈브",
+      null,
+      "Item Teshub"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Teshub"
+  },
+  {
+    "id": "database-537eb001fd5f",
+    "source": "벽력궁",
+    "english": "T.Bow",
+    "status": "translated",
+    "context": "Item Thunder Bow",
+    "template": [
+      "벽력궁",
+      null,
+      "Item Thunder Bow"
+    ],
+    "translation_index": 1,
+    "baseline_english": "T.Bow"
+  },
+  {
+    "id": "database-ec7d1a349d40",
+    "source": "알가지",
+    "english": "Ghazi",
+    "status": "translated",
+    "context": "Mercenary Al Ghazi",
+    "template": [
+      "알가지",
+      null,
+      "Mercenary Al Ghazi"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ghazi"
+  },
+  {
+    "id": "database-37a05e69857c",
+    "source": "바시아조크",
+    "english": "Bashi-Bazouk",
+    "status": "translated",
+    "context": "Mercenary Bashi-Bazouk",
+    "template": [
+      "바시아조크",
+      null,
+      "Mercenary Bashi-Bazouk"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bashi-Bazouk"
+  },
+  {
+    "id": "database-905df620f4ec",
+    "source": "카빌라카",
+    "english": "Kabilaka",
+    "status": "translated",
+    "context": "Item Kabilaka",
+    "template": [
+      "카빌라카",
+      null,
+      "Item Kabilaka"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Kabilaka"
+  },
+  {
+    "id": "database-b5d1a8ff277d",
+    "source": "아미타유스",
+    "english": "Amitayus",
+    "status": "translated",
+    "context": "Item Amitayus",
+    "template": [
+      "아미타유스",
+      null,
+      "Item Amitayus"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Amitayus"
+  },
+  {
+    "id": "database-605dd7ebec2e",
+    "source": "히랄 하르로데",
+    "english": "Hilal Harrode",
+    "status": "translated",
+    "context": "Item Hilal Harrode",
+    "template": [
+      "히랄 하르로데",
+      null,
+      "Item Hilal Harrode"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hilal Harrode"
+  },
+  {
+    "id": "database-a413d765fbde",
+    "source": "야마",
+    "english": "Yama",
+    "status": "translated",
+    "context": "Item Yama",
+    "template": [
+      "야마",
+      null,
+      "Item Yama"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Yama"
+  },
+  {
+    "id": "database-6627a35e2475",
+    "source": "슈크라",
+    "english": "Sukra",
+    "status": "translated",
+    "context": "Item Sukra",
+    "template": [
+      "슈크라",
+      null,
+      "Item Sukra"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sukra"
+  },
+  {
+    "id": "database-e6a3b653bc2b",
+    "source": "지하드",
+    "english": "Jihad",
+    "status": "translated",
+    "context": "Item Jihad",
+    "template": [
+      "지하드",
+      null,
+      "Item Jihad"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jihad"
+  },
+  {
+    "id": "database-7b7df734bb6b",
+    "source": "핸드건",
+    "english": "Handgun",
+    "status": "translated",
+    "context": "Item Handgun",
+    "template": [
+      "핸드건",
+      null,
+      "Item Handgun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Handgun"
+  },
+  {
+    "id": "database-ff978e2387ba",
+    "source": "리볼버",
+    "english": "Revolver",
+    "status": "translated",
+    "context": "Item Revolver",
+    "template": [
+      "리볼버",
+      null,
+      "Item Revolver"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Revolver"
+  },
+  {
+    "id": "database-bebf5ab56fe6",
+    "source": "피스톨",
+    "english": "Pistol",
+    "status": "translated",
+    "context": "Item Pistol",
+    "template": [
+      "피스톨",
+      null,
+      "Item Pistol"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pistol"
+  },
+  {
+    "id": "database-fa769284c770",
+    "source": "킬루",
+    "english": "Kilu",
+    "status": "translated",
+    "context": "Item Kilu",
+    "template": [
+      "킬루",
+      null,
+      "Item Kilu"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Kilu"
+  },
+  {
+    "id": "database-9d37ddb96410",
+    "source": "나이트메어",
+    "english": "Nightmare",
+    "status": "translated",
+    "context": "Item Nightmare",
+    "template": [
+      "나이트메어",
+      null,
+      "Item Nightmare"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Nightmare"
+  },
+  {
+    "id": "database-6bb0d760158a",
+    "source": "라이플",
+    "english": "Rifle",
+    "status": "translated",
+    "context": "Item Rifle",
+    "template": [
+      "라이플",
+      null,
+      "Item Rifle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rifle"
+  },
+  {
+    "id": "database-50cb347e3264",
+    "source": "롱 라이플",
+    "english": "Long Rifle",
+    "status": "translated",
+    "context": "Item Long Rifle",
+    "template": [
+      "롱 라이플",
+      null,
+      "Item Long Rifle"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Long Rifle"
+  },
+  {
+    "id": "database-3b5560155e4b",
+    "source": "윈체스터",
+    "english": "Winchester",
+    "status": "translated",
+    "context": "Item Winchester",
+    "template": [
+      "윈체스터",
+      null,
+      "Item Winchester"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Winchester"
+  },
+  {
+    "id": "database-9fd0c735e04d",
+    "source": "기관단총",
+    "english": "Submachine Gun",
+    "status": "translated",
+    "context": "Item Submachine Gun",
+    "template": [
+      "기관단총",
+      null,
+      "Item Submachine Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Submachine Gun"
+  },
+  {
+    "id": "database-5129cc233b6a",
+    "source": "기관총",
+    "english": "Machine Gun",
+    "status": "translated",
+    "context": "Item Machine Gun",
+    "template": [
+      "기관총",
+      null,
+      "Item Machine Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Machine Gun"
+  },
+  {
+    "id": "database-4c9c43b8c9db",
+    "source": "아스트라",
+    "english": "Astra",
+    "status": "translated",
+    "context": "Item Astra",
+    "template": [
+      "아스트라",
+      null,
+      "Item Astra"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Astra"
+  },
+  {
+    "id": "database-e8aa1b007935",
+    "source": "미트날",
+    "english": "Mitnal",
+    "status": "translated",
+    "context": "Item Mitnal",
+    "template": [
+      "미트날",
+      null,
+      "Item Mitnal"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mitnal"
+  },
+  {
+    "id": "database-2371210fa064",
+    "source": "레일 건",
+    "english": "Rail Gun",
+    "status": "translated",
+    "context": "Item Rail Gun",
+    "template": [
+      "레일 건",
+      null,
+      "Item Rail Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Rail Gun"
+  },
+  {
+    "id": "database-605fc1712db6",
+    "source": "사르나스",
+    "english": "Sarnas",
+    "status": "translated",
+    "context": "Item Sarnas",
+    "template": [
+      "사르나스",
+      null,
+      "Item Sarnas"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sarnas"
+  },
+  {
+    "id": "database-fae085365b69",
+    "source": "아르곤",
+    "english": "Argon",
+    "status": "translated",
+    "context": "Item Argon",
+    "template": [
+      "아르곤",
+      null,
+      "Item Argon"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Argon"
+  },
+  {
+    "id": "database-75e83b067737",
+    "source": "대궁",
+    "english": "Great Bow",
+    "status": "translated",
+    "context": "Item Great Bow",
+    "template": [
+      "대궁",
+      null,
+      "Item Great Bow"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Great Bow"
+  },
+  {
+    "id": "database-d7ab17ce4b76",
+    "source": "천인공노",
+    "english": "Heaven's Wrath",
+    "status": "translated",
+    "context": "Item Heavens Wrath",
+    "template": [
+      "천인공노",
+      null,
+      "Item Heavens Wrath"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Heaven's Wrath"
+  },
+  {
+    "id": "database-5b39650b50fd",
+    "source": "랜스",
+    "english": "Lance",
+    "status": "translated",
+    "context": "Item Lance",
+    "template": [
+      "랜스",
+      null,
+      "Item Lance"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Lance"
+  },
+  {
+    "id": "database-c4440ca99a8d",
+    "source": "센츄리온",
+    "english": "Centurion",
+    "status": "translated",
+    "context": "Item Centurion",
+    "template": [
+      "센츄리온",
+      null,
+      "Item Centurion"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Centurion"
+  },
+  {
+    "id": "database-76443e921f72",
+    "source": "묠니르",
+    "english": "Mjolnir",
+    "status": "translated",
+    "context": "Item Mjolnir",
+    "template": [
+      "묠니르",
+      null,
+      "Item Mjolnir"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mjolnir"
+  },
+  {
+    "id": "database-2a2070ac3fe2",
+    "source": "롱기누스",
+    "english": "Longinus",
+    "status": "translated",
+    "context": "Item Longinus",
+    "template": [
+      "롱기누스",
+      null,
+      "Item Longinus"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Longinus"
+  },
+  {
+    "id": "database-92365949b132",
+    "source": "화이어 써크렛",
+    "english": "Fire Circlet",
+    "status": "translated",
+    "context": "Item Fire Circlet",
+    "template": [
+      "화이어 써크렛",
+      null,
+      "Item Fire Circlet"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fire Circlet"
+  },
+  {
+    "id": "database-0ae85a968576",
+    "source": "아이스 써크렛",
+    "english": "Ice Circlet",
+    "status": "translated",
+    "context": "Item Ice Circlet",
+    "template": [
+      "아이스 써크렛",
+      null,
+      "Item Ice Circlet"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice Circlet"
+  },
+  {
+    "id": "database-a0321d9c09a6",
+    "source": "썬더 써크렛",
+    "english": "Thunder Circlet",
+    "status": "translated",
+    "context": "Item Thunder Circlet",
+    "template": [
+      "썬더 써크렛",
+      null,
+      "Item Thunder Circlet"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Thunder Circlet"
+  },
+  {
+    "id": "database-617f48d6d919",
+    "source": "위자드 써크렛",
+    "english": "Wizard Circlet",
+    "status": "translated",
+    "context": "Item Wizard Circlet",
+    "template": [
+      "위자드 써크렛",
+      null,
+      "Item Wizard Circlet"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Wizard Circlet"
+  },
+  {
+    "id": "database-c1113ff0605a",
+    "source": "사이킥 써크렛",
+    "english": "Psychic Circlet",
+    "status": "translated",
+    "context": "Item Psychic Circlet",
+    "template": [
+      "사이킥 써크렛",
+      null,
+      "Item Psychic Circlet"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Psychic Circlet"
+  },
+  {
+    "id": "database-c2b69decc12f",
+    "source": "포스 써크렛",
+    "english": "Force Circlet",
+    "status": "translated",
+    "context": "Item Force Circlet",
+    "template": [
+      "포스 써크렛",
+      null,
+      "Item Force Circlet"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Force Circlet"
+  },
+  {
+    "id": "database-e24759d7a40c",
+    "source": "라운드 쉴드",
+    "english": "Round Shield",
+    "status": "translated",
+    "context": "Item Round Shield",
+    "template": [
+      "라운드 쉴드",
+      null,
+      "Item Round Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Round Shield"
+  },
+  {
+    "id": "database-5d4fdb01d2a7",
+    "source": "나이트 쉴드",
+    "english": "Knight Shield",
+    "status": "translated",
+    "context": "Item Knight Shield",
+    "template": [
+      "나이트 쉴드",
+      null,
+      "Item Knight Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Knight Shield"
+  },
+  {
+    "id": "database-a7fdd8f33e17",
+    "source": "타워 쉴드",
+    "english": "Tower Shield",
+    "status": "translated",
+    "context": "Item Tower Shield",
+    "template": [
+      "타워 쉴드",
+      null,
+      "Item Tower Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tower Shield"
+  },
+  {
+    "id": "database-c3c262a96a3c",
+    "source": "드래곤 쉴드",
+    "english": "Dragon Shield",
+    "status": "translated",
+    "context": "Item Dragon Shield",
+    "template": [
+      "드래곤 쉴드",
+      null,
+      "Item Dragon Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dragon Shield"
+  },
+  {
+    "id": "database-6d61f87d37a0",
+    "source": "매직 쉴드",
+    "english": "Magic Shield",
+    "status": "translated",
+    "context": "Item Magic Shield",
+    "template": [
+      "매직 쉴드",
+      null,
+      "Item Magic Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Magic Shield"
+  },
+  {
+    "id": "database-3ce3b249aa70",
+    "source": "이지스 실드",
+    "english": "Aegis Shield",
+    "status": "translated",
+    "context": "Item Aegis Shield",
+    "template": [
+      "이지스 실드",
+      null,
+      "Item Aegis Shield"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Aegis Shield"
+  },
+  {
+    "id": "database-609338b511ea",
+    "source": "레더 아머",
+    "english": "Leather Armor",
+    "status": "translated",
+    "context": "Item Leather Armor",
+    "template": [
+      "레더 아머",
+      null,
+      "Item Leather Armor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Leather Armor"
+  },
+  {
+    "id": "database-9cfffb8ba02b",
+    "source": "링 아머",
+    "english": "Ring Armor",
+    "status": "translated",
+    "context": "Item Ring Armor",
+    "template": [
+      "링 아머",
+      null,
+      "Item Ring Armor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ring Armor"
+  },
+  {
+    "id": "database-4b0595036075",
+    "source": "스케일 아머",
+    "english": "Scale Armor",
+    "status": "translated",
+    "context": "Item Scale Armor",
+    "template": [
+      "스케일 아머",
+      null,
+      "Item Scale Armor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Scale Armor"
+  },
+  {
+    "id": "database-30babcb5aa07",
+    "source": "체인 아머",
+    "english": "Chain Armor",
+    "status": "translated",
+    "context": "Item Chain Armor",
+    "template": [
+      "체인 아머",
+      null,
+      "Item Chain Armor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Chain Armor"
+  },
+  {
+    "id": "database-a361070703b1",
+    "source": "플레이트 아머",
+    "english": "Plate Armor",
+    "status": "translated",
+    "context": "Item Plate Armor",
+    "template": [
+      "플레이트 아머",
+      null,
+      "Item Plate Armor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Plate Armor"
+  },
+  {
+    "id": "database-ef5feb978a91",
+    "source": "드래곤 아머",
+    "english": "Dragon Armor",
+    "status": "translated",
+    "context": "Item Dragon Armor",
+    "template": [
+      "드래곤 아머",
+      null,
+      "Item Dragon Armor"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dragon Armor"
+  },
+  {
+    "id": "database-b43f3838f227",
+    "source": "방탄복",
+    "english": "Bulletproof Vest",
+    "status": "translated",
+    "context": "Item Bulletproof Vest",
+    "template": [
+      "방탄복",
+      null,
+      "Item Bulletproof Vest"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Bulletproof Vest"
+  },
+  {
+    "id": "database-d2a00100ae0a",
+    "source": "방화복",
+    "english": "Fireproof Suit",
+    "status": "translated",
+    "context": "Item Fireproof Suit",
+    "template": [
+      "방화복",
+      null,
+      "Item Fireproof Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fireproof Suit"
+  },
+  {
+    "id": "database-e6f2c7840e85",
+    "source": "방한복",
+    "english": "Coldproof Suit",
+    "status": "translated",
+    "context": "Item Coldproof Suit",
+    "template": [
+      "방한복",
+      null,
+      "Item Coldproof Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Coldproof Suit"
+  },
+  {
+    "id": "database-449103efffe0",
+    "source": "절연복",
+    "english": "Insulated Suit",
+    "status": "translated",
+    "context": "Item Insulated Suit",
+    "template": [
+      "절연복",
+      null,
+      "Item Insulated Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Insulated Suit"
+  },
+  {
+    "id": "database-b7715fcd409a",
+    "source": "기밀복",
+    "english": "Sealed Suit",
+    "status": "translated",
+    "context": "Item Sealed Suit",
+    "template": [
+      "기밀복",
+      null,
+      "Item Sealed Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sealed Suit"
+  },
+  {
+    "id": "database-2718eccfb286",
+    "source": "스켈톤 슈츠",
+    "english": "Skeleton Suit",
+    "status": "translated",
+    "context": "Item Skeleton Suit",
+    "template": [
+      "스켈톤 슈츠",
+      null,
+      "Item Skeleton Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Skeleton Suit"
+  },
+  {
+    "id": "database-e78c1c37b158",
+    "source": "파워드 슈츠",
+    "english": "Powered Suit",
+    "status": "translated",
+    "context": "Item Powered Suit",
+    "template": [
+      "파워드 슈츠",
+      null,
+      "Item Powered Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Powered Suit"
+  },
+  {
+    "id": "database-3e338076fdac",
+    "source": "미라쥬 슈츠",
+    "english": "Mirage Suit",
+    "status": "translated",
+    "context": "Item Mirage Suit",
+    "template": [
+      "미라쥬 슈츠",
+      null,
+      "Item Mirage Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mirage Suit"
+  },
+  {
+    "id": "database-c2ee04b49aef",
+    "source": "파티마 슈츠",
+    "english": "Fatima Suit",
+    "status": "translated",
+    "context": "Item Fatima Suit",
+    "template": [
+      "파티마 슈츠",
+      null,
+      "Item Fatima Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fatima Suit"
+  },
+  {
+    "id": "database-98c8c1a32985",
+    "source": "루비 반지",
+    "english": "Ruby Ring",
+    "status": "translated",
+    "context": "Item Ruby Ring",
+    "template": [
+      "루비 반지",
+      null,
+      "Item Ruby Ring"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ruby Ring"
+  },
+  {
+    "id": "database-23bd3488382a",
+    "source": "다이아몬드 반지",
+    "english": "Diamond Ring",
+    "status": "translated",
+    "context": "Item Diamond Ring",
+    "template": [
+      "다이아몬드 반지",
+      null,
+      "Item Diamond Ring"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Diamond Ring"
+  },
+  {
+    "id": "database-7c245683eb25",
+    "source": "에메랄드 반지",
+    "english": "Emerald Ring",
+    "status": "translated",
+    "context": "Item Emerald Ring",
+    "template": [
+      "에메랄드 반지",
+      null,
+      "Item Emerald Ring"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Emerald Ring"
+  },
+  {
+    "id": "database-e49d0a5663ec",
+    "source": "진주 반지",
+    "english": "Pearl Ring",
+    "status": "translated",
+    "context": "Item Pearl Ring",
+    "template": [
+      "진주 반지",
+      null,
+      "Item Pearl Ring"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pearl Ring"
+  },
+  {
+    "id": "database-afe20358d07c",
+    "source": "흑진주 반지",
+    "english": "Black Pearl Ring",
+    "status": "translated",
+    "context": "Item Black Pearl Ring",
+    "template": [
+      "흑진주 반지",
+      null,
+      "Item Black Pearl Ring"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Black Pearl Ring"
+  },
+  {
+    "id": "database-bacc3b6f1778",
+    "source": "스피드 슈즈",
+    "english": "Speed Shoes",
+    "status": "translated",
+    "context": "Item Speed Shoes",
+    "template": [
+      "스피드 슈즈",
+      null,
+      "Item Speed Shoes"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Speed Shoes"
+  },
+  {
+    "id": "database-d721d0a0f868",
+    "source": "부스트 슈즈",
+    "english": "Boost Shoes",
+    "status": "translated",
+    "context": "Item Boost Shoes",
+    "template": [
+      "부스트 슈즈",
+      null,
+      "Item Boost Shoes"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Boost Shoes"
+  },
+  {
+    "id": "database-2949645a9e9d",
+    "source": "앤젤 블래스",
+    "english": "Angel Bless",
+    "status": "translated",
+    "context": "Item Angel Bless",
+    "template": [
+      "앤젤 블래스",
+      null,
+      "Item Angel Bless"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Angel Bless"
+  },
+  {
+    "id": "database-be8811e51c8a",
+    "source": "이글 아이",
+    "english": "Eagle Eye",
+    "status": "translated",
+    "context": "Item Eagle Eye",
+    "template": [
+      "이글 아이",
+      null,
+      "Item Eagle Eye"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Eagle Eye"
+  },
+  {
+    "id": "database-d875d7fa7a5d",
+    "source": "용아",
+    "english": "Fang",
+    "status": "translated",
+    "context": "Item Dragon Fang",
+    "template": [
+      "용아",
+      null,
+      "Item Dragon Fang"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fang"
+  },
+  {
+    "id": "database-21cd7b36fa95",
+    "source": "카오스 큐브",
+    "english": "Chaos Cube",
+    "status": "translated",
+    "context": "Item Chaos Cube",
+    "template": [
+      "카오스 큐브",
+      null,
+      "Item Chaos Cube"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Chaos Cube"
+  },
+  {
+    "id": "database-0c5d9015a46e",
+    "source": "전사의 서",
+    "english": "Warrior Book",
+    "status": "translated",
+    "context": "Item Warrior Book",
+    "template": [
+      "전사의 서",
+      null,
+      "Item Warrior Book"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Warrior Book"
+  },
+  {
+    "id": "database-3e1c147996d3",
+    "source": "현자의 서",
+    "english": "Sage Book",
+    "status": "translated",
+    "context": "Item Sage Book",
+    "template": [
+      "현자의 서",
+      null,
+      "Item Sage Book"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Sage Book"
+  },
+  {
+    "id": "database-18e8ff7b1e46",
+    "source": "사자의 서",
+    "english": "Lion Book",
+    "status": "translated",
+    "context": "Item Lion Book",
+    "template": [
+      "사자의 서",
+      null,
+      "Item Lion Book"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Lion Book"
+  },
+  {
+    "id": "database-9952093ed412",
+    "source": "요정의 팔찌",
+    "english": "Fairy Bracelet",
+    "status": "translated",
+    "context": "Item Fairy Bracelet",
+    "template": [
+      "요정의 팔찌",
+      null,
+      "Item Fairy Bracelet"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fairy Bracelet"
+  },
+  {
+    "id": "database-5f3ba12c1839",
+    "source": "천사의 목걸이",
+    "english": "Angel Necklace",
+    "status": "translated",
+    "context": "Item Angel Necklace",
+    "template": [
+      "천사의 목걸이",
+      null,
+      "Item Angel Necklace"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Angel Necklace"
+  },
+  {
+    "id": "database-b3cbacf70f2c",
+    "source": "스코프",
+    "english": "Scope",
+    "status": "translated",
+    "context": "Item Scope",
+    "template": [
+      "스코프",
+      null,
+      "Item Scope"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Scope"
+  },
+  {
+    "id": "database-e9f792dbc909",
+    "source": "레이져 스코프",
+    "english": "Laser Scope",
+    "status": "translated",
+    "context": "Item Laser Scope",
+    "template": [
+      "레이져 스코프",
+      null,
+      "Item Laser Scope"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Laser Scope"
+  },
+  {
+    "id": "database-a184752525ce",
+    "source": "M.C.디바이스",
+    "english": "M.C. Device",
+    "status": "translated",
+    "context": "Item M.C. Device",
+    "template": [
+      "M.C.디바이스",
+      null,
+      "Item M.C. Device"
+    ],
+    "translation_index": 1,
+    "baseline_english": "M.C. Device"
+  },
+  {
+    "id": "database-2b5cf024a039",
+    "source": "스타 라이트",
+    "english": "Starlight",
+    "status": "translated",
+    "context": "Item Starlight",
+    "template": [
+      "스타 라이트",
+      null,
+      "Item Starlight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Starlight"
+  },
+  {
+    "id": "database-29827f3fcc6a",
+    "source": "화염 코팅",
+    "english": "Fire Coat",
+    "status": "translated",
+    "context": "Item Flame Coat",
+    "template": [
+      "화염 코팅",
+      null,
+      "Item Flame Coat"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fire Coat"
+  },
+  {
+    "id": "database-c044c2d2385e",
+    "source": "빙한 코팅",
+    "english": "Ice Coat",
+    "status": "translated",
+    "context": "Item Ice Coat",
+    "template": [
+      "빙한 코팅",
+      null,
+      "Item Ice Coat"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice Coat"
+  },
+  {
+    "id": "database-9b3f8e672273",
+    "source": "전격 코팅",
+    "english": "Shock Coat",
+    "status": "translated",
+    "context": "Item Shock Coat",
+    "template": [
+      "전격 코팅",
+      null,
+      "Item Shock Coat"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shock Coat"
+  },
+  {
+    "id": "database-96f77767bbce",
+    "source": "포이즌 코팅",
+    "english": "Poison Coat",
+    "status": "translated",
+    "context": "Item Poison Coat",
+    "template": [
+      "포이즌 코팅",
+      null,
+      "Item Poison Coat"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Poison Coat"
+  },
+  {
+    "id": "database-36bf9d0d94b8",
+    "source": "라이츠닝 필름",
+    "english": "Lightning Film",
+    "status": "translated",
+    "context": "Item Lightning Film",
+    "template": [
+      "라이츠닝 필름",
+      null,
+      "Item Lightning Film"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Lightning Film"
+  },
+  {
+    "id": "database-d0297a767f00",
+    "source": "화이어 필름",
+    "english": "Fire Film",
+    "status": "translated",
+    "context": "Item Fire Film",
+    "template": [
+      "화이어 필름",
+      null,
+      "Item Fire Film"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fire Film"
+  },
+  {
+    "id": "database-7e1b21042e6c",
+    "source": "아이스 필름",
+    "english": "Ice Film",
+    "status": "translated",
+    "context": "Item Ice Film",
+    "template": [
+      "아이스 필름",
+      null,
+      "Item Ice Film"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ice Film"
+  },
+  {
+    "id": "database-3332dda0cde9",
+    "source": "쇼크웨이브 필름",
+    "english": "Shockwave Film",
+    "status": "translated",
+    "context": "Item Shockwave Film",
+    "template": [
+      "쇼크웨이브 필름",
+      null,
+      "Item Shockwave Film"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Shockwave Film"
+  },
+  {
+    "id": "database-621a9bf4d8fb",
+    "source": "커즈 필름",
+    "english": "Curse Film",
+    "status": "translated",
+    "context": "Item Curse Film",
+    "template": [
+      "커즈 필름",
+      null,
+      "Item Curse Film"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Curse Film"
+  },
+  {
+    "id": "database-61e752e90100",
+    "source": "회복약",
+    "english": "Potion",
+    "status": "translated",
+    "context": "Item Potion",
+    "template": [
+      "회복약",
+      null,
+      "Item Potion"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Potion"
+  },
+  {
+    "id": "database-9c337e476587",
+    "source": "고급 회복약",
+    "english": "Hi-Potion",
+    "status": "translated",
+    "context": "Item Hi-Potion",
+    "template": [
+      "고급 회복약",
+      null,
+      "Item Hi-Potion"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hi-Potion"
+  },
+  {
+    "id": "database-86e25eeac62a",
+    "source": "완전 회복약",
+    "english": "Full Potion",
+    "status": "translated",
+    "context": "Item Full Potion",
+    "template": [
+      "완전 회복약",
+      null,
+      "Item Full Potion"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Full Potion"
+  },
+  {
+    "id": "database-b553060b9522",
+    "source": "안정제",
+    "english": "Tranquilizer",
+    "status": "translated",
+    "context": "Item Tranquilizer",
+    "template": [
+      "안정제",
+      null,
+      "Item Tranquilizer"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Tranquilizer"
+  },
+  {
+    "id": "database-198fb7deca00",
+    "source": "해독제",
+    "english": "Antidote",
+    "status": "translated",
+    "context": "Item Antidote",
+    "template": [
+      "해독제",
+      null,
+      "Item Antidote"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Antidote"
+  },
+  {
+    "id": "database-c3b323b47adb",
+    "source": "각성제",
+    "english": "Stimulant",
+    "status": "translated",
+    "context": "Item Stimulant",
+    "template": [
+      "각성제",
+      null,
+      "Item Stimulant"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Stimulant"
+  },
+  {
+    "id": "database-5b9a6868c983",
+    "source": "과일",
+    "english": "Fruit",
+    "status": "translated",
+    "context": "Item Fruit",
+    "template": [
+      "과일",
+      null,
+      "Item Fruit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Fruit"
+  },
+  {
+    "id": "database-c9fe7afd60b3",
+    "source": "동자삼",
+    "english": "Ginseng",
+    "status": "translated",
+    "context": "Item Ginseng",
+    "template": [
+      "동자삼",
+      null,
+      "Item Ginseng"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Ginseng"
+  },
+  {
+    "id": "database-cfdf42853086",
+    "source": "엔젤더스트",
+    "english": "Angel Dust",
+    "status": "translated",
+    "context": "Item Angel Dust",
+    "template": [
+      "엔젤더스트",
+      null,
+      "Item Angel Dust"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Angel Dust"
+  },
+  {
+    "id": "database-a890398ed988",
+    "source": "카오스 큐브의 파편",
+    "english": "Chaos Cube Shard",
+    "status": "translated",
+    "context": "Item Chaos Cube Shard",
+    "template": [
+      "카오스 큐브의 파편",
+      null,
+      "Item Chaos Cube Shard"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Chaos Cube Shard"
+  },
+  {
+    "id": "database-bb7e1b5e573c",
+    "source": "지도 조각",
+    "english": "Map Fragment",
+    "status": "translated",
+    "context": "Item Map Fragment",
+    "template": [
+      "지도 조각",
+      null,
+      "Item Map Fragment"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Map Fragment"
+  },
+  {
+    "id": "database-aca24f6c52ac",
+    "source": "알수없는 씨앗",
+    "english": "Unknown Seed",
+    "status": "translated",
+    "context": "Item Unknown Seed",
+    "template": [
+      "알수없는 씨앗",
+      null,
+      "Item Unknown Seed"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Unknown Seed"
+  },
+  {
+    "id": "database-d9e1dc343ecb",
+    "source": "드래곤 하트",
+    "english": "Dragon Heart",
+    "status": "translated",
+    "context": "Item Dragon Heart",
+    "template": [
+      "드래곤 하트",
+      null,
+      "Item Dragon Heart"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dragon Heart"
+  },
+  {
+    "id": "database-8219a0276b9b",
+    "source": "펄 슈츠",
+    "english": "Pearl Suit",
+    "status": "translated",
+    "context": "Item Pearl Suit",
+    "template": [
+      "펄 슈츠",
+      null,
+      "Item Pearl Suit"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Pearl Suit"
+  },
+  {
+    "id": "database-ab42587f6582",
+    "source": "천수 가사",
+    "english": "Celestial Robe",
+    "status": "translated",
+    "context": "Item Celestial Robe",
+    "template": [
+      "천수 가사",
+      null,
+      "Item Celestial Robe"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Celestial Robe"
+  },
+  {
+    "id": "database-f28e19e85d41",
+    "source": "어뮬렛 어페럴",
+    "english": "Amulet Apparel",
+    "status": "translated",
+    "context": "Item Amulet Apparel",
+    "template": [
+      "어뮬렛 어페럴",
+      null,
+      "Item Amulet Apparel"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Amulet Apparel"
+  },
+  {
+    "id": "database-62db2c722d21",
+    "source": "블러드 프레임",
+    "english": "Blood Frame",
+    "status": "translated",
+    "context": "Item Blood Frame",
+    "template": [
+      "블러드 프레임",
+      null,
+      "Item Blood Frame"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Blood Frame"
+  },
+  {
+    "id": "database-248894724bb4",
+    "source": "슈발츠 로브",
+    "english": "Schwarz Robe",
+    "status": "translated",
+    "context": "Item Schwarz Robe",
+    "template": [
+      "슈발츠 로브",
+      null,
+      "Item Schwarz Robe"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Schwarz Robe"
+  },
+  {
+    "id": "database-00581a7a8c9d",
+    "source": "적무기_칼_30",
+    "english": "Enemy Blade 30",
+    "status": "translated",
+    "context": "Item Enemy Blade 30",
+    "template": [
+      "적무기_칼_30",
+      null,
+      "Item Enemy Blade 30"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 30"
+  },
+  {
+    "id": "database-1e7ebac11c3a",
+    "source": "적무기_칼_35",
+    "english": "Enemy Blade 35",
+    "status": "translated",
+    "context": "Item Enemy Blade 35",
+    "template": [
+      "적무기_칼_35",
+      null,
+      "Item Enemy Blade 35"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 35"
+  },
+  {
+    "id": "database-e8e30e334d17",
+    "source": "적무기_칼_40",
+    "english": "Enemy Blade 40",
+    "status": "translated",
+    "context": "Item Enemy Blade 40",
+    "template": [
+      "적무기_칼_40",
+      null,
+      "Item Enemy Blade 40"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 40"
+  },
+  {
+    "id": "database-269d3d8b87fa",
+    "source": "적무기_칼_45",
+    "english": "Enemy Blade 45",
+    "status": "translated",
+    "context": "Item Enemy Blade 45",
+    "template": [
+      "적무기_칼_45",
+      null,
+      "Item Enemy Blade 45"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 45"
+  },
+  {
+    "id": "database-e78b2aa4c259",
+    "source": "적무기_칼_50",
+    "english": "Enemy Blade 50",
+    "status": "translated",
+    "context": "Item Enemy Blade 50",
+    "template": [
+      "적무기_칼_50",
+      null,
+      "Item Enemy Blade 50"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 50"
+  },
+  {
+    "id": "database-e98b8233243d",
+    "source": "적무기_칼_55",
+    "english": "Enemy Blade 55",
+    "status": "translated",
+    "context": "Item Enemy Blade 55",
+    "template": [
+      "적무기_칼_55",
+      null,
+      "Item Enemy Blade 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 55"
+  },
+  {
+    "id": "database-2938a5d21756",
+    "source": "적무기_칼_60",
+    "english": "Enemy Blade 60",
+    "status": "translated",
+    "context": "Item Enemy Blade 60",
+    "template": [
+      "적무기_칼_60",
+      null,
+      "Item Enemy Blade 60"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 60"
+  },
+  {
+    "id": "database-f49b31fb1997",
+    "source": "적무기_칼_65",
+    "english": "Enemy Blade 65",
+    "status": "translated",
+    "context": "Item Enemy Blade 65",
+    "template": [
+      "적무기_칼_65",
+      null,
+      "Item Enemy Blade 65"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 65"
+  },
+  {
+    "id": "database-23c8d1dd3980",
+    "source": "적무기_칼_70",
+    "english": "Enemy Blade 70",
+    "status": "translated",
+    "context": "Item Enemy Blade 70",
+    "template": [
+      "적무기_칼_70",
+      null,
+      "Item Enemy Blade 70"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 70"
+  },
+  {
+    "id": "database-87eb36f2e102",
+    "source": "적무기_칼_75",
+    "english": "Enemy Blade 75",
+    "status": "translated",
+    "context": "Item Enemy Blade 75",
+    "template": [
+      "적무기_칼_75",
+      null,
+      "Item Enemy Blade 75"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Blade 75"
+  },
+  {
+    "id": "database-22153066a3a4",
+    "source": "다하카 이빨",
+    "english": "Dahaka Fang",
+    "status": "translated",
+    "context": "Item Dahaka Fang",
+    "template": [
+      "다하카 이빨",
+      null,
+      "Item Dahaka Fang"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Dahaka Fang"
+  },
+  {
+    "id": "database-39cd5151fe73",
+    "source": "적무기_라이플_30",
+    "english": "Enemy Rifle 30",
+    "status": "translated",
+    "context": "Item Enemy Rifle 30",
+    "template": [
+      "적무기_라이플_30",
+      null,
+      "Item Enemy Rifle 30"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Rifle 30"
+  },
+  {
+    "id": "database-9ea458e95ab5",
+    "source": "적무기_라이플_35",
+    "english": "Enemy Rifle 35",
+    "status": "translated",
+    "context": "Item Enemy Rifle 35",
+    "template": [
+      "적무기_라이플_35",
+      null,
+      "Item Enemy Rifle 35"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Rifle 35"
+  },
+  {
+    "id": "database-1f9172db1871",
+    "source": "적무기_라이플_40",
+    "english": "Enemy Rifle 40",
+    "status": "translated",
+    "context": "Item Enemy Rifle 40",
+    "template": [
+      "적무기_라이플_40",
+      null,
+      "Item Enemy Rifle 40"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Rifle 40"
+  },
+  {
+    "id": "database-4a25c8cca44c",
+    "source": "적무기_라이플_45",
+    "english": "Enemy Rifle 45",
+    "status": "translated",
+    "context": "Item Enemy Rifle 45",
+    "template": [
+      "적무기_라이플_45",
+      null,
+      "Item Enemy Rifle 45"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Rifle 45"
+  },
+  {
+    "id": "database-efea9dba4c1a",
+    "source": "적무기_라이플_50",
+    "english": "Enemy Rifle 50",
+    "status": "translated",
+    "context": "Item Enemy Rifle 50",
+    "template": [
+      "적무기_라이플_50",
+      null,
+      "Item Enemy Rifle 50"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Rifle 50"
+  },
+  {
+    "id": "database-f42e41debf86",
+    "source": "적무기_라이플_55",
+    "english": "Enemy Rifle 55",
+    "status": "translated",
+    "context": "Item Enemy Rifle 55",
+    "template": [
+      "적무기_라이플_55",
+      null,
+      "Item Enemy Rifle 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Rifle 55"
+  },
+  {
+    "id": "database-d9e0edcbaa68",
+    "source": "적무기_빔소드_80",
+    "english": "Enemy Beam 80",
+    "status": "translated",
+    "context": "Item Enemy Beam Sword 80",
+    "template": [
+      "적무기_빔소드_80",
+      null,
+      "Item Enemy Beam Sword 80"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Beam 80"
+  },
+  {
+    "id": "database-e5c8e97e07a2",
+    "source": "적무기_빔소드_90",
+    "english": "Enemy Beam 90",
+    "status": "translated",
+    "context": "Item Enemy Beam Sword 90",
+    "template": [
+      "적무기_빔소드_90",
+      null,
+      "Item Enemy Beam Sword 90"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Beam 90"
+  },
+  {
+    "id": "database-f97127f38822",
+    "source": "적무기_빔소드_100",
+    "english": "Enemy Beam 100",
+    "status": "translated",
+    "context": "Item Enemy Beam Sword 100",
+    "template": [
+      "적무기_빔소드_100",
+      null,
+      "Item Enemy Beam Sword 100"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Beam 100"
+  },
+  {
+    "id": "database-f3dcfe2c19d1",
+    "source": "적무기_빔라이플_45",
+    "english": "Enemy B.Rifle 45",
+    "status": "translated",
+    "context": "Item Enemy Beam Rifle 45",
+    "template": [
+      "적무기_빔라이플_45",
+      null,
+      "Item Enemy Beam Rifle 45"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy B.Rifle 45"
+  },
+  {
+    "id": "database-3303227ec64a",
+    "source": "적무기_빔라이플_50",
+    "english": "Enemy B.Rifle 50",
+    "status": "translated",
+    "context": "Item Enemy Beam Rifle 50",
+    "template": [
+      "적무기_빔라이플_50",
+      null,
+      "Item Enemy Beam Rifle 50"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy B.Rifle 50"
+  },
+  {
+    "id": "database-1e3fb9c9535a",
+    "source": "적무기_빔라이플_55",
+    "english": "Enemy B.Rifle 55",
+    "status": "translated",
+    "context": "Item Enemy Beam Rifle 55",
+    "template": [
+      "적무기_빔라이플_55",
+      null,
+      "Item Enemy Beam Rifle 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy B.Rifle 55"
+  },
+  {
+    "id": "database-3398912a21ef",
+    "source": "적무기_빔라이플_60",
+    "english": "Enemy B.Rifle 60",
+    "status": "translated",
+    "context": "Item Enemy Beam Rifle 60",
+    "template": [
+      "적무기_빔라이플_60",
+      null,
+      "Item Enemy Beam Rifle 60"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy B.Rifle 60"
+  },
+  {
+    "id": "database-bacdf1add0e9",
+    "source": "적무기 기관총",
+    "english": "Enemy Machine Gun",
+    "status": "translated",
+    "context": "Item Enemy Machine Gun",
+    "template": [
+      "적무기 기관총",
+      null,
+      "Item Enemy Machine Gun"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Enemy Machine Gun"
+  },
+  {
+    "id": "database-01e433c2de42",
+    "source": "공중유니트용",
+    "english": "Air Unit Gear",
+    "status": "translated",
+    "context": "Item Air Unit Gear",
+    "template": [
+      "공중유니트용",
+      null,
+      "Item Air Unit Gear"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Air Unit Gear"
+  },
+  {
+    "id": "database-b681a9b84acc",
+    "source": "아론다이트검",
+    "english": "Arondight",
+    "status": "translated",
+    "context": "Item Arondight",
+    "template": [
+      "아론다이트검",
+      null,
+      "Item Arondight"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Arondight"
+  },
+  {
+    "id": "database-98fffdd76b0a",
+    "source": "자주포용",
+    "english": "SP Gun Gear",
+    "status": "translated",
+    "context": "Item SP Gun Gear",
+    "template": [
+      "자주포용",
+      null,
+      "Item SP Gun Gear"
+    ],
+    "translation_index": 1,
+    "baseline_english": "SP Gun Gear"
+  },
+  {
+    "id": "database-0208126d90ea",
+    "source": "중독칼_55",
+    "english": "Poison Blade 55",
+    "status": "translated",
+    "context": "Item Poison Blade 55",
+    "template": [
+      "중독칼_55",
+      null,
+      "Item Poison Blade 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Poison Blade 55"
+  },
+  {
+    "id": "database-2fae9919f299",
+    "source": "혼란칼_55",
+    "english": "Confuse Blade 55",
+    "status": "translated",
+    "context": "Item Confuse Blade 55",
+    "template": [
+      "혼란칼_55",
+      null,
+      "Item Confuse Blade 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Confuse Blade 55"
+  },
+  {
+    "id": "database-daf09d45845a",
+    "source": "컨디션이상칼_55",
+    "english": "Status Blade 55",
+    "status": "translated",
+    "context": "Item Status Blade 55",
+    "template": [
+      "컨디션이상칼_55",
+      null,
+      "Item Status Blade 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Status Blade 55"
+  },
+  {
+    "id": "database-41243414c78c",
+    "source": "암살칼_55",
+    "english": "Assassin Blade 55",
+    "status": "translated",
+    "context": "Item Assassin Blade 55",
+    "template": [
+      "암살칼_55",
+      null,
+      "Item Assassin Blade 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Assassin Blade 55"
+  },
+  {
+    "id": "database-48a30256af71",
+    "source": "최면칼_55",
+    "english": "Hypnosis Blade 55",
+    "status": "translated",
+    "context": "Item Hypnosis Blade 55",
+    "template": [
+      "최면칼_55",
+      null,
+      "Item Hypnosis Blade 55"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Hypnosis Blade 55"
+  },
+  {
+    "id": "database-c1443c99c7cd",
+    "source": "아론다이트_플러스_검",
+    "english": "Arondight Plus",
+    "status": "translated",
+    "context": "Item Arondight Plus",
+    "template": [
+      "아론다이트_플러스_검",
+      null,
+      "Item Arondight Plus"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Arondight Plus"
+  },
+  {
+    "id": "database-6d5de5f0b293",
+    "source": "지옥도",
+    "english": "Jigokdo",
+    "status": "translated",
+    "context": "Item Jigokdo",
+    "template": [
+      "지옥도",
+      null,
+      "Item Jigokdo"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Jigokdo"
+  },
+  {
+    "id": "database-d42007db6fb1",
+    "source": "썬더볼트용",
+    "english": "Thunderbolt Gear",
+    "status": "translated",
+    "context": "Item Thunderbolt Gear",
+    "template": [
+      "썬더볼트용",
+      null,
+      "Item Thunderbolt Gear"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Thunderbolt Gear"
+  },
+  {
+    "id": "database-0dfb106df869",
+    "source": "마장기용_130",
+    "english": "Mecha Gear 130",
+    "status": "translated",
+    "context": "Item Mecha Gear 130",
+    "template": [
+      "마장기용_130",
+      null,
+      "Item Mecha Gear 130"
+    ],
+    "translation_index": 1,
+    "baseline_english": "Mecha Gear 130"
+  }
+]

@@ -898,3 +898,6 @@ TUTORIAL_DIALOGUE_MAP = [
     (member, line, korean, _wrap_for_battle_box(english))
     for member, line, korean, english in TUTORIAL_DIALOGUE_MAP
 ]
+
+from catalogue_loader import load_group
+TUTORIAL_DIALOGUE_MAP = load_group("tutorial")

@@ -2,6 +2,8 @@
 
 Private development repository for the **v26 partial English test patch**, targeting the Korean PC release with the official **1.04a** update. This is not a complete English localization.
 
+**Cloud workflow is ready:** edit translation JSON in GitHub, then download a validated checkpoint from Actions. Routine builds need no game files. See [cloud translation and checkpoint reviews](docs/CLOUD_WORKFLOW.md). The repository contains 10,230 discovery candidates; this is not a complete-script or untranslated-line count.
+
 ## Current status
 
 The inherited release covers the opening story, first Cardis cave battle, tutorial, interface text, item/job/ability names, attack names, many character names, map labels and early town conversations. Later story and battle dialogue still need translation and playtesting. No reliable overall completion percentage is available.
@@ -11,7 +13,7 @@ See [audit results](docs/validation.json), [the original v26 release notes](patc
 ## Continue on another computer
 
 1. Clone this private repository using your GitHub account, or download its ZIP.
-2. Translation files and reference CSVs can be edited on any OS. **Running the launcher and validation tools requires Windows.** Use Python 3.12 (the audited version), Git, and Windows PowerShell 5.1. No third-party Python packages are required.
+2. Translation, validation and checkpoint packaging work on any OS with Python 3.12, or entirely through GitHub Actions. Only gameplay and its launcher require Windows and PowerShell 5.1. No third-party Python packages are required.
 3. For gameplay, install your own copy of Part 1 and apply the official 1.04a update. The game must have its normal registry installation entries. Copy your own four extracted discs into `G3Part1Disk0` through `G3Part1Disk3` underneath the game directory. Keep them on the same NTFS volume as the game for hardlinks.
 4. Install [Locale Emulator](https://github.com/xupefei/Locale-Emulator) and create a Korean profile configured to run as administrator. Obtain that profile's GUID from its `LEConfig.xml`. The original developer's GUID will not work on another installation.
 5. Copy `patch/config.example.json` to `patch/config.local.json`. Set the game directory, `LEProc.exe` path, Korean profile GUID, and full path to `python.exe`. Use JSON-escaped backslashes or forward slashes. This file is ignored by Git.
@@ -27,9 +29,9 @@ The launcher patches process memory, creates a local merged CD view, and tempora
 
 ## Translation workflow
 
-- Edit the relevant `patch/*_text.py` or `patch/*_dialogue.py`. First-battle and some character mappings are in `patch/runtime_name_monitor.py`.
+- Edit `english` in `patch/catalogue/*.json`. The catalogue overrides the inherited Python literal tables. See the cloud guide for adding newly discovered text.
 - Preserve CP949 source bytes, ASCII output constraints, fixed record lengths, control tokens, and dialogue page boundaries. The validation command checks replacement lengths; it cannot establish correct translation or visual fit.
-- Run `python tools/check_translation.py` for source-only Windows checks; add `--game-directory` to check version-specific character and attack tables.
+- Run `python tools/check_translation.py` without a game installation. The committed text snapshots supply version-specific character and attack mappings. The optional `--game-directory` checks a local installation's DLL version.
 - Playtest the changed scene and record the save/scene, expected text, wrapping, speaker colors, and regressions. Update the backlog and commit the mappings and notes. Do not commit saves or game assets.
 - Commit and push before switching computers; pull before resuming elsewhere.
 

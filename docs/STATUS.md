@@ -1,5 +1,7 @@
 # Audit — 2026-11-15
 
+Cloud milestone update: routine validation and checkpoint packaging now run from repository inputs alone. Active translations are in patch/catalogue; reference/inventory contains 10,230 discovery candidates from 1,534 members. See CLOUD_WORKFLOW.md. The historical Windows-only development limitation below is superseded for source checks and checkpoint packaging; gameplay remains Windows-only.
+
 Recovered v26, a partial translation for Part 1 v1.04a. Python patch sources match the recovered release ZIP. The installed alpha.dll matches the required SHA-256 recorded in provenance.json.
 
 Read-only mapping validation passed against the installed game: 3,370 equal-length replacement patterns, including 816 encoded/decoded attack patterns for the 408-record table. Source counts are recorded in validation.json. These counts are not a completion percentage or evidence of translation quality.

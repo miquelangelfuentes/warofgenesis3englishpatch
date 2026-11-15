@@ -341,3 +341,6 @@ FIELD_STORY_RECORD_MAP = [
         "Shiban tomb lore 03",
     ),
 ]
+
+from catalogue_loader import load_group
+FIELD_STORY_RECORD_MAP = load_group("field")

@@ -106,10 +106,14 @@ def compile_member(game: Path, member: str, requests):
 
 
 def compile_first_battle(game: Path):
+    items = list(load_group("first_battle"))
     requests = [
-        (None, korean, english, width, f"Cardis cave {index:02d}")
-        for index, (korean, english, width) in enumerate(load_group("first_battle"), 1)
+        (index, korean, english, width, f"Cardis cave {index:02d}")
+        for index, (korean, english, width) in enumerate(items, 1)
     ]
+    # In official 0006.dlg, records 12 and 13 are both creature voices ("꾸꾸..." -> "Kuku...")
+    if len(items) >= 12 and items[11][0] == "꾸꾸...":
+        requests.append((13, items[11][0], items[11][1], items[11][2], "Cardis cave 13"))
     return compile_member(game, "0006.dlg", requests)
 
 

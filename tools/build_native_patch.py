@@ -183,7 +183,7 @@ def engine_replacements() -> list[tuple[bytes, bytes, str]]:
     result = [
         (old, new, label)
         for old, (new, label) in IMAGE_CODE_PATCH_MAP.items()
-        if state_address in old
+        if state_address in old or state_address in new
     ]
     if len(result) != 5 or len({label for _, _, label in result}) != 5:
         raise NativePatchError("Expected exactly five unique 1.04a disc-selection patches")

@@ -176,9 +176,17 @@ def engine_replacements() -> list[tuple[bytes, bytes, str]]:
     """Optional, UNTESTED file equivalents of five existing runtime code changes."""
     from runtime_name_monitor import IMAGE_CODE_PATCH_MAP
 
-    result = [(old, new, label) for old, (new, label) in IMAGE_CODE_PATCH_MAP.items()]
-    if len(result) != 5:
-        raise NativePatchError("Expected exactly five 1.04a disc-selection patches")
+    # The inherited map contains five v1.03 patterns and five v1.04a patterns.
+    # The latter use the relocated state field at 0x1011F2F8. Only these five
+    # may be applied to the separately hash-verified official 1.04a DLL.
+    state_address = bytes.fromhex("F8 F2 11 10")
+    result = [
+        (old, new, label)
+        for old, (new, label) in IMAGE_CODE_PATCH_MAP.items()
+        if state_address in old
+    ]
+    if len(result) != 5 or len({label for _, _, label in result}) != 5:
+        raise NativePatchError("Expected exactly five unique 1.04a disc-selection patches")
     return result
 
 

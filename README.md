@@ -8,14 +8,18 @@ The [thorough candidate audit](reference/candidate-audit/README.md) now distingu
 
 ## Experimental native patch (development branch)
 
-A new [native-file patch prototype](docs/NATIVE_PATCH_PROTOTYPE.md) generates a
-verified, same-size English `Flds/0001.flg` research resource using the active
-translation catalogue. It is **not yet installable or gameplay-tested**. The
-existing v26 runtime patch and cloud checkpoint workflow remain the stable path.
+The [first native-file patch milestone](docs/NATIVE_PATCH_PROTOTYPE.md) has
+**a reported successful Windows 11 (1.04a) gameplay test**: the game loaded
+English directly from loose `Flds/0001.flg`, without the runtime translator
+or Locale Emulator for the tested opening. Disassembly and gameplay support
+loose files taking precedence over the packed archive. A static modified
+`alpha.dll` also loaded successfully. **This does not yet confirm disc-free
+chapter changes, Windows 10 compatibility or full-game locale independence.**
 
-The development branch also includes [structured battle/tutorial compilation and a
-SHA-256-disc collision audit](docs/NATIVE_PATCH_MILESTONE2.md). These outputs
-remain research-only until game compatibility is verified.
+The development branch also includes [structural battle/tutorial compilation,
+collision-audited disc staging and an optional archive fallback](docs/NATIVE_PATCH_MILESTONE2.md).
+Those additional resource types and disc behavior remain untested in-game.
+The existing v26 runtime patch and cloud checkpoint workflow remain the stable path.
 
 ## Current status
 

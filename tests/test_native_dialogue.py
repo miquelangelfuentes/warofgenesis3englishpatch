@@ -81,6 +81,19 @@ class NativeDialogueTests(unittest.TestCase):
             self.assertEqual(output[-1], "loose")
             self.assertEqual((folder / "0006.dlg").read_bytes(), data)
 
+    def test_cardis_duplicate_voice_is_explicitly_addressed_twice(self):
+        with patch.object(dialogue, "compile_member", return_value="synthetic") as compiler:
+            result = dialogue.compile_first_battle(Path("unused"))
+        self.assertEqual(result, "synthetic")
+        args = compiler.call_args.args
+        self.assertEqual(args[1], "0006.dlg")
+        requests = args[2]
+        self.assertEqual(len(requests), 13)
+        self.assertEqual([row[0] for row in requests], list(range(1, 14)))
+        self.assertEqual(requests[11][1:4], requests[12][1:4])
+        self.assertEqual(requests[11][1], "꾸꾸...")
+        self.assertEqual(requests[12][2], "Kuku...")
+
     def test_catalogue_scopes_are_nonempty(self):
         from catalogue_loader import load_group
         self.assertEqual(len(load_group("first_battle")), 12)

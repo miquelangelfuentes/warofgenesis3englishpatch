@@ -4,6 +4,8 @@ Private development repository for the **v26 partial English test patch**, targe
 
 **Cloud workflow is ready:** edit translation JSON in GitHub, then download a validated checkpoint from Actions. Routine builds need no game files. See [cloud translation and checkpoint reviews](docs/CLOUD_WORKFLOW.md). The repository contains 10,230 discovery candidates; this is not a complete-script or untranslated-line count.
 
+The [thorough candidate audit](reference/candidate-audit/README.md) now distinguishes duplicates, existing mapping coverage and verified battle boundaries. Read [review findings and priorities](docs/CANDIDATE_REVIEW_NOTES.md) before translating new records.
+
 ## Current status
 
 The inherited release covers the opening story, first Cardis cave battle, tutorial, interface text, item/job/ability names, attack names, many character names, map labels and early town conversations. Later story and battle dialogue still need translation and playtesting. No reliable overall completion percentage is available.

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "Chps/0003.cpr:0000001c",
+    "source": "퀴",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "2d4fc04104811c99fffeb9f881a4df2705ebbdebe178bbc1391e9bfba108da40",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0023.clg:00000036",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0026.clg:0000002f",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0026.clg:00000094",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0031.clg:0000003b",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0039.clg:00000032",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0040.clg:0000001b",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0040.clg:00000025",
+    "source": "숲2",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "d95cb9e5c3deb60e56505a99b033779ae5f41f344bd13eec0056947b900ec7b5",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0056.clg:00000070",
+    "source": "2번",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "2b9213b7e82994f4d97c7a78dd10b51e758dbb47a8c565c6b03434dc0c1dc12b",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0056.clg:00000074",
+    "source": "1번",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "f50c37f95427617147cf458abfa8265096d8f807bb67cb1c487b2a80216554e5",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0056.clg:00000078",
+    "source": "3번",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "094e79c121092de7de72270d3a6e7171dd1c9074bc80c42ff292017dbc8fcfc6",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0056.clg:0000007c",
+    "source": "4번",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "833757ba214d23e7e8765f98eeae33cfd8430477f51b89ff8102e344b5cdae34",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0079.clg:00000006",
+    "source": "링",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "a1d0ba006dbda945d9159fb09ef0498ffcf29784eb1ba8c05decc1e72df673e5",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Chps/0089.cpr:00000020",
+    "source": "볽澱",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 4,
+    "source_sha256": "0e59e92011c02a6c8b8a5ce2819a88a9343ac28f65760e738313e1372c8f98c0",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  }
+]

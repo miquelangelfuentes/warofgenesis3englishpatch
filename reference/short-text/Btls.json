@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Btls/0023.dlg:000000e2",
+    "source": "예?",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "02990bd2da63f3b23ef2692d6c391aeb87e118e36d03a99d44c2907180144d52",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0043.dlg:00000140",
+    "source": "예?",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "02990bd2da63f3b23ef2692d6c391aeb87e118e36d03a99d44c2907180144d52",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0088.dlg:000002f7",
+    "source": "쳇...",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 5,
+    "source_sha256": "ce588fbd0f7753fe1d8d24677b01e3ffc802d91952c7f31c5a4d08f8db710644",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0091.dlg:000003fa",
+    "source": "으...",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 5,
+    "source_sha256": "a3069ff701fe0ad8c8f723f293d8c4817902d81eb1013139bab5435494f47691",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0096.dlg:000004dc",
+    "source": "...음...",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 8,
+    "source_sha256": "1d44a6fa7132395e8639c806d23bcb5a7a63aa0d8d626195e0abc8ed467f7c44",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0118.dlg:0000000e",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0147.dlg:0000000e",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0149.dlg:0000000a",
+    "source": "숲",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "d6de1632ce947017995ebba65ebb4c7978900db26ec8fe48a6e1ad1801ff877c",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0194.dlg:000004bc",
+    "source": "훗!",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "07239e20a40c66df50fcd93ed1f58dcc3e487c40ff1753f5c9311d11d98304af",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Btls/0196.dlg:00000388",
+    "source": "응?",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 3,
+    "source_sha256": "9bcedcd3c31e6211e8e535a40ee43d6a845b48c7e0b31cdd75b72860da523509",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  }
+]

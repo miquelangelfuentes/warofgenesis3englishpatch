@@ -1,0 +1,47 @@
+{
+  "raw_candidate_occurrences": 10230,
+  "raw_unique_sources": 8483,
+  "candidate_occurrences": 10329,
+  "unique_exact_sources": 8536,
+  "duplicate_occurrences": 1793,
+  "duplicate_groups": 725,
+  "members_with_candidates": 683,
+  "scanned_members": 1534,
+  "unique_source_categories": {
+    "label-or-short-text": 1039,
+    "formatted-text": 492,
+    "prose-candidate": 1902,
+    "dialogue-record": 5086,
+    "dialogue-alternate-controls": 17
+  },
+  "unique_source_mapping_coverage": {
+    "no-pattern-match": 7182,
+    "full-pattern-match": 542,
+    "partial-pattern-match": 812
+  },
+  "flag_counts": {
+    "unbalanced-brackets": 1,
+    "speaker-without-body-separator": 1
+  },
+  "raw_inventory_sha256": {
+    "Btls.json": "6409fa2ebacb1a205c617a18be8b212bd5cc6cc2130cc2f5cc0b8ab8e7c610a9",
+    "Chps.json": "3b09689f2a97ad493a1bc3c3be18888fa66ea897e265185d6beea75a1beb954a",
+    "Flds.json": "4d0bde65bc39c76eddc091b05243aa2a7d1b4e7b4b9ed4185a4454bcebf813a5",
+    "manifest.json": "ea2a49fe714048c2cd22088ebc5fd4d6e65b95728a6f7741d88b1abd23b12e2d"
+  },
+  "battle_structure": {
+    "parsed_members": 443,
+    "failed_members": 0,
+    "structured_records": 3367,
+    "empty_members": 10,
+    "raw_candidate_boundary_results": {
+      "verified-text-boundary": 3113,
+      "includes-header-bytes": 28
+    },
+    "records_without_same_raw_id": 254,
+    "scope": "Effective installed .dlg members only; no claim about unused or alternative disc versions."
+  },
+  "full_game_coverage_proven": false,
+  "human_review_complete": false,
+  "coverage_definition": "Exact byte-pattern availability, not runtime execution or linguistic quality."
+}

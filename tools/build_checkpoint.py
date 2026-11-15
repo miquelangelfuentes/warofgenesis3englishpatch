@@ -13,20 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'patch'))
 from runtime_name_monitor import build_patterns
 from catalogue_loader import read_rows
+from inventory import load_inventory
+from audit_candidates import audit
 
 def build(output, revision):
     patterns = build_patterns()  # Deliberately no game-directory argument.
     for source,(target,label) in patterns.items():
         if not source or len(source) != len(target):
             raise ValueError('Unsafe pattern: '+label)
-    inventory = {}
-    for path in sorted((ROOT/'reference/inventory').glob('*.json')):
-        if path.name == 'manifest.json': continue
-        for row in json.loads(path.read_text(encoding='utf-8')):
-            if row['id'] in inventory: raise ValueError('Duplicate inventory ID')
-            if len(row['source'].encode('cp949')) != row['byte_budget']:
-                raise ValueError('Inventory byte budget mismatch: '+row['id'])
-            inventory[row['id']]=row
+    inventory = load_inventory()
     for row in read_rows('additional'):
         if row['id'] not in inventory or inventory[row['id']]['source'] != row['source']:
             raise ValueError('Additional text must match a committed inventory source')
@@ -40,6 +35,10 @@ def build(output, revision):
             'inventory_complete':False,'gameplay_tested':False,
             'notes':'Catalogue rows include encoded/decoded variants. Candidates overlap existing translations. Counts are not a completion percentage.'}
     output.mkdir(parents=True,exist_ok=True)
+    candidate_audit = audit(output/'candidate-audit')
+    report['candidate_audit'] = {
+        key:candidate_audit[key] for key in
+        ('raw_candidate_occurrences','unique_exact_sources','duplicate_occurrences','unique_source_mapping_coverage')}
     (output/'progress.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     summary=f"# Checkpoint {revision}\n\nValidated {len(patterns)} fixed-length memory patterns.\n\n"
     summary+=f"Discovery inventory: {len(inventory)} candidates (not an exhaustive list, and not all untranslated).\n\n"

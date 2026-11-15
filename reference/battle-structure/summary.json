@@ -1,0 +1,12 @@
+{
+  "parsed_members": 443,
+  "failed_members": 0,
+  "structured_records": 3367,
+  "empty_members": 10,
+  "raw_candidate_boundary_results": {
+    "verified-text-boundary": 3113,
+    "includes-header-bytes": 28
+  },
+  "records_without_same_raw_id": 254,
+  "scope": "Effective installed .dlg members only; no claim about unused or alternative disc versions."
+}

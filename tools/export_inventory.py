@@ -6,11 +6,11 @@ from pathlib import Path
 import re
 import struct
 
-def export(game, output):
+def export(game, output, short_only=False):
     output.mkdir(parents=True, exist_ok=True)
     summary = {'method':'strict CP949, inverted null-delimited text candidates',
                'complete_inventory':False, 'excluded':'graphics, audio, executable text, unknown encodings',
-               'files':[], 'candidates':0}
+               'files':[], 'candidates':0, 'short_only':short_only}
     for folder in ('Flds', 'Btls', 'Chps'):
         directory = game/folder
         members = {}
@@ -35,11 +35,14 @@ def export(game, output):
         for name,data in sorted(members.items()):
             summary['files'].append({'path':folder+'/'+name,'sha256':hashlib.sha256(data).hexdigest()})
             plain=bytes(255-b for b in data)
-            for match in re.finditer(rb'[^\x00\xff]{4,}\x00', plain):
+            for match in re.finditer(rb'[^\x00\xff]{2,}\x00' if short_only else rb'[^\x00\xff]{4,}\x00', plain):
                 raw=match.group()[:-1]
                 try: source=raw.decode('cp949')
                 except UnicodeDecodeError: continue
-                if sum('\uac00' <= c <= '\ud7a3' for c in source) < 2: continue
+                hangul=sum('\uac00' <= c <= '\ud7a3' for c in source)
+                if short_only:
+                    if hangul!=1: continue
+                elif hangul<2: continue
                 if any(ord(c)<32 and c not in '\r\n\t' for c in source): continue
                 key=f'{folder}/{name}:{match.start():08x}'
                 rows.append({'id':key,'source':source,'english':'','status':'candidate',
@@ -55,5 +58,8 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--game-directory',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=Path('reference/inventory'))
+    parser.add_argument('--short-only',action='store_true',help='Separate discovery queue for one-syllable text; do not overwrite raw inventory')
     args=parser.parse_args()
-    export(args.game_directory,args.output)
+    if args.short_only and args.output.resolve()==Path('reference/inventory').resolve():
+        parser.error('Use a separate --output directory for short-only discovery')
+    export(args.game_directory,args.output,args.short_only)

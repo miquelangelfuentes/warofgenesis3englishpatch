@@ -10,7 +10,11 @@ Keep IDs, Korean source, template, byte widths, encoding, and baseline control t
 
 `reference/inventory/` contains a one-time text discovery export from the installed archives plus loose update files. Its 10,230 entries are **candidates**, not a certified complete script or an untranslated count. It includes text already translated, duplicates, and potentially non-dialogue data. Artwork, executable strings not already mapped, unknown encodings, and text missed by the detector remain outside this inventory.
 
+Use the [candidate audit](../reference/candidate-audit/README.md) and [review findings](CANDIDATE_REVIEW_NOTES.md) before selecting work. The corrected view combines the preserved raw inventory with structurally verified battle records. It excludes 28 proven header-contaminated IDs and includes missed Korean battle records. Current counts are in the audit, and each checkpoint regenerates them. For battle text, edit the corresponding `english` in `reference/battle-structure/records.json`; for other original candidates use reference/inventory. Derived files under candidate-audit are reports, not translation input.
+
 For new text: identify context, confirm the boundary and encoding, and translate in the inventory entry. After technical review, copy the ID, source and English into `patch/catalogue/additional.json` with `status: reviewed` and `mode: inverted-null`. Only this explicit promotion activates a candidate. The build checks it against the committed inventory. This mode supports inverted null-terminated records only; other layouts need a separately reviewed compiler change. Global memory matching can affect repeated identical text, so test all relevant contexts. The runtime does not use inventory offsets to target individual scenes.
+
+Promotion uses the corrected candidate view, not the raw list alone. Header-contaminated IDs will fail validation. The separate `reference/short-text` queue has 20 field/chapter occurrences needing boundary and matching-scope review; they are not automatically promotable. Its ten battle entries are already included through structural extraction.
 
 ## Checkpoints
 

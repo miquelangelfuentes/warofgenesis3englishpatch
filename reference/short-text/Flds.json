@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Flds/0017.flg:00000473",
+    "source": " 라...",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 6,
+    "source_sha256": "4a365e8870fb556ffbd5268d3c9e2c5cccd47dbc5070b814fbffddb53ea2f131",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Flds/0027.flg:0000022a",
+    "source": "/m0[<밤>]/m1/n",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 14,
+    "source_sha256": "5b06e69e558c0e2cb4b12c8d38fe7c9106736be0cc3d2ee7a4fb39092fc3a3f1",
+    "control_tokens": [
+      "/m0",
+      "/m1",
+      "/n"
+    ],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Flds/0030.flg:0000032e",
+    "source": "/m0[<배>]/m1/n",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 14,
+    "source_sha256": "904ae5a3f450588b9270c4fc457741b94201479a317cbdd298806cb7a7970497",
+    "control_tokens": [
+      "/m0",
+      "/m1",
+      "/n"
+    ],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Flds/0101.flg:00000375",
+    "source": "/m0[<배>]/m1/n",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 14,
+    "source_sha256": "904ae5a3f450588b9270c4fc457741b94201479a317cbdd298806cb7a7970497",
+    "control_tokens": [
+      "/m0",
+      "/m1",
+      "/n"
+    ],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Flds/0137.flg:00000163",
+    "source": "곳",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "c4c09d296268fde3333b17060ea2750e0673e4f71a40312735bb32fd79708abf",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  },
+  {
+    "id": "Flds/0137.flg:0000016d",
+    "source": "줨",
+    "english": "",
+    "status": "candidate",
+    "byte_budget": 2,
+    "source_sha256": "99b9f84fd13aef5e0f33b753bc5f6b85600f3845efb444484c0d6ae308f14a4d",
+    "control_tokens": [],
+    "notes": "Confirm text boundary, context and runtime path before promotion."
+  }
+]

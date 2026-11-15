@@ -166,7 +166,18 @@ def main() -> None:
         plan = stage(game_disc_paths(args.game_directory), destination, materialize=args.materialize)
     except (DiscStageError, OSError) as exc:
         parser.exit(2, f"Disc audit failed: {exc}\n")
-    print(json.dumps(plan, ensure_ascii=False, indent=2))
+    summary_fields = (
+        "source_discs", "files_selected", "identical_duplicates",
+        "conflicting_paths", "disc0_marker_present",
+        "disc_free_verified", "cd_audio_included",
+    )
+    summary = {key: plan[key] for key in summary_fields}
+    summary["collisions"] = plan["collisions"][:20]
+    summary["additional_conflicts_omitted"] = max(0, len(plan["collisions"]) - 20)
+    if args.materialize:
+        summary["staged_directory"] = str(destination.resolve())
+        summary["full_manifest"] = str((destination / "manifest.json").resolve())
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
     if plan["conflicting_paths"] and not args.materialize:
         parser.exit(1, "Disc content conflicts detected. No data was copied.\n")
 

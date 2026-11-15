@@ -108,6 +108,29 @@ class ReplacementTests(unittest.TestCase):
 
 
 class BuildSafetyTests(unittest.TestCase):
+    def test_archive_variant_is_alternative_and_does_not_edit_original_pak(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            game = root / "game"
+            folder = game / "Flds"
+            folder.mkdir(parents=True)
+            (game / "alpha.dll").write_bytes(b"synthetic-engine")
+            source, target, label = native.opening_replacements()[0]
+            (folder / "Flds.idx").write_bytes(
+                struct.pack("<I", 1) + index_entry("0001.flg", 0, len(source) - 1)
+            )
+            (folder / "Flds.pak").write_bytes(source)
+            with patch.object(native, "verify_alpha", return_value=b"synthetic-engine"), \
+                 patch.object(native, "expected_member_digest", return_value=native.digest(source)), \
+                 patch.object(native, "opening_replacements", return_value=[(source, target, label)]):
+                report = native.build(game, root / "output", archive_variant=True)
+            self.assertEqual(len(report["generated_files"]), 3)
+            from native_pak import parse_archive
+            index = (root / "output" / "archive-variant" / "Flds" / "Flds.idx").read_bytes()
+            archive = (root / "output" / "archive-variant" / "Flds" / "Flds.pak").read_bytes()
+            self.assertEqual(parse_archive(index, archive), [("0001.flg", target)])
+            self.assertEqual((folder / "Flds.pak").read_bytes(), source)
+
     def test_reject_output_inside_game_and_wrong_engine(self):
         with tempfile.TemporaryDirectory() as temporary:
             game = Path(temporary) / "game"

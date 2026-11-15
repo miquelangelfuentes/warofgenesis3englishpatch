@@ -202,6 +202,7 @@ def build(
     experimental_engine: bool = False,
     include_first_battle: bool = False,
     include_tutorial: bool = False,
+    archive_variant: bool = False,
 ) -> dict:
     game = game.resolve()
     output = output.resolve()
@@ -237,6 +238,12 @@ def build(
         modified_alpha, engine_records = apply_exact_replacements(alpha, engine_replacements())
         generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records))
 
+    if archive_variant:
+        from native_pak import build_archive_variants
+        for relative, updated, source_hash, changes, member_origin in build_archive_variants(game, generated):
+            generated.append((relative, updated, source_hash, changes))
+            origins[relative] = member_origin
+
     manifest = {
         "kind": "research-only-native-opening-prototype",
         "game_version": "Part 1 official 1.04a",
@@ -247,6 +254,7 @@ def build(
         "experimental_engine": experimental_engine,
         "include_first_battle": include_first_battle,
         "include_tutorial": include_tutorial,
+        "archive_variant": archive_variant,
         "member_origin": origin,
         "generated_files": [
             {
@@ -295,11 +303,16 @@ def main() -> None:
         "--include-tutorial", action="store_true",
         help="Compile 256 translated tutorial dialogue records across 30 members",
     )
+    parser.add_argument(
+        "--archive-variant", action="store_true",
+        help="Also emit untested rebuilt .idx/.pak archives under archive-variant/ as an alternative to loose members",
+    )
     args = parser.parse_args()
     try:
         manifest = build(
             args.game_directory, args.output, experimental_engine=args.experimental_engine,
             include_first_battle=args.include_first_battle, include_tutorial=args.include_tutorial,
+            archive_variant=args.archive_variant,
         )
     except (ValueError, OSError) as exc:
         parser.exit(2, f"Native patch build failed: {exc}\n")

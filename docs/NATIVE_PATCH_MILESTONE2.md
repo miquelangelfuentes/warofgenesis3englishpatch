@@ -98,3 +98,42 @@ archive-level format and its loader behavior need further analysis before
 distribution.
 
 The new automated unit tests are synthetic. They cannot replace gameplay.
+
+
+## Optional archive-level fallback
+
+If the game ignores loose translated members, an **experimental alternative**
+is to generate a full archive/index pair based on the local originals:
+
+```powershell
+python tools/build_native_patch.py --game-directory "C:\Games\Genesis3part1" --output "C:\Temp\Genesis3-native-archive" --include-first-battle --include-tutorial --archive-variant
+```
+
+This creates normal loose translated members *and*, separately,
+`archive-variant/Flds/Flds.pak` with `Flds.idx` and the corresponding
+`archive-variant/Btls/Btls.pak` with `Btls.idx`. They are alternative
+experiments; **never install both variants together** when testing resource
+precedence, because that makes the result ambiguous.
+
+The archive builder reconstructs the *effective* member set: it reads each
+base indexed member, incorporates local loose official-update resources (also
+new members), and then applies the generated English resources. All offsets
+are rewritten as inclusive 32-bit ranges. The output is reparsed and checked
+against its intended member sequence before writing.
+
+The exact format assumption is intentionally strict: `.idx` must have only
+the 4-byte member count and 30-byte entries, and `.pak` must contain members
+contiguously with no mysterious trailing data. If the installed files do not
+match these assumptions, rebuilding stops. That is evidence to investigate
+the actual format, **not** a reason to remove safety checks.
+
+The resulting archives are local research artifacts containing the full
+copyrighted game resources. They must not be redistributed or committed.
+Even a structurally correct archive is **not proof** that this engine will
+load it or pass its integrity validation. Use a backed-up test installation,
+one resource type at a time, and capture actual file reads with Process
+Monitor.
+
+Note: the archive variant only covers source groups that have native English
+members in the current build. It does not automatically translate all other
+Korean strings, replace code-page dependencies, or fix disc switching.

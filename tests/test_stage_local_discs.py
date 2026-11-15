@@ -76,6 +76,8 @@ class DiscStagingTests(unittest.TestCase):
             root = Path(directory)
             roots = self.make_discs(root)
             (roots[0] / "DATA.BIN").write_bytes(b"same")
+            if (roots[0] / "data.bin").exists():
+                self.skipTest("Filesystem is case-insensitive; cannot create intra-disc case duplicates")
             (roots[0] / "data.bin").write_bytes(b"same")
             plan, _ = discs.scan_discs(roots)
             self.assertEqual(plan["conflicting_paths"], 1)

@@ -8,7 +8,7 @@ The first two milestones established native English loading on Windows 11, compl
 
 The new tool, **tools/native_installer.py**, recompiles the English opening, Cardis battle and tutorial members directly from a **pristine, user-owned official 1.04a game**. The complete original game binaries and generated patched resources are never committed to the repository. Build outputs exist only temporarily on the user's machine. Backups contain copyright-protected game data and must stay private.
 
-The source installation must be separate from a **disposable, unmodified test installation**. The installer does not modify the pristine source. Backups are stored in a third directory outside both installations. It refuses unknown baseline hashes, already modified targets, unsafe paths, symbolic links, non-allowed resource types and pre-existing state. It does not install experimental archive variants.
+The source installation must be separate from a **disposable, unmodified test installation**. The installer does not modify the pristine source. If a loose file is absent in the target, the installer now verifies that target's corresponding packed original has the same baseline SHA-256 before creating any override. Backups are stored in a third directory outside both installations. It refuses unknown baseline hashes, already modified targets, unsafe paths, symbolic links, non-allowed resource types and pre-existing state. It does not install experimental archive variants.
 
 English scope: 63 opening records in Flds/0001.flg, 13 battle records in Btls/0006.dlg and 256 tutorial entries across 30 Btls/*.dlg files. The modified alpha.dll containing the five disc-prompt bypasses is an **explicit opt-in**.
 

@@ -87,9 +87,11 @@ def distinct_locations(source: Path, target: Path, state: Path) -> tuple[Path, P
 
 def write_json_atomic(path: Path, obj: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    temp = path.with_name(path.name + ".tmp")
+    # Unique exclusive temporary file: never follow a pre-existing .tmp link.
+    fd, temporary_name = tempfile.mkstemp(prefix=".genesis-journal-", dir=path.parent)
+    temp = Path(temporary_name)
     try:
-        with temp.open("w", encoding="utf-8", newline="\n") as out:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as out:
             json.dump(obj, out, ensure_ascii=False, indent=2)
             out.write("\n")
             out.flush()

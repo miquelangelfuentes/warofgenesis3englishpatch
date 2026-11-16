@@ -172,6 +172,17 @@ class NativeInstallerTests(unittest.TestCase):
         self.assertTrue(self.state.is_dir())
         ins.uninstall(self.target, self.state)
 
+    def test_forged_state_cannot_delete_pristine_source(self):
+        self.install_stub()
+        manifest = self.state / "install-manifest.json"
+        before = json.loads(manifest.read_text(encoding="utf-8"))
+        before["source_game"] = str(self.state.parent)
+        manifest.write_text(json.dumps(before), encoding="utf-8")
+        with self.assertRaisesRegex(ins.NativeInstallError, "source game"):
+            ins.uninstall(self.target, self.state)
+        self.assertTrue((self.source / "alpha.dll").exists())
+        self.assertTrue(self.state.exists())
+
     def test_refuse_link_to_outside_game(self):
         outside = Path(self.temporary.name) / "outside"
         outside.mkdir()

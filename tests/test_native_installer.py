@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import struct
 from pathlib import Path
 import sys
@@ -199,6 +200,7 @@ class NativeInstallerTests(unittest.TestCase):
     def test_refuse_link_to_outside_game(self):
         outside = Path(self.temporary.name) / "outside"
         outside.mkdir()
+        shutil.rmtree(self.target / "Btls")
         try:
             (self.target / "Btls").symlink_to(outside, target_is_directory=True)
         except (OSError, NotImplementedError):

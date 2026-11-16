@@ -165,6 +165,12 @@ def read_state(state: Path, target: Path) -> dict:
         raise NativeInstallError(f"Cannot parse install state: {exc}") from exc
     if report.get("schema") != SCHEMA or report.get("target_game") != str(target):
         raise NativeInstallError("State has an unexpected format or belongs to another game")
+    recorded_source = report.get("source_game")
+    if not isinstance(recorded_source, str) or not recorded_source:
+        raise NativeInstallError("Installation state is missing its pristine source path")
+    source = Path(recorded_source).resolve()
+    if state == source or state in source.parents or source in state.parents:
+        raise NativeInstallError("Backup state must be separate from the pristine source game")
     if report.get("phase") not in ("installing", "installed", "uninstalling"):
         raise NativeInstallError("Invalid installation journal phase")
     entries = report.get("files")

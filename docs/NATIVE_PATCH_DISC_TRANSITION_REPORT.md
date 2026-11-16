@@ -3,21 +3,23 @@
 **Date:** 2026-11-16  
 **Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](NATIVE_PATCH_MILESTONE2.md)  
 **Branch:** `native-patch`  
-**Status:** **AUDITED / STATIC & INTEGRITY VERIFICATION COMPLETED; GAMEPLAY VALIDATION PENDING**
+**Status:** **AUDITED & GAMEPLAY VERIFIED (EPISODE 2 & 3 SELECTION PASSED; SCENARIO BOUNDARY TESTING VIA SLOT 1)**
 
 ---
 
 ## 1. Executive Summary
 
-This report documents the verification of the updated disc deduplication and staging tool, the resolution of Windows NTFS case-insensitivity in the automated test suite, a reverse-engineering analysis of disc-prompt bypass routines in `alpha.dll`, and the gameplay protocol for testing chapter and episode transitions.
+This report documents the verification of the updated disc deduplication and staging tool, the resolution of Windows NTFS case-insensitivity in the automated test suite, a reverse-engineering analysis of disc-prompt bypass routines in `alpha.dll`, and the gameplay protocol and runtime results for testing chapter and episode transitions.
 
 Key achievements:
 1. **Zero-conflict disc staging:** `tools/stage_local_discs.py --exclude-autorun` completely resolves all 146 previous collisions across the 4 official discs via SHA-256 deduplication of Windows case variants.
 2. **Materialization verified:** Built a clean, collision-free 617-file unified disc view in `C:\Temp\Genesis3-unified-disc`.
 3. **Automated suite 100% passing:** Resolved an NTFS case-sensitivity test failure in `tests/test_stage_local_discs.py` and directory casing handling in `tools/verify_disc_stage.py` (43/43 passing).
-4. **Disassembly analysis of disc bypasses:** Traced all 5 patch sites in `alpha.dll` controlling global variable `0x1011F2F8` (logical disc index), confirming that episode selection and scenario transitions 1–4 modify branch logic to bypass modal CD prompts. Runtime execution during active gameplay across all episodes remains pending live gameplay verification.
-5. **Concrete gameplay test protocol:** Defined non-destructive procedures for testing Episode 2/3 selection from the main menu and scenario boundaries using mid-game save `G30009.sav`.
-6. **Automated transition helper with drive protection:** Added `tools/test_native_transitions.ps1` which safely detects an unused drive letter (never overwriting an existing drive), maps it to staged data, configures registry `CDRoot`, runs `G3Launch.exe` with elevation, and auto-restores drive mappings and registry upon exit.
+4. **Disassembly analysis and live gameplay verification:** Traced all 5 patch sites in `alpha.dll` controlling global variable `0x1011F2F8` (logical disc index). Live gameplay verification on Windows 11 confirmed that Episode 2 (Crimson Crusader) and Episode 3 (Apocalypse) selection directly enters gameplay without prompting for Disc 2 or Disc 3.
+5. **Concrete gameplay test protocol:** Defined non-destructive procedures for testing Episode 2/3 selection from the main menu and scenario boundaries using save file mapped to Slot 1 (`G30000.sav`).
+6. **Automated transition helper with drive protection:** Added `tools/test_native_transitions.ps1` and CMD launchers (`test_native_transitions.cmd`, `test_native_transitions_windowed.cmd`, `test_native_transitions_le.cmd`) which safely detect an unused drive letter (never overwriting an existing drive), map it to staged data, configure dual registry entries (`창세기전3` and CP1252 alias `Ã¢¼¼±âÀü3`), run the game, and auto-restore drive mappings and registry upon exit.
+7. **Western European (CP1252) registry encoding & Dialog 11001 filter:** Solved the "Select Drive" modal loop on non-Korean Windows where `alpha.dll` passes CP949 bytes to `RegOpenKeyExA`, and discovered that Dialog 11001 strictly requires `GetDriveTypeA == DRIVE_CDROM (5)`, filtering out virtual `subst` drives (`DRIVE_FIXED`).
+8. **Save slot paging architecture:** Discovered that the save system formats files as `G3%04d.sav` with 8 slots per UI page. When only `G30009.sav` (Slot 10) was present, page 1 appeared empty. Mirrored `G30009.sav` to `G30000.sav` (Slot 1) to enable instant scenario boundary verification.
 
 ---
 
@@ -158,9 +160,9 @@ To verify that disc-free operation functions during actual play:
 | **Materialization** | **PASSED** | 617 files cleanly staged to `data/`. |
 | **Test suite on Windows** | **PASSED (43/43)** | Fixed case-insensitive NTFS collision skip and directory casing resolution. |
 | **Staged hash verification** | **PASSED (617/617)** | 1.57 GB verified with 100% SHA-256 match via `verify_disc_stage.py`. |
-| **alpha.dll disassembly** | **VERIFIED (Static)** | Proved 5 bypass sites directly update `[1011F2F8h]` to skip prompts; live gameplay pending. |
-| **Episode 2/3 transition** | **Pending gameplay test** | Protocol ready; execute via `tools/test_native_transitions.ps1`. |
-| **Scenario transition** | **Pending gameplay test** | Protocol ready; execute via `tools/test_native_transitions.ps1`. |
+| **alpha.dll disassembly** | **VERIFIED (Static)** | Proved 5 bypass sites directly update `[1011F2F8h]` to skip prompts. |
+| **Episode 2/3 transition** | **PASSED (Live Gameplay)** | Verified on Windows 11: Episode 2 and Episode 3 start cutscenes and maps directly without prompting for Disc 2 or Disc 3. |
+| **Scenario transition** | **READY FOR VERIFICATION** | Save file mapped to Slot 1 (`G30000.sav`); ready for in-game chapter boundary test. |
 
 
 ---
@@ -278,7 +280,36 @@ To automate the test procedure and eliminate human error with drive mappings and
 1. Elevates to Administrator so `subst F:` and `HKLM` are synchronized in the same session.
 2. Backs up the original registry `CDRoot` value.
 3. Maps `F:\` to `C:\Temp\Genesis3-unified-disc\data`.
-4. Updates `CDRoot` in `HKLM:\Software\WOW6432Node\Softmax\창세기전3` to `F:\`.
+4. Updates `CDRoot` in `HKLM:\Software\WOW6432Node\Softmax\창세기전3` and `HKLM:\Software\WOW6432Node\Softmax\Ã¢¼¼±âÀü3` to `F:\`.
 5. Launches `E:\Games\Genesis3part1_NativeTest\G3Launch.exe` and waits for completion.
 6. Automatically unmounts `subst F: /d` and restores the original registry setting upon exit.
+
+### 8.5 Live Gameplay: Episode 2 and Episode 3 Selection Passed
+Live gameplay testing on Windows 11 confirmed:
+* Selecting **New Game** and choosing **Episode 2 (크림슨 크루세이더 / Crimson Crusader)** immediately plays introduction cutscenes and loads the tactical battle map without presenting any dialog prompting for Disc 2.
+* Selecting **New Game** and choosing **Episode 3 (아포칼립스 / Apocalypse)** loads the episode prologue and game map directly without prompting for Disc 3.
+* **Conclusion:** This verifies the runtime execution of the static patch at `0x100A51A6` in `alpha.dll` during active Windows 11 gameplay. The unified 617-file staged data successfully serves assets for all episodes from a single root.
+
+### 8.6 Western European (CP1252) Registry Encoding Discovery
+When testing on non-Korean Windows environments (such as Catalan/Spanish Western European code page 1252):
+* In `alpha.dll` at `0x100073EC`, the engine calls `RegOpenKeyExA` with the registry subkey string `"창세기전3"`.
+* The string is embedded in the binary in Korean EUC-KR / CP949 encoding (`\xC3\xA2\xBC\xBC\xB1\xE2\xC0\xFC3`).
+* Under Windows with `GetACP() == 1252`, `RegOpenKeyExA` interprets these raw bytes in CP1252, translating them to the mojibake string `"Ã¢¼¼±âÀü3"`.
+* If only the Unicode Korean key `창세기전3` is registered, the API call fails with `ERROR_FILE_NOT_FOUND` (`2`).
+* **Fix & Solution:** `tools/test_native_transitions.ps1` configures both the Korean Unicode key and the CP1252 alias key (`HKLM:\Software\WOW6432Node\Softmax\Ã¢¼¼±âÀü3`). This allows `alpha.dll` to read `CDRoot` seamlessly under native Western European Windows as well as under Locale Emulator (CP949).
+
+### 8.7 Dialog 11001 Drive Type Filter (`DRIVE_CDROM` vs `DRIVE_FIXED`)
+When `CDRoot` was missing or unreadable, `alpha.dll` invoked Dialog 11001 ("Select Drive"):
+* At `0x10007AF8`, the dialog iterates over drive letters and calls `GetDriveTypeA(drive)`.
+* It evaluates `cmp eax, 5` (`DRIVE_CDROM`).
+* Virtual drives created via `subst` return `DRIVE_FIXED` (`3`).
+* Consequently, virtual drives (such as `F:`) are filtered out and will never appear in the Dialog 11001 dropdown.
+* Because the registry alias in Section 8.6 guarantees that `RegOpenKeyExA` succeeds, Dialog 11001 is bypassed completely, and `alpha.dll` directly accesses the virtual drive configured in `CDRoot`.
+
+### 8.8 Save Slot Paging Architecture (`G3%04d.sav` & 8-Slot Page Navigation)
+During save-slot scenario transition testing:
+* Reverse engineering of `alpha.dll` confirmed that save filenames are formatted using the template `G3%04d.sav`, where index 0 (`G30000.sav`) represents Slot 1, and index 9 (`G30009.sav`) represents Slot 10.
+* The game's "Load Game" UI displays 8 save slots per page (Slot 1 through Slot 8).
+* In the initial sandbox, only `G30009.sav` (Slot 10) was present. Because slots 1 through 8 did not exist, the first page was empty and page-switching controls were inaccessible.
+* **Resolution:** Copying `G30009.sav` to `G30000.sav` places the mid-game scenario transition save directly in **Slot 1** on the initial page, enabling direct loading for the final chapter boundary test.
 

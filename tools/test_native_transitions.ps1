@@ -2,7 +2,8 @@
 # Run with PowerShell (or double click tools/test_native_transitions.cmd).
 
 param(
-    [switch]$Windowed
+    [switch]$Windowed,
+    [switch]$UseLocaleEmulator
 )
 
 $ErrorActionPreference = "Stop"
@@ -34,6 +35,9 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'))
     if ($Windowed) {
         $arguments += '-Windowed'
+    }
+    if ($UseLocaleEmulator) {
+        $arguments += '-UseLocaleEmulator'
     }
     Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $arguments
     exit 0
@@ -73,13 +77,20 @@ $virtualDriveRoot = "${selectedLetter}:\"
 Write-Host "1. Selected unused drive letter: $virtualDrive (verified free)" -ForegroundColor Cyan
 Write-Host "   Mounting $virtualDrive to $stagedData..."
 
-# Backup current registry CDRoot
-$regPath = "HKLM:\Software\WOW6432Node\Softmax\창세기전3"
-$originalCdRoot = $null
-if (Test-Path $regPath) {
-    $item = Get-ItemProperty -Path $regPath -Name "CDRoot" -ErrorAction SilentlyContinue
-    if ($item) {
-        $originalCdRoot = $item.CDRoot
+# Configure both the Korean Unicode key and the CP1252 mojibake alias so that
+# alpha.dll finds CDRoot under both Locale Emulator (CP949) and native Windows 11 (CP1252)
+$regKeys = @(
+    "HKLM:\Software\WOW6432Node\Softmax\창세기전3",
+    "HKLM:\Software\WOW6432Node\Softmax\Ã¢¼¼±âÀü3"
+)
+
+$originalCdRoots = @{}
+foreach ($k in $regKeys) {
+    if (Test-Path $k) {
+        $item = Get-ItemProperty -Path $k -Name "CDRoot" -ErrorAction SilentlyContinue
+        if ($item) {
+            $originalCdRoots[$k] = $item.CDRoot
+        }
     }
 }
 
@@ -91,19 +102,33 @@ try {
     }
     Write-Host "   $virtualDrive successfully mapped to staged data." -ForegroundColor Cyan
 
-    # Point registry to the active virtual drive root
+    # Point registry to the active virtual drive root across both locale key variants
     $cdRootBytes = [Text.Encoding]::ASCII.GetBytes("${virtualDriveRoot}`0")
-    Set-ItemProperty -Path $regPath -Name "CDRoot" -Value $cdRootBytes -Type Binary
-    Write-Host "2. Registry CDRoot updated to $virtualDriveRoot" -ForegroundColor Cyan
+    foreach ($k in $regKeys) {
+        if (-not (Test-Path $k)) {
+            New-Item -Path $k -Force | Out-Null
+        }
+        Set-ItemProperty -Path $k -Name "CDRoot" -Value $cdRootBytes -Type Binary
+    }
+    Write-Host "2. Registry CDRoot updated to $virtualDriveRoot (Unicode & CP1252 alias)" -ForegroundColor Cyan
 
     Write-Host "`nReady for testing:" -ForegroundColor Yellow
     Write-Host " - Test 1: Select 'New Game' -> Select 'Episode 2' or 'Episode 3'."
     Write-Host "   Observe if it begins cutscenes directly without requesting Disc 2 or Disc 3."
     Write-Host " - Test 2: Select 'Load Game' -> Load Slot 10 (G30009.sav)."
     Write-Host "   Observe if scenario progresses without disc prompts."
-    Write-Host "`nLaunching game ($exeName) in sandbox..." -ForegroundColor Green
 
-    $process = Start-Process -FilePath $exePath -WorkingDirectory $sandboxGame -PassThru
+    $lePath = "C:\Users\mique\Downloads\Locale.Emulator.2.5.0.1\LEProc.exe"
+    $leProfile = "2285a794-f065-4b7e-a086-20245d7843e1"
+    
+    if ($UseLocaleEmulator -and (Test-Path $lePath)) {
+        Write-Host "`nLaunching game ($exeName) with Locale Emulator..." -ForegroundColor Green
+        $process = Start-Process -FilePath $lePath -ArgumentList @("-runas", $leProfile, "`"$exePath`"") -WorkingDirectory $sandboxGame -PassThru
+    } else {
+        Write-Host "`nLaunching game ($exeName) in sandbox..." -ForegroundColor Green
+        $process = Start-Process -FilePath $exePath -WorkingDirectory $sandboxGame -PassThru
+    }
+    
     $process.WaitForExit()
     Write-Host "`nGame exited with code $($process.ExitCode)." -ForegroundColor Cyan
 }
@@ -113,9 +138,11 @@ finally {
         & "$env:SystemRoot\System32\subst.exe" $virtualDrive /d 2>$null
         Write-Host "Unmounted temporary drive $virtualDrive." -ForegroundColor Cyan
     }
-    if ($originalCdRoot) {
-        Set-ItemProperty -Path $regPath -Name "CDRoot" -Value $originalCdRoot -Type Binary
-        Write-Host "Restored original registry CDRoot." -ForegroundColor Cyan
+    foreach ($k in $regKeys) {
+        if ($originalCdRoots.ContainsKey($k)) {
+            Set-ItemProperty -Path $k -Name "CDRoot" -Value $originalCdRoots[$k] -Type Binary
+            Write-Host "Restored original registry CDRoot for $k." -ForegroundColor Cyan
+        }
     }
     Write-Host "Cleanup completed successfully." -ForegroundColor Green
     Write-Host "`nPrem Enter per tancar aquesta finestra..."

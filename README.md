@@ -35,6 +35,20 @@ mid-game chapter transitions (2026-11-16), without independent captured logs.
 The v26 runtime launcher and cloud checkpoint
 workflow remain the stable path.
 
+## Milestone 3: reversible native patch installation
+
+A [new user-side native installer](docs/NATIVE_PATCH_MILESTONE3.md) compiles
+English resources from pristine, user-owned 1.04a files and installs them
+into a separate test game copy with hash-verified backup, verification,
+uninstallation and crash-recovery journal. It does not bundle copyrighted
+game resources. Static alpha.dll disc-prompt patches are an explicit opt-in
+via `--with-engine`.
+
+**This installer has synthetic CI tests but has not yet been Windows
+playtested end-to-end**; the previous user-confirmed disc-free transitions
+were performed with manually deployed research artifacts. CDRoot setup,
+virtual disc mapping, CD audio and compatibility flags remain separate.
+
 ## Current status
 
 The inherited release covers the opening story, first Cardis cave battle, tutorial, interface text, item/job/ability names, attack names, many character names, map labels and early town conversations. Later story and battle dialogue still need translation and playtesting. No reliable overall completion percentage is available.

@@ -1,13 +1,20 @@
 ﻿# PowerShell helper to test native chapter/episode transitions with unified disc data.
-# Run with PowerShell (or right click -> Run with PowerShell).
+# Run with PowerShell (or double click tools/test_native_transitions.cmd).
+
+param(
+    [switch]$Windowed
+)
 
 $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
+if (-not $scriptDir) { $scriptDir = $PSScriptRoot }
 $repoDir = Split-Path -Parent $scriptDir
 $stagedData = "C:\Temp\Genesis3-unified-disc\data"
 $sandboxGame = "E:\Games\Genesis3part1_NativeTest"
-$exePath = Join-Path $sandboxGame "G3Launch.exe"
+
+$exeName = if ($Windowed) { "G3Launch_Windowed.exe" } else { "G3Launch.exe" }
+$exePath = Join-Path $sandboxGame $exeName
 
 if (-not (Test-Path $stagedData)) {
     Write-Error "Staged disc data directory not found: $stagedData"
@@ -24,7 +31,11 @@ $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
 $principal = [Security.Principal.WindowsPrincipal]$identity
 if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "Elevating helper to Administrator..." -ForegroundColor Cyan
-    Start-Process powershell -Verb RunAs -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`""
+    $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'))
+    if ($Windowed) {
+        $arguments += '-Windowed'
+    }
+    Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $arguments
     exit 0
 }
 
@@ -90,7 +101,7 @@ try {
     Write-Host "   Observe if it begins cutscenes directly without requesting Disc 2 or Disc 3."
     Write-Host " - Test 2: Select 'Load Game' -> Load Slot 10 (G30009.sav)."
     Write-Host "   Observe if scenario progresses without disc prompts."
-    Write-Host "`nLaunching game in sandbox..." -ForegroundColor Green
+    Write-Host "`nLaunching game ($exeName) in sandbox..." -ForegroundColor Green
 
     $process = Start-Process -FilePath $exePath -WorkingDirectory $sandboxGame -PassThru
     $process.WaitForExit()
@@ -107,4 +118,6 @@ finally {
         Write-Host "Restored original registry CDRoot." -ForegroundColor Cyan
     }
     Write-Host "Cleanup completed successfully." -ForegroundColor Green
+    Write-Host "`nPrem Enter per tancar aquesta finestra..."
+    $null = Read-Host
 }

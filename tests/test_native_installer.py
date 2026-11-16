@@ -160,10 +160,25 @@ class NativeInstallerTests(unittest.TestCase):
         with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
             ins.install(self.source, self.source, self.state)
 
+    def test_uninstall_never_deletes_game_or_parent_by_bad_state_arg(self):
+        self.install_stub()
+        with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
+            ins.uninstall(self.target, self.target)
+        with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
+            ins.uninstall(self.target, self.target.parent)
+        with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
+            ins.uninstall(self.target, self.target / "backup")
+        self.assertTrue((self.target / "alpha.dll").is_file())
+        self.assertTrue(self.state.is_dir())
+        ins.uninstall(self.target, self.state)
+
     def test_refuse_link_to_outside_game(self):
         outside = Path(self.temporary.name) / "outside"
         outside.mkdir()
-        (self.target / "Btls").symlink_to(outside, target_is_directory=True)
+        try:
+            (self.target / "Btls").symlink_to(outside, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("Directory symlinks not available on this filesystem")
         with self.assertRaisesRegex(ins.NativeInstallError, "linked"):
             self.install_stub()
         self.assertFalse(self.state.exists())

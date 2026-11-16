@@ -225,3 +225,58 @@ The static patched DLL is still a local research artifact; its
 startup hash and binary jump sites must not be treated as proof of
 full disc-free functionality, CD-DA music support, or completed
 localization.
+
+---
+
+## 8. Windows 11 Live Verification Results
+
+### 8.1 Fresh Audit Accounting Confirmed
+Executing a fresh local audit against `E:\Games\Genesis3part1` confirmed the exact reconciled counts:
+* `files_inspected`: 896
+* `files_selected`: 617
+* `identical_duplicates`: 127
+* `case_variant_duplicates`: 145
+* `duplicates_removed_total`: 272 (`127 + 145 = 272`)
+* `excluded_autorun`: 4
+* `excluded_disc_markers`: 3
+* `unresolved_collision_entries`: 0
+* `conflicting_paths`: 0
+
+Exact formula reconciliation:
+`896 = 617 (selected) + 127 (same-case) + 145 (case-variant) + 4 (autorun) + 3 (disc markers)`.
+
+### 8.2 Read-Only Staging Hash Verification Passed
+Executed against `C:\Temp\Genesis3-unified-disc`:
+```powershell
+py -3 tools/verify_disc_stage.py --stage "C:\Temp\Genesis3-unified-disc"
+```
+```json
+{
+  "kind": "read-only-staged-disc-verification",
+  "stage": "C:\\Temp\\Genesis3-unified-disc",
+  "files_verified": 617,
+  "total_bytes_verified": 1575628919,
+  "all_hashes_match": true,
+  "disc_free_gameplay_verified": false,
+  "cd_audio_included": false
+}
+```
+* **Integrity:** All 617 files and 1,575,628,919 bytes matched their recorded SHA-256 hashes cleanly.
+* **Windows NTFS Directory Casing Fix:** Windows NTFS preserves parent directory casing from the first file created (`BGMs/0000.bgm`), causing subsequent files (`Bgms/0001.bgm`) to adopt that casing on disk. `tools/verify_disc_stage.py` was updated to compare canonical keys for on-disk file resolution. Covered by regression test `test_stage_verification_handles_case_variant_parent_directory` (43/43 tests passing).
+
+### 8.3 Registry Permissions & UAC Elevation Analysis
+Reverse engineering of `alpha.dll` offset `0x42C0` and `0x7330` explained why the game engine historically required an administrator prompt:
+* At `0x733C` and `0x73E5`, `alpha.dll` calls `RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\Softmax\창세기전3", ..., KEY_ALL_ACCESS, ...)`.
+* On Windows NT/10/11, non-elevated processes possess `KEY_READ` permissions on `HKLM`, but lack `KEY_ALL_ACCESS`.
+* When launched without Administrator elevation, `RegOpenKeyExA` fails with `ERROR_ACCESS_DENIED` (`5`). Because it cannot read `CDRoot`, the engine falls back to displaying Dialog ID 11001 (`"Select CD Path"`).
+* Running as Administrator grants `KEY_ALL_ACCESS`, allowing `alpha.dll` to read `CDRoot = "F:\"` directly and verify `F:\G3CD_0`.
+
+### 8.4 Automated Test Helper: `tools/test_native_transitions.ps1`
+To automate the test procedure and eliminate human error with drive mappings and registry cleanup, [`tools/test_native_transitions.ps1`](../tools/test_native_transitions.ps1) was added:
+1. Elevates to Administrator so `subst F:` and `HKLM` are synchronized in the same session.
+2. Backs up the original registry `CDRoot` value.
+3. Maps `F:\` to `C:\Temp\Genesis3-unified-disc\data`.
+4. Updates `CDRoot` in `HKLM:\Software\WOW6432Node\Softmax\창세기전3` to `F:\`.
+5. Launches `E:\Games\Genesis3part1_NativeTest\G3Launch.exe` and waits for completion.
+6. Automatically unmounts `subst F: /d` and restores the original registry setting upon exit.
+

@@ -79,5 +79,20 @@ class StageVerifierTests(unittest.TestCase):
             )
 
 
+    def test_stage_verification_handles_case_variant_parent_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            discs = self.fixtures(root)
+            (discs[1] / "Bgms").mkdir()
+            (discs[2] / "BGMs").mkdir()
+            (discs[1] / "Bgms" / "0001.bgm").write_bytes(b"music1")
+            (discs[2] / "BGMs" / "0000.bgm").write_bytes(b"music0")
+            dest = root / "stage"
+            disc_stage.stage(discs, dest, materialize=True)
+            result = verify_stage.verify(dest)
+            self.assertEqual(result["files_verified"], 4)
+            self.assertTrue(result["all_hashes_match"])
+
+
 if __name__ == "__main__":
     unittest.main()

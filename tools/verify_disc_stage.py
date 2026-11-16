@@ -79,9 +79,15 @@ def verify(stage: Path) -> dict:
         if path.is_file():
             actual.add(path.relative_to(data).as_posix())
     if actual != set(expected):
-        missing = sorted(set(expected) - actual)
-        surplus = sorted(actual - set(expected))
-        raise StageVerificationError(f"Staged file inventory differs: missing={missing[:4]}, extra={surplus[:4]}")
+        # On case-preserving case-insensitive filesystems (such as Windows NTFS),
+        # directory case is determined by the first created path, causing subsequent
+        # case-variant entries to adopt that directory's casing on disk.
+        actual_canonical = {p.casefold(): p for p in actual}
+        expected_canonical = {p.casefold(): p for p in expected}
+        if actual_canonical.keys() != expected_canonical.keys():
+            missing = sorted(expected_canonical[k] for k in expected_canonical.keys() - actual_canonical.keys())
+            surplus = sorted(actual_canonical[k] for k in actual_canonical.keys() - expected_canonical.keys())
+            raise StageVerificationError(f"Staged file inventory differs: missing={missing[:4]}, extra={surplus[:4]}")
     if "G3CD_0" not in names and "g3cd_0" not in names:
         raise StageVerificationError("No Disc 0 marker in staged files")
     if any(f"g3cd_{i}" in names for i in (1, 2, 3)):

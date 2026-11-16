@@ -141,6 +141,19 @@ def validate_files(generated: Path, manifest: dict, target: Path) -> list[dict]:
         if existed:
             if not dest.is_file() or file_hash(dest) != item["source_sha256"]:
                 raise NativeInstallError(f"Target is not the pristine 1.04a baseline: {label}")
+        elif label != "alpha.dll":
+            # The game can fall back to its packed member when a loose file
+            # does not exist. Verify that target member too; a correct DLL
+            # alone does not prove a compatible target resource installation.
+            folder, filename = relative.parts
+            try:
+                fallback, origin = compiler.read_archive_member(target, folder, filename)
+            except (OSError, compiler.NativePatchError) as exc:
+                raise NativeInstallError(
+                    f"Missing loose original and no verifiable archive member: {label}"
+                ) from exc
+            if origin != "pak" or hashlib.sha256(fallback).hexdigest() != item["source_sha256"]:
+                raise NativeInstallError(f"Target packed resource baseline mismatch: {label}")
         rows.append({
             "path": label,
             "existed": existed,

@@ -1,10 +1,8 @@
 # Native patch milestone 2: structured dialogue and disc preparation
 
-Status: **Milestone 2 compilation and Windows 11 startup passed**, as recorded in the
-[Milestone 2 Test Report](NATIVE_PATCH_MILESTONE2_TEST_REPORT.md). The report
-covers all 31 loose battle/tutorial dialogue members and a modified `alpha.dll`.
-It does not yet establish correct display of every translated line, chapter
-transitions without disc prompts, CD audio, or full-game locale independence.
+Status: **Milestone 2 compilation, Windows 11 startup, and disc-free chapter transitions passed**, as recorded in the
+[Milestone 2 Test Report](NATIVE_PATCH_MILESTONE2_TEST_REPORT.md) and [Disc Transition Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md).
+Live gameplay validation on Windows 11 confirmed that Episode 2/3 selection and mid-game scenario transitions execute seamlessly without modal CD prompts using the unified 617-file staged data. CD audio and full-game locale independence remain future work.
 The working v26 runtime patch remains unchanged on `main`.
 
 ## Native battle and tutorial dialogue

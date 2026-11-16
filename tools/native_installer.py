@@ -178,7 +178,7 @@ def read_state(state: Path, target: Path) -> dict:
             raise NativeInstallError("Duplicate files in installation journal")
         seen.add(label.casefold())
         refuse_links(target / relative, target)
-        if row.get("existed") not in (True, False):
+        if not isinstance(row.get("existed"), bool):
             raise NativeInstallError(f"Bad original-existence flag: {label}")
         for key in ("installed_sha256",):
             if not isinstance(row.get(key), str) or len(row[key]) != 64:
@@ -189,8 +189,22 @@ def read_state(state: Path, target: Path) -> dict:
     return report
 
 
-def installed_status(target: Path, state: Path) -> dict:
+def protected_existing_paths(target: Path, state: Path) -> tuple[Path, Path]:
+    # Do not resolve away a symlink/junction or let the cleanup state point
+    # to the game, an ancestor of it, or any directory inside the game.
+    for path in (target, state):
+        if path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction()):
+            raise NativeInstallError(f"Refusing linked game or state directory: {path}")
     target, state = target.resolve(), state.resolve()
+    if state == target or state in target.parents or target in state.parents:
+        raise NativeInstallError("Backup state must be separate from the game directory")
+    if not target.is_dir() or not state.is_dir():
+        raise NativeInstallError("Expected an installed game directory and a backup-state folder")
+    return target, state
+
+
+def installed_status(target: Path, state: Path) -> dict:
+    target, state = protected_existing_paths(target, state)
     report = read_state(state, target)
     if report["phase"] != "installed":
         raise NativeInstallError("Installation incomplete; use uninstall to recover")
@@ -212,10 +226,8 @@ def installed_status(target: Path, state: Path) -> dict:
 
 
 def uninstall(target: Path, state: Path) -> dict:
-    target, state = target.resolve(), state.resolve()
+    target, state = protected_existing_paths(target, state)
     report = read_state(state, target)
-    if not target.is_dir():
-        raise NativeInstallError("Target game directory does not exist")
     # Validate every target and every backup BEFORE the first restoration.
     # When recovering an interrupted install/uninstall, either original state
     # or installed state is valid. Foreign modifications are always rejected.
@@ -267,7 +279,8 @@ def install(
     if state.exists():
         raise NativeInstallError("Backup state already exists; verify or uninstall first")
     state.parent.mkdir(parents=True, exist_ok=True)
-    if file_hash(target / "alpha.dll") != compiler.OFFICIAL_ALPHA_SHA256:
+    refuse_links(target / "alpha.dll", target)
+    if not (target / "alpha.dll").is_file() or file_hash(target / "alpha.dll") != compiler.OFFICIAL_ALPHA_SHA256:
         raise NativeInstallError("Target alpha.dll is not pristine official 1.04a")
 
     with tempfile.TemporaryDirectory(prefix="genesis-native-build-", dir=state.parent) as temporary:

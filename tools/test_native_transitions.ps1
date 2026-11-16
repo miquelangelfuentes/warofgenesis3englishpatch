@@ -29,7 +29,38 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
 }
 
 Write-Host "=== Genesis III Native Patch Transition Test ===" -ForegroundColor Green
-Write-Host "1. Mounting F:\ virtual drive to $stagedData..."
+
+# 1. Safely detect an unused drive letter (never overwrite an active drive)
+$preferredLetters = @('F', 'V', 'W', 'X', 'Y', 'Z')
+$selectedLetter = $null
+
+foreach ($letter in $preferredLetters) {
+    if (-not (Test-Path "${letter}:\" -ErrorAction SilentlyContinue)) {
+        $selectedLetter = $letter
+        break
+    }
+}
+
+if (-not $selectedLetter) {
+    # Scan remaining alphabet if preferred letters are taken
+    foreach ($code in 68..90) { # 'D' through 'Z'
+        $candidate = [char]$code
+        if (-not (Test-Path "${candidate}:\" -ErrorAction SilentlyContinue)) {
+            $selectedLetter = [string]$candidate
+            break
+        }
+    }
+}
+
+if (-not $selectedLetter) {
+    Write-Error "No unused drive letter available for temporary CD mounting."
+    exit 1
+}
+
+$virtualDrive = "${selectedLetter}:"
+$virtualDriveRoot = "${selectedLetter}:\"
+Write-Host "1. Selected unused drive letter: $virtualDrive (verified free)" -ForegroundColor Cyan
+Write-Host "   Mounting $virtualDrive to $stagedData..."
 
 # Backup current registry CDRoot
 $regPath = "HKLM:\Software\WOW6432Node\Softmax\창세기전3"
@@ -42,14 +73,17 @@ if (Test-Path $regPath) {
 }
 
 try {
-    # Mount F:\ to staged data
-    & "$env:SystemRoot\System32\subst.exe" F: $stagedData
-    Write-Host "   F:\ successfully mapped." -ForegroundColor Cyan
+    # Mount virtual drive to staged data
+    & "$env:SystemRoot\System32\subst.exe" $virtualDrive $stagedData
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $virtualDriveRoot "G3CD_0"))) {
+        throw "Failed to mount $virtualDrive to $stagedData or verify G3CD_0 marker."
+    }
+    Write-Host "   $virtualDrive successfully mapped to staged data." -ForegroundColor Cyan
 
-    # Point registry to F:\
-    $cdRootBytes = [Text.Encoding]::ASCII.GetBytes("F:\`0")
+    # Point registry to the active virtual drive root
+    $cdRootBytes = [Text.Encoding]::ASCII.GetBytes("${virtualDriveRoot}`0")
     Set-ItemProperty -Path $regPath -Name "CDRoot" -Value $cdRootBytes -Type Binary
-    Write-Host "2. Registry CDRoot updated to F:\" -ForegroundColor Cyan
+    Write-Host "2. Registry CDRoot updated to $virtualDriveRoot" -ForegroundColor Cyan
 
     Write-Host "`nReady for testing:" -ForegroundColor Yellow
     Write-Host " - Test 1: Select 'New Game' -> Select 'Episode 2' or 'Episode 3'."
@@ -64,7 +98,10 @@ try {
 }
 finally {
     Write-Host "`nCleaning up temporary environment..." -ForegroundColor Yellow
-    & "$env:SystemRoot\System32\subst.exe" F: /d 2>$null
+    if ($virtualDrive) {
+        & "$env:SystemRoot\System32\subst.exe" $virtualDrive /d 2>$null
+        Write-Host "Unmounted temporary drive $virtualDrive." -ForegroundColor Cyan
+    }
     if ($originalCdRoot) {
         Set-ItemProperty -Path $regPath -Name "CDRoot" -Value $originalCdRoot -Type Binary
         Write-Host "Restored original registry CDRoot." -ForegroundColor Cyan

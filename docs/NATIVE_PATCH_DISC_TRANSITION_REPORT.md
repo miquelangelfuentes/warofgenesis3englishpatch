@@ -1,9 +1,9 @@
 # The War of Genesis III Part 1 - Disc Staging & Chapter Transition Report
 
-**Date:** 2026-11-15  
+**Date:** 2026-11-16  
 **Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](NATIVE_PATCH_MILESTONE2.md)  
 **Branch:** `native-patch`  
-**Status:** **AUDITED / VERIFIED BY BINARY ANALYSIS & STAGING TEST; GAMEPLAY TRANSITION TESTS PENDING**
+**Status:** **AUDITED / STATIC & INTEGRITY VERIFICATION COMPLETED; GAMEPLAY VALIDATION PENDING**
 
 ---
 
@@ -14,9 +14,10 @@ This report documents the verification of the updated disc deduplication and sta
 Key achievements:
 1. **Zero-conflict disc staging:** `tools/stage_local_discs.py --exclude-autorun` completely resolves all 146 previous collisions across the 4 official discs via SHA-256 deduplication of Windows case variants.
 2. **Materialization verified:** Built a clean, collision-free 617-file unified disc view in `C:\Temp\Genesis3-unified-disc`.
-3. **Automated suite 100% passing:** Resolved an NTFS case-sensitivity test failure in `tests/test_stage_local_discs.py` (39/39 passing).
-4. **Disassembly analysis of disc bypasses:** Traced all 5 patch sites in `alpha.dll` controlling global variable `0x1011F2F8` (logical disc index), confirming that episode selection and scenario transitions 1–4 bypass modal CD prompts and jump directly to successful continuation.
+3. **Automated suite 100% passing:** Resolved an NTFS case-sensitivity test failure in `tests/test_stage_local_discs.py` and directory casing handling in `tools/verify_disc_stage.py` (43/43 passing).
+4. **Disassembly analysis of disc bypasses:** Traced all 5 patch sites in `alpha.dll` controlling global variable `0x1011F2F8` (logical disc index), confirming that episode selection and scenario transitions 1–4 modify branch logic to bypass modal CD prompts. Runtime execution during active gameplay across all episodes remains pending live gameplay verification.
 5. **Concrete gameplay test protocol:** Defined non-destructive procedures for testing Episode 2/3 selection from the main menu and scenario boundaries using mid-game save `G30009.sav`.
+6. **Automated transition helper with drive protection:** Added `tools/test_native_transitions.ps1` which safely detects an unused drive letter (never overwriting an existing drive), maps it to staged data, configures registry `CDRoot`, runs `G3Launch.exe` with elevation, and auto-restores drive mappings and registry upon exit.
 
 ---
 
@@ -155,10 +156,11 @@ To verify that disc-free operation functions during actual play:
 | :--- | :---: | :--- |
 | **Disc collision audit** | **PASSED (0 conflicts)** | Deduplicated 145 case variations; 4 `AUTORUN.INF` excluded. |
 | **Materialization** | **PASSED** | 617 files cleanly staged to `data/`. |
-| **Test suite on Windows** | **PASSED (39/39)** | Fixed case-insensitive NTFS collision skip. |
-| **alpha.dll disassembly** | **VERIFIED** | Proved 5 bypass sites directly update `[1011F2F8h]` and skip modal prompts. |
-| **Episode 2/3 transition** | **Ready for execution** | Follow protocol in Section 5.1. |
-| **Scenario transition** | **Ready for execution** | Follow protocol in Section 5.2. |
+| **Test suite on Windows** | **PASSED (43/43)** | Fixed case-insensitive NTFS collision skip and directory casing resolution. |
+| **Staged hash verification** | **PASSED (617/617)** | 1.57 GB verified with 100% SHA-256 match via `verify_disc_stage.py`. |
+| **alpha.dll disassembly** | **VERIFIED (Static)** | Proved 5 bypass sites directly update `[1011F2F8h]` to skip prompts; live gameplay pending. |
+| **Episode 2/3 transition** | **Pending gameplay test** | Protocol ready; execute via `tools/test_native_transitions.ps1`. |
+| **Scenario transition** | **Pending gameplay test** | Protocol ready; execute via `tools/test_native_transitions.ps1`. |
 
 
 ---

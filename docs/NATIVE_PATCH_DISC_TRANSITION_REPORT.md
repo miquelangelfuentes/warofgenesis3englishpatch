@@ -3,7 +3,7 @@
 **Date:** 2026-11-16  
 **Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](NATIVE_PATCH_MILESTONE2.md)  
 **Branch:** `native-patch`  
-**Status:** **AUDITED / STATIC & INTEGRITY VERIFICATION COMPLETED; GAMEPLAY VALIDATION PENDING**
+**Status:** **MILESTONE 2 DISC STAGING VERIFIED; EPISODE 2/3 AND MID-GAME DISC-FREE TRANSITIONS USER-CONFIRMED (2026-11-16)**
 
 ---
 
@@ -15,7 +15,7 @@ Key achievements:
 1. **Zero-conflict disc staging:** `tools/stage_local_discs.py --exclude-autorun` completely resolves all 146 previous collisions across the 4 official discs via SHA-256 deduplication of Windows case variants.
 2. **Materialization verified:** Built a clean, collision-free 617-file unified disc view in `C:\Temp\Genesis3-unified-disc`.
 3. **Automated suite 100% passing:** Resolved an NTFS case-sensitivity test failure in `tests/test_stage_local_discs.py` and directory casing handling in `tools/verify_disc_stage.py` (43/43 passing).
-4. **Disassembly analysis of disc bypasses:** Traced all 5 patch sites in `alpha.dll` controlling global variable `0x1011F2F8` (logical disc index), confirming that episode selection and scenario transitions 1–4 modify branch logic to bypass modal CD prompts. Runtime execution during active gameplay across all episodes remains pending live gameplay verification.
+4. **Disassembly analysis of disc bypasses:** Traced all 5 patch sites in `alpha.dll` controlling global variable `0x1011F2F8` (logical disc index), confirming that episode selection and scenario transitions 1–4 modify branch logic to bypass modal CD prompts. The user subsequently confirmed disc-free Episode 2/3 selection and mid-game chapter transitions (2026-11-16); the exact run log and complete transition coverage are not archived.
 5. **Concrete gameplay test protocol:** Defined non-destructive procedures for testing Episode 2/3 selection from the main menu and scenario boundaries using mid-game save `G30009.sav`.
 6. **Automated transition helper with drive protection:** Added `tools/test_native_transitions.ps1` which safely detects an unused drive letter (never overwriting an existing drive), maps it to staged data, configures registry `CDRoot`, runs `G3Launch.exe` with elevation, and auto-restores drive mappings and registry upon exit.
 
@@ -158,9 +158,9 @@ To verify that disc-free operation functions during actual play:
 | **Materialization** | **PASSED** | 617 files cleanly staged to `data/`. |
 | **Test suite on Windows** | **PASSED (43/43)** | Fixed case-insensitive NTFS collision skip and directory casing resolution. |
 | **Staged hash verification** | **PASSED (617/617)** | 1.57 GB verified with 100% SHA-256 match via `verify_disc_stage.py`. |
-| **alpha.dll disassembly** | **VERIFIED (Static)** | Proved 5 bypass sites directly update `[1011F2F8h]` to skip prompts; live gameplay pending. |
-| **Episode 2/3 transition** | **Pending gameplay test** | Protocol ready; execute via `tools/test_native_transitions.ps1`. |
-| **Scenario transition** | **Pending gameplay test** | Protocol ready; execute via `tools/test_native_transitions.ps1`. |
+| **alpha.dll disassembly** | **VERIFIED (Static)** | Five bypass sites update `[1011F2F8h]` and skip prompts; separate user confirmation of gameplay transitions now recorded. |
+| **Episode 2/3 transition** | **USER-CONFIRMED PASS** | User confirmed disc-free episode selection on 2026-11-16; no run log/screenshots were provided. |
+| **Mid-game chapter transition** | **USER-CONFIRMED PASS** | User confirmed disc-free mid-game chapter transitions on 2026-11-16; exact save/scene not provided. |
 
 
 ---
@@ -205,12 +205,13 @@ py -3 tools/verify_disc_stage.py --stage "C:\Temp\Genesis3-unified-disc"
 This does not launch the game, modify the stage, mount a drive or alter
 the registry.
 
-### Remaining gameplay gate
+### Gameplay transition follow-up
 
-**Disassembly proves a branch-patch implementation, not its
-runtime effect across all episodes.** Sections 5.1 and 5.2 above are
-test **protocols**, not completed tests. Neither Episode 2/3 loading
-nor save-slot scenario transitions have confirmed PASS results yet.
+Disassembly established the patched branch logic. **The user's 2026-11-16
+follow-up now confirms that Episode 2/3 disc-free selection and mid-game
+chapter transitions work in gameplay.** The protocols in Sections 5.1 and
+5.2 remain useful for independent reproduction; the repo still lacks captured
+logs, exact save/scene details and a full episode-by-episode test matrix.
 
 To test the **new 617-file stage itself**, the virtual CD-root drive
 should point to `C:\Temp\Genesis3-unified-disc\data` during an isolated
@@ -223,10 +224,7 @@ Capture which episode was selected, whether a CD prompt occurred,
 whether the introduction and map loaded, and which media paths failed,
 if any. Test the mid-game save separately.
 
-The static patched DLL is still a local research artifact; its
-startup hash and binary jump sites must not be treated as proof of
-full disc-free functionality, CD-DA music support, or completed
-localization.
+The static patched DLL remains a local research artifact. User confirmation now supports disc-free episode selection and mid-game transitions, but does not establish complete scenario coverage, CD-DA music support or completed localization.
 
 ---
 
@@ -282,3 +280,26 @@ To automate the test procedure and eliminate human error with drive mappings and
 5. Launches `E:\Games\Genesis3part1_NativeTest\G3Launch.exe` and waits for completion.
 6. Automatically unmounts `subst F: /d` and restores the original registry setting upon exit.
 
+
+---
+
+## 9. Gameplay result update (2026-11-16)
+
+In a direct project follow-up, the tester **confirmed that both previously
+pending items now work**:
+
+| Gameplay acceptance gate | Updated result | Evidence level |
+| :--- | :---: | :--- |
+| Episode 2 and Episode 3 selection without disc changes | **PASS (user-confirmed)** | Direct user report; no independent automated game run |
+| Mid-game chapter transitions without disc changes | **PASS (user-confirmed)** | Direct user report; exact save/scene and screenshots not attached |
+
+This is a separate confirmation from the earlier static DLL and staged-file
+verification. It establishes successful experience in the tested environment,
+not a blanket claim that every possible scenario, disc-media query, Windows
+version or CD-DA music path has been exercised.
+
+The tester has not supplied a timestamped gameplay log or screenshots for
+these two new results, nor stated whether the transition helper was used.
+The repository therefore records **reported gameplay acceptance**, not
+independent CI verification. Keep the PR as draft until wider release criteria
+are defined and completed.

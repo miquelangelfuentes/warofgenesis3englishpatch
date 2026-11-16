@@ -37,7 +37,7 @@ class NativeInstallerTests(unittest.TestCase):
             (game / "Btls").mkdir()
             payload = b"baseline battle"
             (game / "Btls" / "Btls.pak").write_bytes(payload)
-            entry = b"0006.dlg".ljust(22, b"\\0") + struct.pack("<II", 0, len(payload) - 1)
+            entry = b"0006.dlg".ljust(22, b"\0") + struct.pack("<II", 0, len(payload) - 1)
             (game / "Btls" / "Btls.idx").write_bytes(struct.pack("<I", 1) + entry)
             (game / "saves").mkdir()
             (game / "saves" / "keep.sav").write_bytes(b"keep my save")

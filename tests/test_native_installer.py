@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import struct
 from pathlib import Path
 import sys
 import tempfile
@@ -33,6 +34,11 @@ class NativeInstallerTests(unittest.TestCase):
             (game / "alpha.dll").write_bytes(self.old_alpha)
             (game / "Flds").mkdir()
             (game / "Flds" / "0001.flg").write_bytes(b"original story")
+            (game / "Btls").mkdir()
+            payload = b"baseline battle"
+            (game / "Btls" / "Btls.pak").write_bytes(payload)
+            entry = b"0006.dlg".ljust(22, b"\\0") + struct.pack("<II", 0, len(payload) - 1)
+            (game / "Btls" / "Btls.idx").write_bytes(struct.pack("<I", 1) + entry)
             (game / "saves").mkdir()
             (game / "saves" / "keep.sav").write_bytes(b"keep my save")
         self.new = {
@@ -86,6 +92,13 @@ class NativeInstallerTests(unittest.TestCase):
         self.assertEqual((self.target / "alpha.dll").read_bytes(), self.old_alpha)
         self.assertFalse(self.state.exists())
         self.assertEqual((self.target / "saves" / "keep.sav").read_bytes(), b"keep my save")
+
+    def test_missing_loose_target_requires_matching_packed_original(self):
+        (self.target / "Btls" / "Btls.pak").write_bytes(b"wrong battle data")
+        with self.assertRaisesRegex(ins.NativeInstallError, "packed resource baseline mismatch"):
+            self.install_stub()
+        self.assertFalse(self.state.exists())
+        self.assertEqual((self.target / "Flds" / "0001.flg").read_bytes(), b"original story")
 
     def test_default_install_does_not_patch_engine(self):
         result = self.install_stub()

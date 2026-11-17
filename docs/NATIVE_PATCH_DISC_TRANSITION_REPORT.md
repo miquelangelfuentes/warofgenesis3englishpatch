@@ -282,7 +282,6 @@ To automate the test procedure and eliminate human error with drive mappings and
 5. Launches `E:\Games\Genesis3part1_NativeTest\G3Launch.exe` and waits for completion.
 6. Automatically unmounts `subst F: /d` and restores the original registry setting upon exit.
 
-<<<<<<< HEAD
 ### 8.5 Live Gameplay: Episode 2 and Episode 3 Selection Passed
 Live gameplay testing on Windows 11 confirmed:
 * Selecting **New Game** and choosing **Episode 2 (크림슨 크루세이더 / Crimson Crusader)** immediately plays introduction cutscenes and loads the tactical battle map without presenting any dialog prompting for Disc 2.
@@ -330,7 +329,7 @@ With the checksum corrected, the final live gameplay transition test was perform
 2. **Scenario Execution:** The tactical party (Saladin, Marzana, Mukafa, Sadaham, Earl Flandre, Bala, Neela, Ibn Side, Safi al-Din, Sherazard) loaded into Chapter 1 (Kadis Fortress) at in-game timestamp `0:02:51`.
 3. **Boundary Transition:** Progressing the scenario dialogue and completing the scene successfully crossed the chapter transition boundary.
 4. **Outcome:** The engine advanced directly into the subsequent story sequence and map **without displaying any modal "CD Change" or "Insert DISK 0" dialogs**.
-5. **Conclusion:** Both milestone gameplay gates are now **100% verified in live Windows 11 gameplay**. The unified 617-file disc structure, together with the 5 static byte-level patch sites in `alpha.dll`, completely eliminates all disc-swapping requirements across all episodes and scenario transitions.
+5. **Conclusion:** The tested Episode 2/3 selections and Kadis Fortress scenario boundary completed on Windows 11 without disc-change prompts. These user-reported gameplay results validate the observed paths, but do not establish exhaustive coverage of every episode or scenario transition.
 
 ---
 

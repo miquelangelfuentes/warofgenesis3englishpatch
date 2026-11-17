@@ -64,6 +64,12 @@ py -3 tools/native_acceptance.py template --output "C:\Temp\genesis3-m4-qa.json"
 py -3 tools/native_acceptance.py check --file "C:\Temp\genesis3-m4-qa.json"
 ```
 
+The current matrix contains **16 mandatory gates**, including
+`graphics_16bit`: the reported display-color-depth failure must be resolved
+in the exact release under test, not treated as a translation failure.
+The corrected transition helper has passed PowerShell syntax validation,
+but visual/gameplay confirmation on Windows is still pending.
+
 The matrix requires a manual evidence description before any gate can
 be marked as `pass`. Required checks cover baseline, package
 integrity, install/verify/uninstall, on-screen English opening,
@@ -105,7 +111,9 @@ for the initial implementation passed:
 - The ZIP was built from GitHub's PR test-merge revision
   `16d2db8df1276f77a21f522e572e267ee1399e86`.
   A later build uses a **different commit SHA and may have a different ZIP hash**.
-- An all-pending **15-gate manual acceptance JSON** was generated. No live
+- An all-pending **15-gate manual acceptance JSON** was generated at this
+  *initial* commit. A subsequent display regression added a 16th manual
+  gate (`graphics_16bit`), so new QA templates now have **16 gates**. No live
   gameplay result was invented or imported from older revisions.
 - The preview ZIP and the QA JSON template were uploaded as GitHub Actions
   artifacts for authenticated project collaborators.

@@ -92,3 +92,24 @@ exact extracted bundle and record the test environment and revision.
 
 **Do not merge this draft branch or mark a public release completed on
 the basis of synthetic tests alone.**
+
+## First automated Milestone 4 build (2026-11-17)
+
+The [GitHub Actions check](https://github.com/miquelangelfuentes/warofgenesis3englishpatch/actions/runs/44025824726)
+for the initial implementation passed:
+
+- **65/65 unit tests**, with translation validation and cloud checkpoint generation.
+- **28 allowlisted source/translation files** inside the ZIP, independently checked against the packaged SHA-256 manifest.
+- **SHA-256** of this specific CI-produced ZIP:
+  `3453722606b99e592e4e7882bc73770f9c6960d6d5bcbda0737b54befe26b187`
+- The ZIP was built from GitHub's PR test-merge revision
+  `16d2db8df1276f77a21f522e572e267ee1399e86`.
+  A later build uses a **different commit SHA and may have a different ZIP hash**.
+- An all-pending **15-gate manual acceptance JSON** was generated. No live
+  gameplay result was invented or imported from older revisions.
+- The preview ZIP and the QA JSON template were uploaded as GitHub Actions
+  artifacts for authenticated project collaborators.
+
+These results show a mechanically reproducible, source-only pre-release
+candidate. **They do not satisfy the Windows gameplay or release-approval
+gates listed above.**

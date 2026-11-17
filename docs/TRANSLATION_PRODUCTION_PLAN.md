@@ -102,7 +102,7 @@ python tools/translation_workflow.py check --file build/translation/btls-0007.js
 python tools/translation_workflow.py check --file build/translation/btls-0007.json --require-approved
 ```
 
-A generated packet starts with empty English and **five pending editorial checks**. It rejects altered original text and hashes, missing IDs, non-ASCII or overlong English, changes to the control-token sequence and fake approval without reviewer identity and evidence. Even a fully accepted packet reports that **gameplay is not verified** and does not install or automatically promote new translations.
+A generated packet starts with empty English and **five pending editorial checks**. It rejects altered original text and hashes, missing IDs, non-ASCII or overlong English, changes to the control-token sequence and fake approval without reviewer identity and evidence. Even a fully accepted packet reports only **reviewer-asserted editorial approval**, not independently verified human review or actual gameplay. It does not install or automatically promote new translations.
 
 Immediate editorial priorities:
 

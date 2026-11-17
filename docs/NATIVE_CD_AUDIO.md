@@ -154,4 +154,8 @@ states can be recovered with the same command.
 - [x] Disc-free transitions continue to work with emulated music enabled.
 - [ ] Automated episode-level soundtrack mapping and track switching across episodes (currently staged per disc set).
 
-**CD audio acceptance for Milestone 4 is fully verified.**
+**The Milestone 4 CD-DA gate was accepted for the tested Disc 1
+Windows 11 scene.** The four disc sets have been extracted privately,
+but seamless automatic soundtrack selection across episodes is **not
+verified**. Use the [prelaunch switching and engine probe guide](NATIVE_AUDIO_SWITCHING.md)
+for the next engineering stage.

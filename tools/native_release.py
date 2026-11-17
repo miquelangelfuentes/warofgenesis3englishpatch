@@ -26,6 +26,8 @@ ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 # Intentional fixed allowlist, NOT a directory glob. New resources must be
 # reviewed explicitly before being added to a redistributable artifact.
 BUNDLE_FILES = (
+    "docs/BATTLE_DEBUG_AND_CONDITIONS.md",
+    "docs/NATIVE_AUDIO_SWITCHING.md",
     "docs/NATIVE_CD_AUDIO.md",
     "docs/NATIVE_RELEASE_GUIDE.md",
     "patch/attack_text.py",
@@ -50,8 +52,12 @@ BUNDLE_FILES = (
     "patch/tutorial_dialogue.py",
     "reference/inventory/manifest.json",
     "tools/build_native_patch.py",
+    "tools/debug_battle_keys.py",
     "tools/export_battle_records.py",
+    "tools/inspect_battle_engine.py",
+    "tools/live_disc_probe.py",
     "tools/native_acceptance.py",
+    "tools/native_audio_switch.py",
     "tools/native_cd_audio.py",
     "tools/native_dialogue.py",
     "tools/native_installer.py",

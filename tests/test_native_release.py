@@ -58,6 +58,10 @@ class NativeReleaseTests(unittest.TestCase):
             [sys.executable, "tools/build_native_patch.py", "--help"],
             [sys.executable, "tools/native_acceptance.py", "--help"],
             [sys.executable, "tools/native_cd_audio.py", "--help"],
+            [sys.executable, "tools/native_audio_switch.py", "--help"],
+            [sys.executable, "tools/inspect_battle_engine.py", "--help"],
+            [sys.executable, "tools/live_disc_probe.py", "--help"],
+            [sys.executable, "tools/debug_battle_keys.py", "--help"],
             [sys.executable, "-c",
              "import sys; sys.path.insert(0, 'tools'); import build_native_patch as p; assert len(p.engine_replacements()) == 5"],
         ]

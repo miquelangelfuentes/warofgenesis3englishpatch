@@ -4,6 +4,20 @@ Aquest és un **pla de producció** de l'anglès complet de `The War of Genesis 
 
 Document complementari a [l'estimació del corpus](TRANSLATION_PRODUCTION_PLAN.md), [l'auditoria de veu](CHARACTER_VOICE_AUDIT.md), [el pilot de l'obertura](OPENING_VOICE_PILOT_01.md) i [el pla de proves de Windows](WINDOWS_TEST_SESSION_RUNBOOK.md).
 
+## Prioritat actual i responsabilitat editorial
+
+La producció de nous textos queda **en pausa temporal** fins a validar
+la selecció d'àudio CD-DA entre els episodis. Això no impedeix
+investigar les condicions de victòria i preparar les eines de depuració.
+
+L'usuari **no necessita saber coreà**: l'editor del projecte escollirà
+la millor traducció anglesa a partir de l'original, els registres
+socials, la caracterització, el context i la coherència terminològica.
+Els casos que no tinguin evidència suficient quedaran marcats amb
+incertesa i una decisió editorial raonada, en lloc d'inventar una
+certesa. Les comprovacions assistides per IA es distingiran
+explícitament de la revisió humana independent.
+
 ## 1. Mètrica de base i marge d'incertesa
 
 | Concepte | Base auditada | Implicació |

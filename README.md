@@ -95,6 +95,29 @@ coherent batches of 40–70 occurrences**, with **4–6 specialist handoffs
 per batch** before separate gameplay verification. These are provisional
 planning units, not guaranteed ChatGPT turns or human-review approvals.
 
+## Current priority: complete audio selection and build battle-navigation debug support
+
+The [four-disc audio switching research](docs/NATIVE_AUDIO_SWITCHING.md) adds
+an explicit **prelaunch** selector for the 21 privately extracted
+CD-DA tracks, with SHA-256 checked Disc 0–3 source sets and reversible
+uninstall/reinstall. A separate read-only live engine-state probe
+will help determine whether a **seamless automatic episode switch**
+is actually safe. Disc 1 in-game audio was accepted on Windows 11;
+**automatic in-session switching is not yet approved**.
+
+The [battle debug and mission-outcome guide](docs/BATTLE_DEBUG_AND_CONDITIONS.md)
+documents the native `dukja`, `igo` and `salja` cheat words and adds
+a **keyboard-only opt-in helper** for the disposable game copy.
+The Cardis exit condition differs from an enemy-elimination objective,
+so even `dukja` cannot be assumed to trigger the next story scene.
+The new static PE scanner investigates **candidate references**, not
+confirmed victory/defeat variables.
+
+**No new translation text will be activated until the audio release
+blocker is addressed.** Editorial glossary decisions may continue
+without asking the project owner to know Korean: we document the best
+source-grounded choice and any unresolved uncertainty.
+
 ## Milestone 5: translation scale, specialist reviews and character voices
 
 The [realistic translation production plan](docs/TRANSLATION_PRODUCTION_PLAN.md)

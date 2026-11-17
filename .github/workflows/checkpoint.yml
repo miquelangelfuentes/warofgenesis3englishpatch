@@ -65,12 +65,15 @@ jobs:
       - name: Parse PowerShell helper without launching game
         shell: powershell
         run: |
-          $tokens = $null
-          $errors = $null
-          $script = Join-Path $env:GITHUB_WORKSPACE 'tools/test_native_transitions.ps1'
-          [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
-          if ($errors.Count -gt 0) {
-            foreach ($problem in $errors) { Write-Error $problem.ToString() }
-            exit 1
+          foreach ($path in @('tools/test_native_transitions.ps1', 'tools/start_episode_with_audio.ps1')) {
+            $tokens = $null
+            $errors = $null
+            $script = Join-Path $env:GITHUB_WORKSPACE $path
+            [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              foreach ($problem in $errors) { Write-Error $problem.ToString() }
+              exit 1
+            }
+            Write-Host "PowerShell syntax verified: $path"
           }
-          Write-Host 'Windows PowerShell syntax validated; no game executed.'
+          Write-Host 'No game executed.'

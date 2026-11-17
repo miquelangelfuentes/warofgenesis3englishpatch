@@ -68,6 +68,24 @@ local staging tools. Episode 2/3 selection and one mid-game transition
 were previously confirmed in a Windows 11 test environment, but that
 does not establish full-game operation for every Windows version.
 
+## Battle navigation for translation testers
+
+The [battle-debug and condition-analysis guide](BATTLE_DEBUG_AND_CONDITIONS.md)
+documents built-in debug codes (including `dukja` to defeat enemies)
+and an **opt-in F9/F8/F7 keyboard-only helper**. This does **not**
+guarantee mission success when the objective requires more than enemy
+elimination. A read-only PE32 scanner is included to investigate
+possible engine branches using the tester's own `alpha.dll`.
+No cheat DLL, process-write hook or edited save is shipped.
+
+## Multi-episode CD soundtrack selection
+
+The [audio switching guide](NATIVE_AUDIO_SWITCHING.md) describes
+`tools/native_audio_switch.py`, a journal-verified **prelaunch**
+selector for private Disc 0–3 WAV sets. It does not switch tracks
+automatically during a running game; that still requires validated
+engine state and track-opening behavior.
+
 ## Optional CD-DA soundtrack support (experimental)
 
 This preview now contains `tools/native_cd_audio.py` and

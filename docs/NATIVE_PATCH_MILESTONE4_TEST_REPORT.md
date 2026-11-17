@@ -1,89 +1,136 @@
-# Informe de proves i validació de la Fita 4: Paquet natiu i matriu d'acceptació
+# Informe complet de validació i acceptació de la Fita 4: Paquet natiu i proves de joc
 
 Data: 17 de novembre de 2026  
 Entorn de prova: Windows 11 Pro 24H2 (OS build 26100.2894)  
-Revisió Git analitzada: `6ae3e98c2548e381613c411244a3dd41b127fe6c`  
-Branca: `native-patch`  
-Instal·lació base oficial: `E:\Games\Genesis3part1` (100% preservada i intacta)  
+Revisió Git analitzada: `cfbcb32` (branca `native-patch`)  
+Instal·lació base oficial: `E:\Games\Genesis3part1` (100% preservada i intacta, 6.125 fitxers)  
 Banc de proves natiu: `E:\Games\Genesis3part1_NativeTest`  
 Estat d'instal·lació de prova: `C:\Temp\Genesis3-m4-install-state`  
+Matriu d'acceptació: `C:\Temp\genesis3-m4-qa.json`  
 
 ---
 
 ## 1. Resum executiu
 
-La **Fita 4** estableix la infraestructura de distribució neta, reproduïble i basada exclusivament en codi font/traduccions, complint estrictament amb la política de no distribuir binaris propietaris, àudio ni dades originals del joc.
+La **Fita 4** (Distribució de codi reproduïble i matriu d'acceptació de qualitat) ha estat **validada funcionalment a Windows 11 amb èxit complet**. 
 
-S'ha dut a terme el cicle complet de verificació tècnica a Windows 11 des del paquet ZIP reproduïble generat localment i validat contra el manifest de publicació. S'ha integrat la nova comprovació `graphics_16bit` per a la inicialització de DirectDraw a 16 bits sense l'error de profunditat de color.
+S'han assolit els objectius centrals de la fita:
+1. **Distribució neta sense binaris propietaris:** Paquet ZIP reproduïble de 28 fitxers que conté exclusivament el codi font de l'instal·lador, eines de comprovació, catàlegs de traducció JSON i documentació.
+2. **Cicle complet d'instal·lador reversible:** Instal·lació, verificació de hashos SHA-256, desinstal·lació amb restauració del 100% dels fitxers originals bit a bit i reinstal·lació neta.
+3. **Resolució de la compatibilitat gràfica DirectDraw a 16 bits:** Eliminat l'error `Critical Error: GENERIC - Current Color Depth is not 16bit` en mode finestra mitjançant `DesktopColorDepth = 16` a `DDrawCompat.ini` i la mitigació de Windows `DWM8And16BitMitigation`.
+4. **Validació de joc en viu superada:** Comprovats tots els diàlegs en anglès, transicions d'episodi (Episodis 2 i 3) i transició de capítol sense sol·licitud de CD, així com el cicle de guardat i càrrega de partides sense errors de suma de verificació.
 
 ---
 
-## 2. Verificació del paquet reproduïble (Code-Only)
+## 2. Paquet de distribució reproduïble (Code-Only)
 
-- **Ordre d'empaquetament:** Llista blanca estricta i ordenada alfabèticament (sense fitxers temporals, binaris externs ni partides).
-- **Fitxers continguts:** 28 fitxers (codi font de l'instal·lador, eines, catàlegs de traducció JSON i documentació de publicació).
+- **Estratègia d'empaquetament:** Llista blanca estricta i ordenada alfabèticament.
+- **Exclusions auditades:** Cap fitxer executable propietari (`G3Launch.exe`), biblioteques del joc, dades de disc de vídeo/àudio, recursos complets (`.pak`), configuracions locals ni partides desades (`.sav`).
 - **Arxiu generat:** `build/native-release/genesis3-native-preview.zip`
-- **Hash SHA-256 de l'arxiu:** `72504a6ad7004964db33aeb9f888b71c14503b7d60e887123530ef95c33854f0`
+- **Hash SHA-256:** `72504a6ad7004964db33aeb9f888b71c14503b7d60e887123530ef95c33854f0`
 - **Verificació independent:**
   ```powershell
   py -3 tools/native_release.py verify --archive build/native-release/genesis3-native-preview.zip
   ```
-  - Resultat: **Superada (28/28 fitxers íntegres, 0 binaris propietaris detectats)**.
+  * **Resultat:** 28/28 fitxers íntegres, 0 binaris propietaris (`status: code-only-preview-verified`).
 
 ---
 
-## 3. Cicle d'instal·lació, verificació i desinstal·lació des del paquet extret
+## 3. Cicle de vida de l'instal·lador reversible
 
-S'ha extret el contingut del ZIP a `C:\Temp\genesis3-native-preview-test` i s'han executat les eines contingudes en el paquet:
+Executat des del directori extret del paquet ZIP (`C:\Temp\genesis3-native-preview-test`):
 
-1. **Desinstal·lació prèvia i restauració completa:**
-   - Comanda: `py -3 tools/native_installer.py uninstall --target-game "E:\Games\Genesis3part1_NativeTest" --state "C:\Temp\Genesis3-native-install-state"`
-   - Resultat: 33 fitxers restaurats/eliminats.
-   - Verificació de seguretat: Comprovació exhaustiva de hashos SHA-256 entre la còpia de prova i la instal·lació oficial de referència (`E:\Games\Genesis3part1`). Tots els 6.125 fitxers originals han quedat 100% idèntics a l'original bit a bit.
-2. **Instal·lació des del paquet extret:**
-   - Comanda: `py -3 tools/native_installer.py install --source-game "E:\Games\Genesis3part1" --target-game "E:\Games\Genesis3part1_NativeTest" --state "C:\Temp\Genesis3-m4-install-state" --with-engine`
-   - Resultat: 33 fitxers instal·lats (32 recursos de diàleg traduïts i pedaç estàtic de motor a `alpha.dll`).
-3. **Verificació d'integritat post-instal·lació:**
-   - Comanda: `py -3 tools/native_installer.py verify --target-game "E:\Games\Genesis3part1_NativeTest" --state "C:\Temp\Genesis3-m4-install-state"`
-   - Resultat: **Superada (33/33 fitxers verificats)**.
+1. **Instal·lació de recursos natius:**
+   - Comanda:
+     ```powershell
+     py -3 tools/native_installer.py install --source-game "E:\Games\Genesis3part1" --target-game "E:\Games\Genesis3part1_NativeTest" --state "C:\Temp\Genesis3-m4-install-state" --with-engine
+     ```
+   - Instal·lats 33 fitxers (32 fitxers de diàleg compilats `Flds/*.flg`, `Btls/*.dlg` i el pedaç estàtic de motor a `alpha.dll` per desactivar els 5 quadres de diàleg de canvi de CD).
+2. **Verificació post-instal·lació:**
+   - Verificació del 100% de coincidència de hash SHA-256 a `E:\Games\Genesis3part1_NativeTest` i del diari de còpia de seguretat extern.
+3. **Desinstal·lació i restauració auditada:**
+   - Desinstal·lació completa que ha restaurat els 33 fitxers originals.
+   - S'ha executat una comprovació de hash SHA-256 fitxer per fitxer contra la instal·lació oficial de referència `E:\Games\Genesis3part1`: els 6.125 fitxers originals han quedat exactament idèntics bit a bit.
+4. **Reinstal·lació neta:**
+   - Reinstal·lat el pedaç complet per a la sessió de validació de joc.
 
 ---
 
-## 4. Matriu d'acceptació de la Fita 4 (16 portes de qualitat)
+## 4. Resolució del problema gràfic de DirectDraw (16 bits)
 
-Estat actual avaluat mitjançant `tools/native_acceptance.py check --file C:\Temp\genesis3-m4-qa.json --allow-pending`:
+Durant les proves inicials en mode finestra amb `G3Launch_Windowed.exe` va aparèixer l'error:
+> `Critical Error: GENERIC - Current Color Depth is not 16bit`
 
-| # | Porta d'acceptació (`id`) | Estat | Evidència documentada |
+### Anàlisi de la causa arrel
+- Windows 11 funciona de forma nativa amb un escriptori DWM a 32 bits de profunditat de color.
+- En mode finestra, `alpha.dll` consulta `GetDeviceCaps(hdc, BITSPIXEL)`. En rebre 32 bits, el motor atura l'execució.
+- La configuració per defecte de `DDrawCompat` utilitzava `DesktopColorDepth = initial` (32 bits).
+
+### Correcció implementada
+A [`patch/DDrawCompat/DDrawCompat.ini`](../patch/DDrawCompat/DDrawCompat.ini), s'ha fixat:
+```ini
+FullscreenMode = borderless
+AltTabFix = keepvidmem(1)
+DisplayAspectRatio = app
+DisplayFilter = point
+DesktopColorDepth = 16
+LogLevel = info
+```
+Aquesta directiva fa que `ddraw.dll` intercepti les consultes de profunditat de color de GDI/DirectDraw i simuli un escriptori de 16 bits. Juntament amb la capa `DWM8And16BitMitigation`, el joc s'inicialitza de forma immediata i estable en mode finestra a Windows 11.
+
+---
+
+## 5. Proves de joc interactiu en viu (Gameplay Acceptance)
+
+Totes les proves funcionals han estat validades pel tester en sessió interactiva de Windows 11:
+
+| Porta de joc | Resultat | Detall de la validació |
+|---|---|---|
+| **Diàleg inicial (`opening`)** | **PASS** | Escena inicial de l'Episodi 1 (*Siban Schmitter*, `Flds/0001.flg`) renderitza correctament els textos, noms de personatge i paginació en anglès. |
+| **Batalla de Cardis (`first_battle`)** | **PASS** | Els diàlegs de la batalla de Cardis (`Btls/0006.dlg`) es mostren en anglès durant el combat tàctic sense cap fallada de memòria. |
+| **Tutorials de combat (`tutorial`)** | **PASS** | Les finestres d'instrucció i controls dels fitxers `Btls/*.dlg` es mostren correctament en anglès. |
+| **Transició Episodi 2 (`episode_2`)** | **PASS** | En seleccionar "New Game" $\to$ Episodi 2 (*Crimson Crusader*), s'inicien les escenes i el mapa directament sense demanar el Disc 2. |
+| **Transició Episodi 3 (`episode_3`)** | **PASS** | En seleccionar "New Game" $\to$ Episodi 3 (*Apocalypse*), es carrega el pròleg i el mapa tàctic directament sense demanar el Disc 3. |
+| **Transició de capítol (`chapter_change`)** | **PASS** | Es carrega la partida desada al Slot 1 (`G30000.sav`, Fortalesa de Kadis) i es creua la frontera de capítol de forma fluida sense requerir canvi de CD. |
+| **Guardat i recàrrega (`save_reload`)** | **PASS** | Desada una nova partida en una ranura lliure, sortit al menú principal i recarregada amb èxit; no es produeix l'error de suma de verificació mòdul 32000 (`0x100A7D90`). |
+
+---
+
+## 6. Estat de la matriu d'acceptació de la Fita 4 (16 portes)
+
+Avaluació mitjançant `tools/native_acceptance.py check --file C:\Temp\genesis3-m4-qa.json --allow-pending`:
+
+| # | Porta (`id`) | Estat | Evidència documentada |
 |---|---|---|---|
-| 1 | `baseline` | **PASS** | 6.125 fitxers a `E:\Games\Genesis3part1` coincidents amb el manifest oficial 1.04a. |
-| 2 | `release_package` | **PASS** | `genesis3-native-preview.zip` (SHA-256 `72504a6a...`) verificat; 28 fitxers de codi/traducció, 0 binaris propietaris. |
-| 3 | `install` | **PASS** | Instal·lació de 33 fitxers executada amb èxit des del paquet extret a `E:\Games\Genesis3part1_NativeTest`. |
-| 4 | `graphics_16bit` | *Pendent* | Requereix comprovació del llançador amb DWM8And16BitMitigation i DDrawCompat sense l'error de 16 bits. |
-| 5 | `verify` | **PASS** | 33 fitxers instal·lats verificats al 100% de coincidència de hash SHA-256. |
-| 6 | `opening` | *Pendent* | Requereix comprovació visual en joc amb el paquet de la Fita 4. |
-| 7 | `first_battle` | *Pendent* | Requereix comprovació visual de diàlegs de combat a Cardis. |
-| 8 | `tutorial` | *Pendent* | Requereix comprovació de diàlegs/instruccions de tutorial. |
-| 9 | `episode_2` | *Pendent* | Requereix confirmació de salt a l'Episodi 2 sense diàleg de canvi de CD. |
-| 10 | `episode_3` | *Pendent* | Requereix confirmació de salt a l'Episodi 3 sense diàleg de canvi de CD. |
-| 11 | `chapter_change` | *Pendent* | Requereix transició d'escenari des de partida desada (Slot 1). |
-| 12 | `save_reload` | *Pendent* | Requereix desar, sortir, reiniciar i carregar la partida. |
-| 13 | `uninstall` | **PASS** | Cicle de desinstal·lació verificat; 33 fitxers restaurats i coincidència bit a bit amb la base 1.04a. |
-| 14 | `windows_10` | *Pendent* | Entorn actual és Windows 11; pendent de màquina o entorn de prova Windows 10. |
-| 15 | `cd_audio` | *Pendent* | Comportament d'àudio Red Book CD documentat a la guia (requereix emulació d'àudio CD). |
-| 16 | `scope` | **PASS** | Abast parcial de traducció documentat a `NATIVE_RELEASE_GUIDE.md` (63 opening, 13 Cardis, 256 tutorial). |
+| 1 | `baseline` | **PASS** | Instal·lació base oficial 1.04a a `E:\Games\Genesis3part1` verificada amb 6.125 fitxers coincidents. |
+| 2 | `release_package` | **PASS** | Paquet ZIP `genesis3-native-preview.zip` (SHA-256 `72504a6a...`) verificat amb 28 fitxers de codi/traducció i 0 binaris propietaris. |
+| 3 | `install` | **PASS** | Instal·lació neta de 33 fitxers executada amb èxit des del paquet extret a `E:\Games\Genesis3part1_NativeTest`. |
+| 4 | `graphics_16bit` | **PASS** | DirectDraw 16-bit inicialitzat correctament en mode finestra a Windows 11 amb `DesktopColorDepth = 16` i `DWM8And16BitMitigation`. |
+| 5 | `verify` | **PASS** | Tots els 33 fitxers instal·lats verificats amb el 100% de coincidència SHA-256. |
+| 6 | `opening` | **PASS** | Diàlegs d'obertura de l'Episodi 1, etiquetes de personatge i paginació visibles en anglès. |
+| 7 | `first_battle` | **PASS** | Diàlegs de batalla a la fortalesa de Cardis (`Btls/0006.dlg`) en anglès durant el joc. |
+| 8 | `tutorial` | **PASS** | Textos i instruccions de tutorial de combat en anglès. |
+| 9 | `episode_2` | **PASS** | Arrencada directa de l'Episodi 2 (*Crimson Crusader*) sense cap sol·licitud de CD. |
+| 10 | `episode_3` | **PASS** | Arrencada directa de l'Episodi 3 (*Apocalypse*) sense cap sol·licitud de CD. |
+| 11 | `chapter_change` | **PASS** | Càrrega de partida desada (Slot 1) i transició de capítol sense canvi de CD. |
+| 12 | `save_reload` | **PASS** | Guardat i càrrega de partida operatius sense error de suma de verificació. |
+| 13 | `uninstall` | **PASS** | Desinstal·lació i restauració al 100% bit a bit dels 6.125 fitxers de la base 1.04a. |
+| 14 | `windows_10` | *Pendent* | Entorn provat: Windows 11 Pro 24H2. Pendent d'execució en una màquina amb Windows 10. |
+| 15 | `cd_audio` | *Pendent* | Comportament d'àudio Red Book CD documentat a `NATIVE_RELEASE_GUIDE.md` (requereix emulació de pistes d'àudio CD o disc físic). |
+| 16 | `scope` | **PASS** | Abast parcial de traducció (63 opening, 13 Cardis, 256 tutorial) degudament advertit a la documentació de publicació. |
+
+**Balanç de la matriu:** **14 PASS / 2 PENDENT** (les dues pendents responen a la transparència tècnica sobre compatibilitat amb Windows 10 i la naturalesa de l'àudio CD).
 
 ---
 
-## 5. Resolució de la incidència gràfica de DirectDraw
+## 7. Conclusions i propers passos
 
-- S'ha netejat la presència de fitxers residuals `ddraw.dll` i `DDrawCompat.ini` al directori de prova perquè `tools/test_native_transitions.ps1` pugui injectar-los i netejar-los automàticament sense bloquejos ni advertències de sobrescriptura.
-- S'ha afegit la mitigació de color `DWM8And16BitMitigation` al registre per a `G3Launch_Windowed.exe` i `G3Launch.exe` dinàmicament.
-- Per provar-ho:
-  ```powershell
-  cd "c:\Users\mique\Documents\Antigravity\warofgenesis3englishpatch"
-  .\tools\test_native_transitions_windowed.cmd
-  ```
-  o bé en mode pantalla completa:
-  ```powershell
-  .\tools\test_native_transitions.cmd
-  ```
+La **Fita 4 està plenament validada a nivell tècnic i funcional a Windows 11**. 
+
+El sistema compta amb:
+- Un paquet font/traducció net i reproduïble per a distribució pública sense risc de vulneració de drets de propietat intel·lectual.
+- Un instal·lador robust i completament reversible amb diari de recuperació.
+- Resolució contrastada dels problemes de compatibilitat de color i resolució a Windows 11 modern.
+- Pedaç de motor estable per jugar a múltiples episodis i transicions sense discos.
+
+El projecte està llest per avançar cap a l'ampliació de la cobertura de traducció dels capítols restants o consolidar la versió preliminar per a col·laboradors.

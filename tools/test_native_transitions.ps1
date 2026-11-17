@@ -3,7 +3,8 @@
 
 param(
     [switch]$Windowed,
-    [switch]$UseLocaleEmulator
+    [switch]$UseLocaleEmulator,
+    [switch]$DirectDrawCompat
 )
 
 $ErrorActionPreference = "Stop"
@@ -16,6 +17,22 @@ $sandboxGame = "E:\Games\Genesis3part1_NativeTest"
 
 $exeName = if ($Windowed) { "G3Launch_Windowed.exe" } else { "G3Launch.exe" }
 $exePath = Join-Path $sandboxGame $exeName
+
+# This is a temporary DirectDraw compatibility wrapper; never replace an
+# existing ddraw.dll or silently bundle its binary in the code-only ZIP.
+$ddrawSource = Join-Path $repoDir 'patch\DDrawCompat\ddraw.dll'
+$ddrawIniSource = Join-Path $repoDir 'patch\DDrawCompat\DDrawCompat.ini'
+$ddrawTarget = Join-Path $sandboxGame 'ddraw.dll'
+$ddrawIniTarget = Join-Path $sandboxGame 'DDrawCompat.ini'
+$ddrawCopied = $false
+$ddrawIniCopied = $false
+
+# The native 1.04a engine needs 16-bit DirectDraw compatibility on Windows 11.
+# This HKCU AppCompatFlags value is specific to the executable path.
+$compatKey = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
+$compatPrevious = $null
+$compatHadValue = $false
+$compatChanged = $false
 
 if (-not (Test-Path $stagedData)) {
     Write-Error "Staged disc data directory not found: $stagedData"
@@ -38,6 +55,9 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     }
     if ($UseLocaleEmulator) {
         $arguments += '-UseLocaleEmulator'
+    }
+    if ($DirectDrawCompat) {
+        $arguments += '-DirectDrawCompat'
     }
     Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $arguments
     exit 0
@@ -95,6 +115,22 @@ foreach ($k in $regKeys) {
 }
 
 try {
+    if ($DirectDrawCompat) {
+        if (-not (Test-Path -LiteralPath $ddrawSource -PathType Leaf) -or
+            -not (Test-Path -LiteralPath $ddrawIniSource -PathType Leaf)) {
+            throw 'DDrawCompat files missing. Run from a repository checkout containing patch/DDrawCompat. No game files were changed.'
+        }
+        if ((Test-Path -LiteralPath $ddrawTarget) -or
+            (Test-Path -LiteralPath $ddrawIniTarget)) {
+            throw 'A ddraw.dll or DDrawCompat.ini already exists in the sandbox. Refusing to overwrite it; inspect or back it up manually.'
+        }
+        Copy-Item -LiteralPath $ddrawSource -Destination $ddrawTarget -ErrorAction Stop
+        $ddrawCopied = $true
+        Copy-Item -LiteralPath $ddrawIniSource -Destination $ddrawIniTarget -ErrorAction Stop
+        $ddrawIniCopied = $true
+        Write-Host 'Temporary DDrawCompat wrapper installed in sandbox.' -ForegroundColor Cyan
+    }
+
     # Mount virtual drive to staged data
     & "$env:SystemRoot\System32\subst.exe" $virtualDrive $stagedData
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $virtualDriveRoot "G3CD_0"))) {
@@ -118,6 +154,29 @@ try {
     Write-Host " - Test 2: Select 'Load Game' -> Load Slot 10 (G30009.sav)."
     Write-Host "   Observe if scenario progresses without disc prompts."
 
+    # The wrapper is not enough on every driver: set the same compatibility
+    # mitigation used by successful earlier Windows 11 research tests.
+    if (-not (Test-Path -LiteralPath $compatKey)) {
+        New-Item -Path $compatKey -Force -ErrorAction Stop | Out-Null
+    }
+    $oldLayer = (Get-ItemProperty -LiteralPath $compatKey -ErrorAction Stop).PSObject.Properties[$exePath]
+    if ($null -ne $oldLayer) {
+        $compatHadValue = $true
+        $compatPrevious = [string]$oldLayer.Value
+    }
+    if ($compatHadValue -and $compatPrevious -match '(?i)(?:^|\s)DWM8And16BitMitigation(?:\s|$)') {
+        Write-Host 'Existing 16-bit DirectDraw compatibility flag detected.' -ForegroundColor Cyan
+    } else {
+        $newLayer = if ($compatHadValue -and $compatPrevious.Trim()) {
+            $compatPrevious.Trim() + ' DWM8And16BitMitigation'
+        } else {
+            '~ DWM8And16BitMitigation'
+        }
+        New-ItemProperty -LiteralPath $compatKey -Name $exePath -PropertyType String -Value $newLayer -Force -ErrorAction Stop | Out-Null
+        $compatChanged = $true
+        Write-Host 'Temporarily enabled DWM8And16BitMitigation for game executable.' -ForegroundColor Cyan
+    }
+
     $lePath = "C:\Users\mique\Downloads\Locale.Emulator.2.5.0.1\LEProc.exe"
     $leProfile = "2285a794-f065-4b7e-a086-20245d7843e1"
     
@@ -134,6 +193,18 @@ try {
 }
 finally {
     Write-Host "`nCleaning up temporary environment..." -ForegroundColor Yellow
+    if ($compatChanged) {
+        try {
+            if ($compatHadValue) {
+                Set-ItemProperty -LiteralPath $compatKey -Name $exePath -Value $compatPrevious -ErrorAction Stop
+            } else {
+                Remove-ItemProperty -LiteralPath $compatKey -Name $exePath -ErrorAction Stop
+            }
+            Write-Host 'Restored previous per-executable DirectDraw compatibility setting.' -ForegroundColor Cyan
+        } catch {
+            Write-Warning "Could not restore compatibility layer for $exePath : $($_.Exception.Message)"
+        }
+    }
     if ($virtualDrive) {
         & "$env:SystemRoot\System32\subst.exe" $virtualDrive /d 2>$null
         Write-Host "Unmounted temporary drive $virtualDrive." -ForegroundColor Cyan
@@ -143,6 +214,15 @@ finally {
             Set-ItemProperty -Path $k -Name "CDRoot" -Value $originalCdRoots[$k] -Type Binary
             Write-Host "Restored original registry CDRoot for $k." -ForegroundColor Cyan
         }
+    }
+    if ($ddrawIniCopied) {
+        Remove-Item -LiteralPath $ddrawIniTarget -Force -ErrorAction SilentlyContinue
+    }
+    if ($ddrawCopied) {
+        Remove-Item -LiteralPath $ddrawTarget -Force -ErrorAction SilentlyContinue
+    }
+    if ($ddrawCopied -or $ddrawIniCopied) {
+        Write-Host 'Removed temporary DDrawCompat files from sandbox.' -ForegroundColor Cyan
     }
     Write-Host "Cleanup completed successfully." -ForegroundColor Green
     Write-Host "`nPrem Enter per tancar aquesta finestra..."

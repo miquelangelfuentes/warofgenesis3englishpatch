@@ -98,3 +98,12 @@ Output:
 | **Windows 11 Live Install** | **PASSED (33 files)** | Opening, battle, tutorial, and engine DLL installed cleanly. |
 | **Windows 11 Live Verify** | **PASSED (33/33)** | 100% SHA-256 match for target files and backups. |
 | **Windows 11 Live Uninstall** | **PASSED (33 restored)** | Restored all files to 100% pristine official 1.04a state. |
+
+
+---
+
+## 4. Post-merge status clarification
+
+This acceptance report preserves the **52-test snapshot** recorded during the original Windows 11 local implementation. Following integration with the remote branch, the unified `native-patch` test suite reported **55 passing automated tests**; the GitHub Actions checkpoint run for merge commit `acbf4ba8b3a02152d4b5d34847eb2b535e7c2f7f` also completed successfully.
+
+The reported install → verify → uninstall → reinstall cycle establishes **Windows 11 installer acceptance**. It should not be read as an independent record that every English line was visually inspected or that all transitions were replayed after the final reinstall. The earlier separately documented live Episode 2/3 selection and Kadis Fortress scenario tests remain the evidence for those gameplay paths. Full-game compatibility, CD-DA playback and release packaging are separate work.

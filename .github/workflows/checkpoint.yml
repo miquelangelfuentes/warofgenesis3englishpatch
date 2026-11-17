@@ -25,6 +25,8 @@ jobs:
         run: python tools/build_checkpoint.py
       - name: Audit localization scope without game files
         run: python tools/translation_workflow.py summary > build/checkpoint/translation-workload.json
+      - name: Validate evidence-anchored opening character-voice pilot
+        run: python tools/audit_opening_voice.py --output build/checkpoint/opening-voice-pilot.json
       - name: Build and validate native code-only preview
         env:
           NATIVE_RELEASE_REVISION: ${{ github.sha }}

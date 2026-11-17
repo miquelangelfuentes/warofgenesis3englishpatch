@@ -118,6 +118,20 @@ blocker is addressed.** Editorial glossary decisions may continue
 without asking the project owner to know Korean: we document the best
 source-grounded choice and any unresolved uncertainty.
 
+## ChatGPT Plus / OpenAI agent pilot — no paid jobs running
+
+The [OpenAI/ChatGPT Plus implementation guide](docs/OPENAI_AGENT_PIPELINE.md)
+explains how to prepare three specialist roles using the existing
+subscription for interactive development while keeping API billing
+separate. It includes an **offline, no-network request builder**
+(`tools/openai_agent_pilot.py`) that packages original Korean records
+and control/byte constraints as future OpenAI Batch API tasks. A
+complete request is **not** a running agent or translation.
+
+**The soundtrack's seamless CD-DA switch must still be resolved before
+enabling continuous translation.** No LLM API key, schedule, paid
+request or auto-merge has been activated.
+
 ## Planned: persistent multi-agent translation queue (not activated)
 
 The [multi-agent automation design](docs/AGENT_TRANSLATION_AUTOMATION.md)

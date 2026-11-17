@@ -77,6 +77,20 @@ acceptance gate until audible sound, looping and no-disc transitions pass
 in the real game. The previously accepted 14/16 Windows 11 QA results
 remain valid for their tested revision.
 
+## Active Windows testing and complete translation execution plan
+
+The [prioritized Windows test runbook](docs/WINDOWS_TEST_SESSION_RUNBOOK.md)
+separates safe preflight, 16-bit DirectDraw, existing native gameplay and
+the **priority CD-DA experiment**. Outcomes are never assumed from CI.
+Use the original 1.04a game only as a pristine source, and keep local
+saves and copyrighted audio off GitHub.
+
+The [complete Part 1 translation execution roadmap](docs/TRANSLATION_EXECUTION_ROADMAP.md)
+turns the 10,329 context-specific occurrences into approximately **150–260
+coherent batches of 40–70 occurrences**, with **4–6 specialist handoffs
+per batch** before separate gameplay verification. These are provisional
+planning units, not guaranteed ChatGPT turns or human-review approvals.
+
 ## Milestone 5: translation scale, specialist reviews and character voices
 
 The [realistic translation production plan](docs/TRANSLATION_PRODUCTION_PLAN.md)

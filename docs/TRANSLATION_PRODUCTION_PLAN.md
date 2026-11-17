@@ -93,7 +93,7 @@ A revision is *editorially accepted* only after the source, semantic, voice, con
 
 ## Tooling, safety and first assignments
 
-The new `tools/translation_workflow.py__ supports evidence-anchored scene planning without local game binaries:
+The new `tools/translation_workflow.py` supports evidence-anchored scene planning without local game binaries:
 
 ```bash
 python tools/translation_workflow.py summary

@@ -195,6 +195,8 @@ def check_batch(data: dict, rows: list[dict], inventory: dict[str, dict]) -> dic
                 encoded = english.encode("ascii")
             except UnicodeEncodeError as exc:
                 raise TranslationWorkflowError(f"Non-ASCII English: {key}") from exc
+            if any(value < 32 or value == 127 for value in encoded):
+                raise TranslationWorkflowError(f"Literal control byte in English: {key}")
             if len(encoded) > source["source_byte_budget"]:
                 raise TranslationWorkflowError(f"English exceeds original CP949 byte budget: {key}")
             if TOKEN.findall(english) != source["control_tokens"]:
@@ -237,7 +239,7 @@ def check_batch(data: dict, rows: list[dict], inventory: dict[str, dict]) -> dic
         else:
             pending.append(key)
     return {
-        "status": "human-reviewed-awaits-gameplay" if len(accepted) == len(recorded)
+        "status": "reviewers-asserted-approval-awaits-gameplay" if len(accepted) == len(recorded)
                   else "translation-review-incomplete",
         "member": data["member"],
         "entries": len(recorded),

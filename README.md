@@ -94,6 +94,15 @@ generates per-member review packets with original source hashes,
 record byte limits and independent semantic, voice, terminology,
 technical and final-editor gates. Gameplay status stays separate.
 
+The [first opening voice review](docs/OPENING_VOICE_PILOT_01.md)
+now contains **eight character/meaning revisions**, four examples to
+retain and one terminology hold, anchored to the 1.04a Korean source.
+The [opening candidate file](reference/translation-review/opening_voice_pilot.json)
+and [technical review verifier](tools/audit_opening_voice.py) measure the
+actual fixed-width speaker/dialogue envelope and ensure all original
+control tokens are kept. **Editorial approval and in-game testing
+remain pending**; the active English catalogue is unchanged.
+
 ## Windows 11: 16-bit DirectDraw display compatibility
 
 A recently reported `GENERIC - Current Color Depth is not 16bit` startup

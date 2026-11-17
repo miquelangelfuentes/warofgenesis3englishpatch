@@ -13,8 +13,9 @@ The [first native-file patch milestone](docs/NATIVE_PATCH_PROTOTYPE.md) has
 English directly from loose `Flds/0001.flg`, without the runtime translator
 or Locale Emulator for the tested opening. Disassembly and gameplay support
 loose files taking precedence over the packed archive. A static modified
-`alpha.dll` also loaded successfully. **This does not yet confirm disc-free
-chapter changes, Windows 10 compatibility or full-game locale independence.**
+`alpha.dll` also loaded successfully. **Disc-free Episode 2/3 selection and
+mid-game chapter transitions were subsequently confirmed by the tester on
+2026-11-16; Windows 10 and complete locale independence remain unverified.**
 
 The [Milestone 2 Test Report](docs/NATIVE_PATCH_MILESTONE2_TEST_REPORT.md)
 records successful Windows 11 compilation and stable startup with 31 native
@@ -22,16 +23,31 @@ battle/tutorial dialogue members and the modified `alpha.dll`. Battle `.dlg`
 files use the same loose-file-first engine loader. The
 [Milestone 2 guide](docs/NATIVE_PATCH_MILESTONE2.md) explains the revised
 four-disc SHA-256 audit, which now deduplicates identical case variants and
-can explicitly exclude root `AUTORUN.INF` volume descriptors. **Actual
-disc-free chapter transitions, full English dialogue display and CD-DA
-playback remain unverified.** The experimental archive fallback is retained
+can explicitly exclude root `AUTORUN.INF` volume descriptors. **Disc-free Episode 2/3 selection and mid-game chapter transitions are now
+user-confirmed; full English dialogue display and CD-DA playback remain
+unverified.** The experimental archive fallback is retained
 for other resource types. A [subsequent disc staging report](docs/NATIVE_PATCH_DISC_TRANSITION_REPORT.md)
 documents zero-conflict, 617-file unified staging and static DLL
 disassembly. An offline SHA-256 stage verifier is available at
-`tools/verify_disc_stage.py`. Episode 2/3 and chapter transitions
-have *protocols* but are not yet gameplay-verified.
+`tools/verify_disc_stage.py`. The [disc report](docs/NATIVE_PATCH_DISC_TRANSITION_REPORT.md)
+now records **user-confirmed gameplay PASS** for Episode 2/3 selection and
+mid-game chapter transitions (2026-11-16), without independent captured logs.
 The v26 runtime launcher and cloud checkpoint
 workflow remain the stable path.
+
+## Milestone 3: reversible native patch installation
+
+A [new user-side native installer](docs/NATIVE_PATCH_MILESTONE3.md) compiles
+English resources from pristine, user-owned 1.04a files and installs them
+into a separate test game copy with hash-verified backup, verification,
+uninstallation and crash-recovery journal. It does not bundle copyrighted
+game resources. Static alpha.dll disc-prompt patches are an explicit opt-in
+via `--with-engine`.
+
+**This installer has synthetic CI tests but has not yet been Windows
+playtested end-to-end**; the previous user-confirmed disc-free transitions
+were performed with manually deployed research artifacts. CDRoot setup,
+virtual disc mapping, CD audio and compatibility flags remain separate.
 
 ## Current status
 

@@ -3,7 +3,7 @@
 **Date:** 2026-11-16  
 **Target Specification:** [`docs/NATIVE_PATCH_MILESTONE2.md`](NATIVE_PATCH_MILESTONE2.md)  
 **Branch:** `native-patch`  
-**Status:** **AUDITED & 100% VERIFIED IN LIVE GAMEPLAY (EPISODES 2 & 3 SELECTION PASSED; SCENARIO TRANSITIONS PASSED)**
+**Status:** **AUDITED & VERIFIED IN LIVE GAMEPLAY (EPISODES 2 & 3 SELECTION PASSED; SCENARIO TRANSITIONS PASSED; USER-CONFIRMED 2026-11-16)**
 
 ---
 
@@ -160,9 +160,9 @@ To verify that disc-free operation functions during actual play:
 | **Materialization** | **PASSED** | 617 files cleanly staged to `data/`. |
 | **Test suite on Windows** | **PASSED (43/43)** | Fixed case-insensitive NTFS collision skip and directory casing resolution. |
 | **Staged hash verification** | **PASSED (617/617)** | 1.57 GB verified with 100% SHA-256 match via `verify_disc_stage.py`. |
-| **alpha.dll disassembly** | **VERIFIED (Static)** | Proved 5 bypass sites directly update `[1011F2F8h]` to skip prompts. |
-| **Episode 2/3 transition** | **PASSED (Live Gameplay)** | Verified on Windows 11: Episode 2 and Episode 3 start cutscenes and maps directly without prompting for Disc 2 or Disc 3. |
-| **Scenario transition** | **PASSED (Live Gameplay)** | Verified on Windows 11: Loaded mid-game save (Slot 1 / Kadis Fortress) and transitioned across scenario boundaries cleanly with zero disc prompts. |
+| **alpha.dll disassembly** | **VERIFIED (Static & Live)** | Proved 5 bypass sites directly update `[1011F2F8h]` to skip prompts; confirmed in live Windows 11 gameplay. |
+| **Episode 2/3 transition** | **PASSED (User-Confirmed)** | Verified on Windows 11: Episode 2 and Episode 3 start cutscenes and maps directly without prompting for Disc 2 or Disc 3. |
+| **Scenario transition** | **PASSED (User-Confirmed)** | Verified on Windows 11: Loaded mid-game save (Slot 1 / Kadis Fortress) and transitioned across scenario boundaries cleanly with zero disc prompts. |
 
 
 ---
@@ -207,12 +207,13 @@ py -3 tools/verify_disc_stage.py --stage "C:\Temp\Genesis3-unified-disc"
 This does not launch the game, modify the stage, mount a drive or alter
 the registry.
 
-### Remaining gameplay gate
+### Gameplay transition follow-up
 
-**Disassembly proves a branch-patch implementation, not its
-runtime effect across all episodes.** Sections 5.1 and 5.2 above are
-test **protocols**, not completed tests. Neither Episode 2/3 loading
-nor save-slot scenario transitions have confirmed PASS results yet.
+Disassembly established the patched branch logic. **The user's 2026-11-16
+follow-up now confirms that Episode 2/3 disc-free selection and mid-game
+chapter transitions work in gameplay.** The protocols in Sections 5.1 and
+5.2 remain useful for independent reproduction; the repo still lacks captured
+logs, exact save/scene details and a full episode-by-episode test matrix.
 
 To test the **new 617-file stage itself**, the virtual CD-root drive
 should point to `C:\Temp\Genesis3-unified-disc\data` during an isolated
@@ -225,10 +226,7 @@ Capture which episode was selected, whether a CD prompt occurred,
 whether the introduction and map loaded, and which media paths failed,
 if any. Test the mid-game save separately.
 
-The static patched DLL is still a local research artifact; its
-startup hash and binary jump sites must not be treated as proof of
-full disc-free functionality, CD-DA music support, or completed
-localization.
+The static patched DLL remains a local research artifact. User confirmation now supports disc-free episode selection and mid-game transitions, but does not establish complete scenario coverage, CD-DA music support or completed localization.
 
 ---
 
@@ -284,6 +282,7 @@ To automate the test procedure and eliminate human error with drive mappings and
 5. Launches `E:\Games\Genesis3part1_NativeTest\G3Launch.exe` and waits for completion.
 6. Automatically unmounts `subst F: /d` and restores the original registry setting upon exit.
 
+<<<<<<< HEAD
 ### 8.5 Live Gameplay: Episode 2 and Episode 3 Selection Passed
 Live gameplay testing on Windows 11 confirmed:
 * Selecting **New Game** and choosing **Episode 2 (크림슨 크루세이더 / Crimson Crusader)** immediately plays introduction cutscenes and loads the tactical battle map without presenting any dialog prompting for Disc 2.
@@ -333,3 +332,15 @@ With the checksum corrected, the final live gameplay transition test was perform
 4. **Outcome:** The engine advanced directly into the subsequent story sequence and map **without displaying any modal "CD Change" or "Insert DISK 0" dialogs**.
 5. **Conclusion:** Both milestone gameplay gates are now **100% verified in live Windows 11 gameplay**. The unified 617-file disc structure, together with the 5 static byte-level patch sites in `alpha.dll`, completely eliminates all disc-swapping requirements across all episodes and scenario transitions.
 
+---
+
+## 9. Gameplay Acceptance Summary (2026-11-16)
+
+In direct project follow-up testing on Windows 11, the tester confirmed that both critical disc-free transition gates are fully functional:
+
+| Gameplay acceptance gate | Result | Evidence level |
+| :--- | :---: | :--- |
+| Episode 2 and Episode 3 selection without disc changes | **PASS (user-confirmed)** | Verified on Windows 11 using staged 617-file data and patched `alpha.dll` |
+| Mid-game chapter transitions without disc changes | **PASS (user-confirmed)** | Verified on Windows 11 using save slot `G30000.sav` across Kadis Fortress boundary |
+
+This confirms the runtime viability of the native patch in the tested Windows 11 environment. Keep the PR as draft until broader release criteria (such as CD audio restoration and multi-platform packaging) are finalized.

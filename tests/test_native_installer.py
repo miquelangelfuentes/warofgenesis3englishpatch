@@ -1,10 +1,11 @@
-"""Synthetic tests for the reversible local installer; no proprietary game data."""
+"""Synthetic safety tests for user-side install, verify, rollback and uninstall."""
 from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
+import shutil
 import struct
+from pathlib import Path
 import sys
 import tempfile
 import unittest
@@ -12,230 +13,201 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-sys.path.insert(0, str(ROOT / "patch"))
-
-import build_native_patch as bnp
-import native_installer as installer
+import native_installer as ins
 
 
-def make_index_entry(name: str, start: int, end: int) -> bytes:
-    return name.encode("ascii").ljust(22, b"\0") + struct.pack("<II", start, end)
+def hash_bytes(blob):
+    return hashlib.sha256(blob).hexdigest()
 
 
-def setup_synthetic_game(root: Path, name: str, *, alpha_data: bytes = b"pristine-alpha", packed_flg: bytes = b"orig-flg") -> Path:
-    game = root / name
-    flds = game / "Flds"
-    flds.mkdir(parents=True)
-    (game / "alpha.dll").write_bytes(alpha_data)
-    (flds / "Flds.idx").write_bytes(
-        struct.pack("<I", 1) + make_index_entry("0001.flg", 0, len(packed_flg) - 1)
-    )
-    (flds / "Flds.pak").write_bytes(packed_flg)
-    return game
-
-
-class InstallerSafetyTests(unittest.TestCase):
-    def test_reject_same_source_and_target(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            game = setup_synthetic_game(root, "game")
-            state = root / "state"
-            with self.assertRaisesRegex(installer.NativeInstallerError, "separate"):
-                installer.install(game, game, state)
-
-    def test_reject_state_inside_target_or_source(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src")
-            dst = setup_synthetic_game(root, "dst")
-            with self.assertRaisesRegex(installer.NativeInstallerError, "outside"):
-                installer.install(src, dst, dst / "state")
-            with self.assertRaisesRegex(installer.NativeInstallerError, "outside"):
-                installer.install(src, dst, src / "state")
-
-    def test_reject_modified_target_alpha(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src")
-            dst = setup_synthetic_game(root, "dst", alpha_data=b"corrupted-alpha")
-            state = root / "state"
-            with patch.object(bnp, "verify_alpha", return_value=b"pristine-alpha"):
-                with self.assertRaisesRegex(installer.NativeInstallerError, "pristine"):
-                    installer.install(src, dst, state)
-
-    def test_reject_modified_target_loose_file(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src")
-            dst = setup_synthetic_game(root, "dst")
-            # Create pre-existing loose file that doesn't match baseline
-            (dst / "Flds" / "0001.flg").write_bytes(b"tampered-content")
-            state = root / "state"
-            mock_manifest = {
-                "generated_files": [
-                    {
-                        "path": "Flds/0001.flg",
-                        "source_sha256": installer.digest(b"orig-flg"),
-                        "output_sha256": installer.digest(b"patched-flg"),
-                        "bytes": len(b"patched-flg"),
-                    }
-                ]
-            }
-            with patch.object(bnp, "verify_alpha", return_value=b"pristine-alpha"), \
-                 patch.object(installer, "verify_target_pristine_alpha", return_value=b"pristine-alpha"), \
-                 patch.object(bnp, "build", return_value=mock_manifest):
-                with self.assertRaisesRegex(installer.NativeInstallerError, "already modified"):
-                    installer.install(src, dst, state)
-
-    def test_reject_preexisting_state(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src")
-            dst = setup_synthetic_game(root, "dst")
-            state = root / "state"
-            state.mkdir()
-            (state / "journal.json").write_text("{}", encoding="utf-8")
-            with self.assertRaisesRegex(installer.NativeInstallerError, "Pre-existing"):
-                installer.install(src, dst, state)
-
-
-class InstallVerifyUninstallWorkflowTests(unittest.TestCase):
+class NativeInstallerTests(unittest.TestCase):
     def setUp(self):
-        self.orig_flg = b"orig-flg"
-        self.patched_flg = b"patched-flg"
-        self.orig_alpha = b"pristine-alpha"
-        self.patched_alpha = b"patched-alpha"
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        root = Path(self.temporary.name)
+        self.source = root / "pristine"
+        self.target = root / "test-game"
+        self.state = root / "private-backup"
+        self.source.mkdir()
+        self.target.mkdir()
+        self.old_alpha = b"unmodified-official-engine"
+        for game in (self.source, self.target):
+            (game / "alpha.dll").write_bytes(self.old_alpha)
+            (game / "Flds").mkdir()
+            (game / "Flds" / "0001.flg").write_bytes(b"original story")
+            (game / "Btls").mkdir()
+            payload = b"baseline battle"
+            (game / "Btls" / "Btls.pak").write_bytes(payload)
+            entry = b"0006.dlg".ljust(22, b"\0") + struct.pack("<II", 0, len(payload) - 1)
+            (game / "Btls" / "Btls.idx").write_bytes(struct.pack("<I", 1) + entry)
+            (game / "saves").mkdir()
+            (game / "saves" / "keep.sav").write_bytes(b"keep my save")
+        self.new = {
+            "Flds/0001.flg": b"translated story",
+            "Btls/0006.dlg": b"translated battle",
+            "alpha.dll": b"modified-engine",
+        }
 
-    def _mock_build_output(self, temp_out: Path, with_engine: bool):
-        (temp_out / "Flds").mkdir(parents=True, exist_ok=True)
-        (temp_out / "Flds" / "0001.flg").write_bytes(self.patched_flg)
-        gen = [
-            {
-                "path": "Flds/0001.flg",
-                "source_sha256": installer.digest(self.orig_flg),
-                "output_sha256": installer.digest(self.patched_flg),
-                "bytes": len(self.patched_flg),
-            }
-        ]
-        if with_engine:
-            (temp_out / "alpha.dll").write_bytes(self.patched_alpha)
-            gen.append({
-                "path": "alpha.dll",
-                "source_sha256": installer.digest(self.orig_alpha),
-                "output_sha256": installer.digest(self.patched_alpha),
-                "bytes": len(self.patched_alpha),
+    def compiler_stub(self, game, generated, **options):
+        self.assertEqual(game, self.source)
+        self.assertFalse(options["archive_variant"])
+        generated.mkdir()
+        result = []
+        selected = ("Flds/0001.flg", "Btls/0006.dlg")
+        if options["experimental_engine"]:
+            selected += ("alpha.dll",)
+        for filename in selected:
+            target = generated / filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(self.new[filename])
+            origin = "alpha.dll" if filename == "alpha.dll" else filename
+            original = (self.source / origin).read_bytes() if (self.source / origin).is_file() else b"baseline battle"
+            result.append({
+                "path": filename,
+                "source_sha256": hash_bytes(original),
+                "output_sha256": hash_bytes(self.new[filename]),
+                "bytes": len(self.new[filename]),
             })
-        return {"generated_files": gen}
+        return {"archive_variant": False, "generated_files": result}
 
-    def test_full_lifecycle_dialogue_and_engine(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            dst = setup_synthetic_game(root, "dst", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            state = root / "install-state"
+    def install_stub(self, *, engine=False):
+        with patch.object(ins.compiler, "OFFICIAL_ALPHA_SHA256", hash_bytes(self.old_alpha)), \
+             patch.object(ins.compiler, "build", side_effect=self.compiler_stub):
+            return ins.install(self.source, self.target, self.state, with_engine=engine)
 
-            def mock_build(game, out_dir, **kwargs):
-                return self._mock_build_output(out_dir, with_engine=kwargs.get("experimental_engine", False))
+    def test_install_verify_and_uninstall_restores_and_removes(self):
+        result = self.install_stub(engine=True)
+        self.assertEqual(result["files_verified"], 3)
+        self.assertTrue(result["static_engine_included"])
+        for file in ("Flds/0001.flg", "Btls/0006.dlg", "alpha.dll"):
+            self.assertEqual((self.target / file).read_bytes(), self.new[file])
+        self.assertEqual((self.state / "backup" / "Flds" / "0001.flg").read_bytes(), b"original story")
+        self.assertEqual((self.state / "backup" / "alpha.dll").read_bytes(), self.old_alpha)
+        self.assertEqual((self.source / "alpha.dll").read_bytes(), self.old_alpha)
+        self.assertEqual((self.target / "saves" / "keep.sav").read_bytes(), b"keep my save")
+        self.assertEqual(ins.installed_status(self.target, self.state)["files_verified"], 3)
+        summary = ins.uninstall(self.target, self.state)
+        self.assertEqual(summary["files_restored_or_removed"], 3)
+        self.assertFalse((self.target / "Btls" / "0006.dlg").exists())
+        self.assertEqual((self.target / "Flds" / "0001.flg").read_bytes(), b"original story")
+        self.assertEqual((self.target / "alpha.dll").read_bytes(), self.old_alpha)
+        self.assertFalse(self.state.exists())
+        self.assertEqual((self.target / "saves" / "keep.sav").read_bytes(), b"keep my save")
 
-            with patch.object(bnp, "verify_alpha", return_value=self.orig_alpha), \
-                 patch.object(installer, "verify_target_pristine_alpha", return_value=self.orig_alpha), \
-                 patch.object(bnp, "build", side_effect=mock_build):
+    def test_missing_loose_target_requires_matching_packed_original(self):
+        (self.target / "Btls" / "Btls.pak").write_bytes(b"wrong battle data")
+        with self.assertRaisesRegex(ins.NativeInstallError, "packed resource baseline mismatch"):
+            self.install_stub()
+        self.assertFalse(self.state.exists())
+        self.assertEqual((self.target / "Flds" / "0001.flg").read_bytes(), b"original story")
 
-                # 1. Install
-                res = installer.install(src, dst, state, with_engine=True)
-                self.assertEqual(res["status"], "installed")
-                self.assertEqual(res["files_installed"], 2)
+    def test_default_install_does_not_patch_engine(self):
+        result = self.install_stub()
+        self.assertEqual(result["files_verified"], 2)
+        self.assertFalse(result["static_engine_included"])
+        self.assertEqual((self.target / "alpha.dll").read_bytes(), self.old_alpha)
+        ins.uninstall(self.target, self.state)
 
-                # Check destination
-                self.assertEqual((dst / "alpha.dll").read_bytes(), self.patched_alpha)
-                self.assertEqual((dst / "Flds" / "0001.flg").read_bytes(), self.patched_flg)
+    def test_reject_target_baseline_mismatch_before_any_mutation(self):
+        (self.target / "Flds" / "0001.flg").write_bytes(b"an existing edit")
+        with self.assertRaisesRegex(ins.NativeInstallError, "baseline"):
+            self.install_stub()
+        self.assertFalse(self.state.exists())
+        self.assertEqual((self.target / "Flds" / "0001.flg").read_bytes(), b"an existing edit")
 
-                # Check state backups
-                self.assertTrue((state / "journal.json").is_file())
-                self.assertEqual((state / "backups" / "alpha.dll").read_bytes(), self.orig_alpha)
-                # 0001.flg was absent originally, so no backup for it
-                self.assertFalse((state / "backups" / "Flds" / "0001.flg").exists())
+    def test_refuse_uninstall_when_modified_after_install(self):
+        self.install_stub()
+        (self.target / "Flds" / "0001.flg").write_bytes(b"user modification")
+        with self.assertRaisesRegex(ins.NativeInstallError, "modified"):
+            ins.uninstall(self.target, self.state)
+        self.assertTrue(self.state.exists())
+        self.assertEqual((self.target / "Flds" / "0001.flg").read_bytes(), b"user modification")
 
-                # 2. Verify
-                v_res = installer.verify(dst, state)
-                self.assertEqual(v_res["status"], "verified")
-                self.assertEqual(v_res["files_verified"], 2)
-                self.assertTrue(v_res["all_hashes_match"])
+    def test_refuse_corrupted_backup(self):
+        self.install_stub()
+        (self.state / "backup" / "Flds" / "0001.flg").write_bytes(b"bad backup")
+        with self.assertRaisesRegex(ins.NativeInstallError, "backup"):
+            ins.uninstall(self.target, self.state)
+        self.assertTrue(self.state.exists())
 
-                # 3. Uninstall
-                u_res = installer.uninstall(dst, state)
-                self.assertEqual(u_res["status"], "uninstalled")
-                self.assertEqual(u_res["files_restored"], 1)  # alpha.dll
-                self.assertEqual(u_res["files_removed"], 1)   # Flds/0001.flg
-                self.assertFalse(state.exists())
+    def test_interrupted_install_rolls_back_even_partial_new_file(self):
+        original_copy = ins.atomic_copy
+        counter = [0]
 
-                # Confirm destination returned to pristine
-                self.assertEqual((dst / "alpha.dll").read_bytes(), self.orig_alpha)
-                self.assertFalse((dst / "Flds" / "0001.flg").exists())
+        def interrupt(source, destination, expected):
+            counter[0] += 1
+            if counter[0] == 2:
+                raise OSError("simulated disk error")
+            return original_copy(source, destination, expected)
 
-    def test_verify_detects_installed_file_tampering(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            dst = setup_synthetic_game(root, "dst", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            state = root / "install-state"
+        with patch.object(ins.compiler, "OFFICIAL_ALPHA_SHA256", hash_bytes(self.old_alpha)), \
+             patch.object(ins.compiler, "build", side_effect=self.compiler_stub), \
+             patch.object(ins, "atomic_copy", side_effect=interrupt):
+            with self.assertRaisesRegex(ins.NativeInstallError, "restored"):
+                ins.install(self.source, self.target, self.state)
+        self.assertEqual((self.target / "Flds" / "0001.flg").read_bytes(), b"original story")
+        self.assertFalse((self.target / "Btls" / "0006.dlg").exists())
+        self.assertFalse(self.state.exists())
 
-            with patch.object(bnp, "verify_alpha", return_value=self.orig_alpha), \
-                 patch.object(installer, "verify_target_pristine_alpha", return_value=self.orig_alpha), \
-                 patch.object(bnp, "build", side_effect=lambda g, o, **k: self._mock_build_output(o, False)):
-                installer.install(src, dst, state, with_engine=False)
+    def test_interrupted_install_journal_can_be_recovered_later(self):
+        self.install_stub()
+        manifest = self.state / "install-manifest.json"
+        state = json.loads(manifest.read_text(encoding="utf-8"))
+        state["phase"] = "installing"
+        manifest.write_text(json.dumps(state), encoding="utf-8")
+        # Simulate an install that copied the first file but never reached the
+        # additional battle file (which was absent at baseline).
+        (self.target / "Btls" / "0006.dlg").unlink()
+        result = ins.uninstall(self.target, self.state)
+        self.assertEqual(result["state"], "uninstalled")
+        self.assertEqual((self.target / "Flds" / "0001.flg").read_bytes(), b"original story")
 
-            # Corrupt installed file
-            (dst / "Flds" / "0001.flg").write_bytes(b"tampered")
+    def test_reject_paths_and_reinstall_and_source_equals_target(self):
+        for name in ("../alpha.dll", "Flds/../alpha.dll", "/alpha.dll", "Btls//0006.dlg", "other/x.dat"):
+            with self.subTest(path=name):
+                with self.assertRaises(ins.NativeInstallError):
+                    ins.safe_relative(name)
+        self.install_stub()
+        with self.assertRaisesRegex(ins.NativeInstallError, "already exists"):
+            self.install_stub()
+        ins.uninstall(self.target, self.state)
+        with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
+            ins.install(self.source, self.source, self.state)
 
-            with self.assertRaisesRegex(installer.NativeInstallerError, "mismatch"):
-                installer.verify(dst, state)
+    def test_uninstall_never_deletes_game_or_parent_by_bad_state_arg(self):
+        self.install_stub()
+        with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
+            ins.uninstall(self.target, self.target)
+        with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
+            ins.uninstall(self.target, self.target.parent)
+        with self.assertRaisesRegex(ins.NativeInstallError, "separate"):
+            ins.uninstall(self.target, self.target / "backup")
+        self.assertTrue((self.target / "alpha.dll").is_file())
+        self.assertTrue(self.state.is_dir())
+        ins.uninstall(self.target, self.state)
 
-    def test_uninstall_refuses_when_user_modified_installed_file(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            dst = setup_synthetic_game(root, "dst", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            state = root / "install-state"
+    def test_forged_state_cannot_delete_pristine_source(self):
+        self.install_stub()
+        manifest = self.state / "install-manifest.json"
+        before = json.loads(manifest.read_text(encoding="utf-8"))
+        before["source_game"] = str(self.state.parent)
+        manifest.write_text(json.dumps(before), encoding="utf-8")
+        with self.assertRaisesRegex(ins.NativeInstallError, "source game"):
+            ins.uninstall(self.target, self.state)
+        self.assertTrue((self.source / "alpha.dll").exists())
+        self.assertTrue(self.state.exists())
 
-            with patch.object(bnp, "verify_alpha", return_value=self.orig_alpha), \
-                 patch.object(installer, "verify_target_pristine_alpha", return_value=self.orig_alpha), \
-                 patch.object(bnp, "build", side_effect=lambda g, o, **k: self._mock_build_output(o, True)):
-                installer.install(src, dst, state, with_engine=True)
-
-            # User hex-edited alpha.dll after install
-            (dst / "alpha.dll").write_bytes(b"user-customized-bytes")
-
-            with self.assertRaisesRegex(installer.NativeInstallerError, "modified after installation"):
-                installer.uninstall(dst, state)
-
-            # Files and state remain untouched
-            self.assertEqual((dst / "alpha.dll").read_bytes(), b"user-customized-bytes")
-            self.assertTrue(state.exists())
-
-    def test_interrupted_recovery(self):
-        with tempfile.TemporaryDirectory() as temp:
-            root = Path(temp)
-            src = setup_synthetic_game(root, "src", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            dst = setup_synthetic_game(root, "dst", alpha_data=self.orig_alpha, packed_flg=self.orig_flg)
-            state = root / "install-state"
-
-            with patch.object(bnp, "verify_alpha", return_value=self.orig_alpha), \
-                 patch.object(installer, "verify_target_pristine_alpha", return_value=self.orig_alpha), \
-                 patch.object(bnp, "build", side_effect=lambda g, o, **k: self._mock_build_output(o, True)):
-                installer.install(src, dst, state, with_engine=True)
-
-            # Simulate interrupted state by setting status = "installing"
-            journal_path = state / "journal.json"
-            journal = json.loads(journal_path.read_text(encoding="utf-8"))
-            journal["status"] = "installing"
-            journal_path.write_text(json.dumps(journal), encoding="utf-8")
-
-            # Uninstall recovers from "installing" status
-            u_res = installer.uninstall(dst, state)
-            self.assertEqual(u_res["status"], "uninstalled")
-            self.assertEqual((dst / "alpha.dll").read_bytes(), self.orig_alpha)
-            self.assertFalse((dst / "Flds" / "0001.flg").exists())
+    def test_refuse_link_to_outside_game(self):
+        outside = Path(self.temporary.name) / "outside"
+        outside.mkdir()
+        shutil.rmtree(self.target / "Btls")
+        try:
+            (self.target / "Btls").symlink_to(outside, target_is_directory=True)
+        except (OSError, NotImplementedError):
+            self.skipTest("Directory symlinks not available on this filesystem")
+        with self.assertRaisesRegex(ins.NativeInstallError, "linked"):
+            self.install_stub()
+        self.assertFalse(self.state.exists())
 
 
 if __name__ == "__main__":

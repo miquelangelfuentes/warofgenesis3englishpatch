@@ -2,7 +2,8 @@
 
 Status: **Milestone 2 compilation, Windows 11 startup, and disc-free chapter transitions passed**, as recorded in the
 [Milestone 2 Test Report](NATIVE_PATCH_MILESTONE2_TEST_REPORT.md) and [Disc Transition Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md).
-Live gameplay validation on Windows 11 confirmed that Episode 2/3 selection and mid-game scenario transitions execute seamlessly without modal CD prompts using the unified 617-file staged data. CD audio and full-game locale independence remain future work.
+The report covers all 31 loose battle/tutorial dialogue members and a modified `alpha.dll`.
+Direct tester confirmation (2026-11-16) establishes successful Episode 2/3 disc-free selection and mid-game chapter transitions using the unified 617-file staged data. Correct display of every translated line, CD audio, and full-game locale independence remain future work.
 The working v26 runtime patch remains unchanged on `main`.
 
 ## Native battle and tutorial dialogue
@@ -36,9 +37,9 @@ do not prove that all these resources compile from a real installation.
 
 The optional `--experimental-engine` DLL compiled and **loaded successfully**
 in the reported Windows 11 sandbox. The report also analyzes five logical-disc
-branches. This is evidence for static patch viability at startup, **not** a
-completed test of actual disc-free chapter changes. Always preserve the
-unmodified DLL for rollback.
+branches. **Episode 2/3 disc-free selection and mid-game chapter transitions
+have since been user-confirmed (2026-11-16).** Keep the unmodified DLL for
+rollback; further Windows and full-game coverage remain necessary.
 
 ## Disc collision audit and local-content preparation
 
@@ -115,7 +116,7 @@ a safe data-preparation experiment.
    cave battle and tutorial scenarios, with controls, scene changes and
    save/reload, without the Python runtime translator.
 4. **Disc audit and materialization completed:** The 4-disc audit with `--exclude-autorun` confirmed 0 conflicts across 896 files (145 case variations deduplicated by SHA-256) and successfully staged 617 files to `data/`. See the [Disc Staging & Chapter Transition Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md).
-5. The static DLL **loaded**, its five bypasses were **disassembled**, and the gameplay transition protocol is ready. Confirm actual disc-free chapter transitions and the necessary CD-root configuration using the protocol in [Section 5 of the Disc Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md).
+5. The static DLL **loaded**, its five bypasses were **disassembled**, and the tester subsequently **confirmed disc-free Episode 2/3 and mid-game chapter transitions**. The [Disc Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md) records the distinction between user confirmation and reproducible gameplay logs.
 6. Test CP949/Locale Emulator removal separately on Windows 11 and Windows 10;
    some original game code may still require Korean code-page behavior.
 7. Document audio separately: copying a disc's files will not include CD-DA
@@ -191,8 +192,8 @@ after recording the previous setting, and restore the mapping and
 registry entry afterward. Do not test through the older
 `G3Part1LocalCD` folder if the goal is to verify the new stage.
 
-**Episode 2/3 selection and mid-game scenario transitions remain
-untested outcomes**, despite completed disassembly of the five
-prompt-bypass sites. Record both outcomes separately, including
-whether the selected cutscene and map loaded successfully, rather
-than marking no-disc operation complete on the basis of code analysis.
+**Episode 2/3 selection and mid-game scenario transitions are now
+user-confirmed PASS outcomes (2026-11-16).** Unlike the earlier disassembly-only
+evidence, this reports successful gameplay behavior. Exact logs, broader
+scenario coverage and independent regression reproduction are still missing;
+see Section 9 of the [Disc Report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md).

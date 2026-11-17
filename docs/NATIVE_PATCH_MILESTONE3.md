@@ -1,6 +1,6 @@
 # Native patch milestone 3: local install, verify and uninstall
 
-Status: **passed; Windows 11 acceptance and automated test suite (52/52) verified**, as recorded in the
+Status: **passed; Windows 11 acceptance and automated test suite (55/55) verified**, as recorded in the
 [Milestone 3 Test Report](NATIVE_PATCH_MILESTONE3_TEST_REPORT.md).
 
 The first two milestones established native English loading on Windows 11, complete battle/tutorial resource generation, collision-free local disc staging and user-confirmed disc-free Episode 2/3 and mid-game transitions. This third milestone packages the same source compiler into a **reversible local installer**.

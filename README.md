@@ -58,8 +58,10 @@ source-only ZIP containing the installer, translation catalogues, supporting
 Python modules and checksum inventory, **without any copyrighted game
 binaries or generated full resources**. GitHub Actions builds and verifies
 that ZIP and attaches an all-pending [manual gameplay QA checklist](docs/NATIVE_RELEASE_GUIDE.md).
-The bundle is a **preview**, not an approved public release; Windows 10,
-CD music and broader in-game regression checks remain pending.
+The bundle remains a **preview**, not an approved public release. Windows 11
+CD-DA playback has been confirmed with the Disc 1 soundtrack; **Windows 10,
+automatic cross-disc track selection and broader text/playthrough regression**
+remain pending.
 
 ## CD-DA music restoration (priority: experimental)
 
@@ -72,10 +74,12 @@ Direct-WinMM** wrapper and private music files next to the *test game's*
 executable. The code-only distribution includes the tooling and guide,
 **not** the wrapper binary or copyrighted audio.
 
-**In-game music playback is still unverified.** CD-DA stays an open Milestone 4
-acceptance gate until audible sound, looping and no-disc transitions pass
-in the real game. The previously accepted 14/16 Windows 11 QA results
-remain valid for their tested revision.
+**The [Windows 11 tester report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md)
+now records 15/16 gates PASS**: Disc 1 CD-DA playback, looping and effects
+mixing were observed in-game; the four user-owned disc sets yielded **21
+private audio tracks**. The remaining acceptance gate is **Windows 10**.
+Selecting a different soundtrack for each episode still requires a manual
+stage change; automatic switching across discs has **not** been accepted.
 
 ## Active Windows testing and complete translation execution plan
 
@@ -108,6 +112,13 @@ generates per-member review packets with original source hashes,
 record byte limits and independent semantic, voice, terminology,
 technical and final-editor gates. Gameplay status stays separate.
 
+The [provisional terminology glossary](docs/TERMINOLOGY_GLOSSARY_V01.md)
+and [character voice bible](docs/CHARACTER_VOICE_BIBLE_V01.md)
+are now available for independent Korean/lore and English editorial review.
+Competing romanizations (notably the Shivan Scimitar company title,
+Mukafa/Mukapah and Gipayrang/Gifarang) remain **on hold** until primary
+authority is confirmed; no in-game names have been silently changed.
+
 The [first opening voice review](docs/OPENING_VOICE_PILOT_01.md)
 now contains **eight character/meaning revisions**, four examples to
 retain and one terminology hold, anchored to the 1.04a Korean source.
@@ -125,8 +136,9 @@ without its prior DirectDraw compatibility settings. The helper now
 temporarily applies `DWM8And16BitMitigation`; the windowed CMD launcher
 also enables the project's temporary DDrawCompat wrapper. See the
 [display compatibility investigation](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
-**A later Windows 11 Milestone 4 tester report confirms the 16-bit
-display correction**; independent CD audio and Windows 10 tests remain pending.
+**The later Windows 11 Milestone 4 tester report confirms the 16-bit
+display correction and Disc 1 CD-DA playback**; Windows 10 and automatic
+episode-specific soundtrack selection remain pending.
 
 ## Current status
 

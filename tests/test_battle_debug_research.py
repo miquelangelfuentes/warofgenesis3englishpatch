@@ -30,7 +30,7 @@ def fixture_pe() -> bytes:
     def section(i,name,rva,raw,size,flags):
         at=sections+i*40
         data[at:at+8]=name.ljust(8,b"\0")
-        struct.pack_into("<I",data,at+12,size)
+        struct.pack_into("<I",data,at+12,rva)
         struct.pack_into("<I",data,at+16,size)
         struct.pack_into("<I",data,at+20,raw)
         struct.pack_into("<I",data,at+36,flags)

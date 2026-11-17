@@ -44,10 +44,22 @@ uninstallation and crash-recovery journal. It does not bundle copyrighted
 game resources. Static alpha.dll disc-prompt patches are an explicit opt-in
 via `--with-engine`.
 
-**This installer has synthetic CI tests but has not yet been Windows
-playtested end-to-end**; the previous user-confirmed disc-free transitions
-were performed with manually deployed research artifacts. CDRoot setup,
-virtual disc mapping, CD audio and compatibility flags remain separate.
+**The user-reported Windows 11 installer lifecycle passed:** 33 files
+installed and verified, uninstalled with restored baselines, and successfully
+reinstalled. The separately confirmed Episode 2/3 and Kadis Fortress gameplay
+tests used manually deployed artifacts; gameplay from the final installer
+still needs its own recorded acceptance session. CDRoot setup, virtual disc
+mapping, CD audio and compatibility flags remain separate.
+
+## Milestone 4: code-only release preview and QA
+
+The [Milestone 4 plan](docs/NATIVE_PATCH_MILESTONE4.md) adds a reproducible
+source-only ZIP containing the installer, translation catalogues, supporting
+Python modules and checksum inventory, **without any copyrighted game
+binaries or generated full resources**. GitHub Actions builds and verifies
+that ZIP and attaches an all-pending [manual gameplay QA checklist](docs/NATIVE_RELEASE_GUIDE.md).
+The bundle is a **preview**, not an approved public release; Windows 10,
+CD music and broader in-game regression checks remain pending.
 
 ## Current status
 

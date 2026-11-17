@@ -23,11 +23,28 @@ jobs:
           python tools/check_translation.py
       - name: Build checkpoint without game files
         run: python tools/build_checkpoint.py
+      - name: Build and validate native code-only preview
+        env:
+          NATIVE_RELEASE_REVISION: ${{ github.sha }}
+        run: |
+          python tools/native_release.py build --output build/native-release/genesis3-native-preview.zip --revision "$NATIVE_RELEASE_REVISION"
+          python tools/native_release.py verify --archive build/native-release/genesis3-native-preview.zip
+          python tools/native_acceptance.py template --output build/native-release/qa-template.json --revision "$NATIVE_RELEASE_REVISION"
+          python tools/native_acceptance.py check --file build/native-release/qa-template.json --allow-pending
       - name: Publish progress summary
-        run: cat build/checkpoint/progress.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          cat build/checkpoint/progress.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Native code-only preview and an all-pending human acceptance checklist generated." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: checkpoint-${{ github.sha }}
           path: build/checkpoint/*
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: native-preview-${{ github.sha }}
+          path: build/native-release/*
           if-no-files-found: error
           retention-days: 90

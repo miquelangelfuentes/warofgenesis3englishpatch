@@ -1,0 +1,94 @@
+# Native English patch milestone 4 — code-only distribution and complete QA
+
+Status: **preview packaging and automated checks implemented; human gameplay
+acceptance and release approval pending**.
+
+## Purpose
+
+Milestone 1 demonstrated native loose-field English; Milestone 2 compiled
+battle/tutorial text and confirmed targeted disc-free transitions on
+Windows 11; Milestone 3 recorded a user-run Windows 11 install/verify/
+uninstall/reinstall acceptance cycle for 33 files. Milestone 4 makes
+these operations **reproducible without distributing proprietary game
+binaries**, while explicitly tracking the additional manual game tests
+needed before a general release.
+
+### Code-only artifact
+
+Run from an authenticated repository checkout:
+
+```bash
+python tools/native_release.py build --output build/native-release/genesis3-native-preview.zip
+python tools/native_release.py verify --archive build/native-release/genesis3-native-preview.zip
+```
+
+The builder uses a **strict, alphabetically ordered allowlist**, not a
+recursive folder ZIP. It includes the installer and its dependencies,
+translation catalogues, official SHA-256 inventory and the
+[release usage guide](NATIVE_RELEASE_GUIDE.md). It deliberately
+excludes all .dll/.exe assets, local settings, extracted disc data,
+saves, unofficial binaries, developer-specific launch helpers and
+generated resources. **Do not include the runtime patch's DDrawCompat
+DLL** or the original game's media in this package.
+
+The ZIP is reproducible for identical source bytes and the same
+40-hex Git revision: stable archive paths, permissions, ordering,
+compression settings and timestamps. It contains a
+`native-release-manifest.json` with every bundled file's SHA-256,
+size, the source revision and the supported official 1.04a engine
+hash. The verifier checks an exact allowlist, rejects paths that
+escape the archive root, duplicate entries, symlinks or unexpected
+files, and verifies every recorded SHA-256.
+
+The archive's internal hashes establish consistency, **not an
+independent publisher signature or source authenticity**. Compare
+its revision to the authenticated commit. Neither this bundle nor
+GitHub Actions executes the proprietary game.
+
+### Automated CI
+
+On draft PRs, GitHub Actions:
+1. Runs the normal unit and translation validation suites.
+2. Builds and verifies the code-only ZIP using the current commit SHA.
+3. Generates an **all-pending** manual QA matrix and checks its format.
+4. Uploads the preview ZIP and QA template as **private CI artifacts**
+   available to authorized project collaborators. Do not publish a
+   public release before the remaining gates pass.
+
+The stable v26 runtime branch on `main` is unaffected.
+
+### Human acceptance matrix
+
+```powershell
+py -3 tools/native_acceptance.py template --output "C:\Temp\genesis3-m4-qa.json"
+py -3 tools/native_acceptance.py check --file "C:\Temp\genesis3-m4-qa.json"
+```
+
+The matrix requires a manual evidence description before any gate can
+be marked as `pass`. Required checks cover baseline, package
+integrity, install/verify/uninstall, on-screen English opening,
+battle/tutorial dialogue, Episode 2/3 transitions, mid-game scenario
+transition, save/reload, Windows 10, CD audio and transparent disclosure
+of partial English coverage. A passing matrix means only that the
+tester **claims** all gates passed. The command cannot play the game
+or independently assess screenshots.
+
+The supplied Windows 11 reports for Milestones 1–3 are real evidence
+for the previously tested paths. Do **not** transfer those PASS results
+automatically to a new release revision. Run end-to-end tests with the
+exact extracted bundle and record the test environment and revision.
+
+### Remaining release blockers
+
+- [x] Code-only bundle with reproducible timestamps, fixed files and SHA-256 manifest.
+- [x] Offline package verification and rejection of tampered/unexpected entries.
+- [x] CI artifact generation without game files.
+- [x] Machine-readable **all-pending** QA template and fail-closed result evaluator.
+- [ ] Playtest the **extracted release ZIP** on Windows 11, including text rendering and save/reload.
+- [ ] Verify the full install/verify/uninstall/reinstall lifecycle using this exact ZIP revision.
+- [ ] Document Windows 10, CD audio and additional chapters; do not guess an outcome.
+- [ ] Review a fully completed acceptance matrix and approve a release policy.
+- [ ] Decide whether to distribute the current partial-English preview or require wider translation coverage.
+
+**Do not merge this draft branch or mark a public release completed on
+the basis of synthetic tests alone.**

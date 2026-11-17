@@ -23,6 +23,8 @@ jobs:
           python tools/check_translation.py
       - name: Build checkpoint without game files
         run: python tools/build_checkpoint.py
+      - name: Audit localization scope without game files
+        run: python tools/translation_workflow.py summary > build/checkpoint/translation-workload.json
       - name: Build and validate native code-only preview
         env:
           NATIVE_RELEASE_REVISION: ${{ github.sha }}

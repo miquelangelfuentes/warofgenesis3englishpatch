@@ -77,6 +77,23 @@ acceptance gate until audible sound, looping and no-disc transitions pass
 in the real game. The previously accepted 14/16 Windows 11 QA results
 remain valid for their tested revision.
 
+## Milestone 5: translation scale, specialist reviews and character voices
+
+The [realistic translation production plan](docs/TRANSLATION_PRODUCTION_PLAN.md)
+uses the corrected **8,536 distinct text candidates / 10,329 occurrences**,
+not an invented percentage of the complete script. It estimates
+**700–1,370 work-hours** for translation, editorial and technical work
+on the identified Part 1 inventory, with additional contingency for
+uncovered resource types. A [Korean-to-English character voice audit](docs/CHARACTER_VOICE_AUDIT.md)
+identifies where shortened English has lost social register, humor
+or important story information. No new translations have been
+automatically applied.
+
+The offline [translation workflow tool](tools/translation_workflow.py)
+generates per-member review packets with original source hashes,
+record byte limits and independent semantic, voice, terminology,
+technical and final-editor gates. Gameplay status stays separate.
+
 ## Windows 11: 16-bit DirectDraw display compatibility
 
 A recently reported `GENERIC - Current Color Depth is not 16bit` startup
@@ -85,7 +102,8 @@ without its prior DirectDraw compatibility settings. The helper now
 temporarily applies `DWM8And16BitMitigation`; the windowed CMD launcher
 also enables the project's temporary DDrawCompat wrapper. See the
 [display compatibility investigation](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
-**This regression fix still needs user-side Windows gameplay confirmation.**
+**A later Windows 11 Milestone 4 tester report confirms the 16-bit
+display correction**; independent CD audio and Windows 10 tests remain pending.
 
 ## Current status
 

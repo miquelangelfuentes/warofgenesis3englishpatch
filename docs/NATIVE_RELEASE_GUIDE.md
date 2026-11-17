@@ -76,6 +76,12 @@ From the extracted directory:
 py -3 tools/native_acceptance.py template --output "C:\Temp\genesis3-m4-qa.json"
 ```
 
+The `graphics_16bit` gate specifically checks the previously reported
+`GENERIC - Current Color Depth is not 16bit` regression using the supported
+fullscreen and windowed launchers. See the
+[DirectDraw troubleshooting notes](../docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md)
+in the main repository checkout (they are not bundled in this compact ZIP).
+
 Edit the resulting **private** JSON after completing each test, setting
 `status` to `pass`, `fail` or `pending`, and recording a short,
 non-sensitive evidence description. Then evaluate it:

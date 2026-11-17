@@ -12,6 +12,12 @@ $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 if (-not $scriptDir) { $scriptDir = $PSScriptRoot }
 $repoDir = Split-Path -Parent $scriptDir
+if (-not (Test-Path -LiteralPath (Join-Path $repoDir 'patch\DDrawCompat\ddraw.dll') -PathType Leaf)) {
+    $fallbackRepo = "c:\Users\mique\Documents\Antigravity\warofgenesis3englishpatch"
+    if (Test-Path -LiteralPath (Join-Path $fallbackRepo 'patch\DDrawCompat\ddraw.dll') -PathType Leaf) {
+        $repoDir = $fallbackRepo
+    }
+}
 $stagedData = "C:\Temp\Genesis3-unified-disc\data"
 $sandboxGame = "E:\Games\Genesis3part1_NativeTest"
 
@@ -190,6 +196,9 @@ try {
     
     $process.WaitForExit()
     Write-Host "`nGame exited with code $($process.ExitCode)." -ForegroundColor Cyan
+}
+catch {
+    Write-Host "`n[ERROR AL BANC DE PROVES] $($_.Exception.Message)" -ForegroundColor Red
 }
 finally {
     Write-Host "`nCleaning up temporary environment..." -ForegroundColor Yellow

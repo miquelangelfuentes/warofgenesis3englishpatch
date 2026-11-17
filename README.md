@@ -61,6 +61,16 @@ that ZIP and attaches an all-pending [manual gameplay QA checklist](docs/NATIVE_
 The bundle is a **preview**, not an approved public release; Windows 10,
 CD music and broader in-game regression checks remain pending.
 
+## Windows 11: 16-bit DirectDraw display compatibility
+
+A recently reported `GENERIC - Current Color Depth is not 16bit` startup
+error can occur when the native transition helper starts an executable
+without its prior DirectDraw compatibility settings. The helper now
+temporarily applies `DWM8And16BitMitigation`; the windowed CMD launcher
+also enables the project's temporary DDrawCompat wrapper. See the
+[display compatibility investigation](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
+**This regression fix still needs user-side Windows gameplay confirmation.**
+
 ## Current status
 
 The inherited release covers the opening story, first Cardis cave battle, tutorial, interface text, item/job/ability names, attack names, many character names, map labels and early town conversations. Later story and battle dialogue still need translation and playtesting. No reliable overall completion percentage is available.

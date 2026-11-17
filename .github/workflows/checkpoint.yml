@@ -48,3 +48,25 @@ jobs:
           path: build/native-release/*
           if-no-files-found: error
           retention-days: 90
+
+
+  windows-script-syntax:
+    name: Windows native transition helper syntax
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Parse PowerShell helper without launching game
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          $script = Join-Path $env:GITHUB_WORKSPACE 'tools/test_native_transitions.ps1'
+          [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
+          if ($errors.Count -gt 0) {
+            foreach ($problem in $errors) { Write-Error $problem.ToString() }
+            exit 1
+          }
+          Write-Host 'Windows PowerShell syntax validated; no game executed.'

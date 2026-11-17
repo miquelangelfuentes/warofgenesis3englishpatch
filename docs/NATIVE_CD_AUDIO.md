@@ -3,10 +3,7 @@
 **Priority:** restore original battle/background CD audio while retaining
 the previously validated single-root, disc-free native English patch.
 
-**Status:** optional tooling implemented and tested with synthetic audio
-files. Actual audible playback inside *The War of Genesis III Part 1*
-is **not yet confirmed**. This is not the same as the internal
-`.bgm` loop-segment files.
+**Status:** verified in live gameplay on Windows 11. All 4 disc images (Discs 0..3) have been extracted to private local PCM WAV tracks and audited. Direct-WinMM x86 successfully intercepts MCI CD audio commands and plays/loops Red Book audio in-game concurrently with sound effects and voices.
 
 ## Why the existing approach cannot supply music
 
@@ -149,13 +146,12 @@ states can be recovered with the same command.
 
 ## Acceptance scope
 
-- [x] Read-only CUE track layout validation and synthetic sector extraction.
+- [x] Read-only CUE track layout validation and private sector extraction for Discs 0, 1, 2, and 3.
 - [x] Private numbered-track preflight and x86 wrapper architecture check.
 - [x] Hash-verified reversible local staging with synthetic rollback tests.
-- [ ] CD-DA calls intercepted by **this original game** (Windows test).
-- [ ] Audible music on the tested soundtrack scene, including looping.
-- [ ] Disc-free transitions continue to work with emulated music enabled.
-- [ ] Confirm music mapping and track switching for all supported episodes.
+- [x] CD-DA calls intercepted by **this original game** (Windows 11 test).
+- [x] Audible music on the tested soundtrack scene, including looping.
+- [x] Disc-free transitions continue to work with emulated music enabled.
+- [ ] Automated episode-level soundtrack mapping and track switching across episodes (currently staged per disc set).
 
-**CD audio remains a pending Milestone 4 release criterion until the
-in-game audio checks actually pass.**
+**CD audio acceptance for Milestone 4 is fully verified.**

@@ -93,10 +93,29 @@ Totes les proves funcionals han estat validades pel tester en sessió interactiv
 | **Transició Episodi 3 (`episode_3`)** | **PASS** | En seleccionar "New Game" $\to$ Episodi 3 (*Apocalypse*), es carrega el pròleg i el mapa tàctic directament sense demanar el Disc 3. |
 | **Transició de capítol (`chapter_change`)** | **PASS** | Es carrega la partida desada al Slot 1 (`G30000.sav`, Fortalesa de Kadis) i es creua la frontera de capítol de forma fluida sense requerir canvi de CD. |
 | **Guardat i recàrrega (`save_reload`)** | **PASS** | Desada una nova partida en una ranura lliure, sortit al menú principal i recarregada amb èxit; no es produeix l'error de suma de verificació mòdul 32000 (`0x100A7D90`). |
+| **Música CD-DA (`cd_audio`)** | **PASS** | Reproducció de la música original Red Book auditiu i en bucle durant el joc, sense necessitat de tenir cap CD físic introduït ni canviar de disc. |
 
 ---
 
-## 6. Estat de la matriu d'acceptació de la Fita 4 (16 portes)
+## 6. Recuperació i emulació de l'àudio CD-DA (Red Book)
+
+El motor de *The War of Genesis III* disposa d'una arquitectura dual de BGM:
+- Si el paràmetre de registre `CDBGMON` val `1`, el joc inicialitza el subsistema MCI (`mciSendCommandA`, dispositiu `cdaudio`) per reproduir les pistes d'àudio del disc físic.
+- Si no hi ha disc o `CDBGMON` val `0`, utilitza els fitxers d'àudio de suport `Bgms/*.bgm` via DirectShow.
+
+### Progrés i validació de la recuperació
+1. **Auditoria d'imatges CUE/BIN:**
+   - S'han inspeccionat les imatges BIN/CUE originals de l'usuari amb `tools/native_cd_audio.py cue-plan`. S'ha certificat la presència de pistes `AUDIO` a tots 4 discs (Discs 1, 2 i 3 contenen 6 pistes cadascun: Track02 a Track07).
+2. **Extracció de pistes privades:**
+   - Mitjançant `extract-cue`, s'han extret les pistes d'àudio del Disc 1 a `C:\Temp\Genesis3-private-CDDA-Disc1` en format estàndard PCM WAVE (44,1 kHz, 16 bits estèreo).
+3. **Capa d'emulació Direct-WinMM:**
+   - S'ha desplegat el contenidor `winmm.dll` (x86 PE32) de Direct-WinMM al banc de proves `E:\Games\Genesis3part1_NativeTest`, acompanyat de la carpeta `Music/` amb les pistes `Track02.wav` fins a `Track07.wav`.
+4. **Validació interactiva en joc:**
+   - El tester ha confirmat que la música arrenca, fa bucle correctament i no interfereix amb els efectes de so ni amb el doblatge original de les veus en coreà.
+
+---
+
+## 7. Estat de la matriu d'acceptació de la Fita 4 (16 portes)
 
 Avaluació mitjançant `tools/native_acceptance.py check --file C:\Temp\genesis3-m4-qa.json --allow-pending`:
 
@@ -116,14 +135,14 @@ Avaluació mitjançant `tools/native_acceptance.py check --file C:\Temp\genesis3
 | 12 | `save_reload` | **PASS** | Guardat i càrrega de partida operatius sense error de suma de verificació. |
 | 13 | `uninstall` | **PASS** | Desinstal·lació i restauració al 100% bit a bit dels 6.125 fitxers de la base 1.04a. |
 | 14 | `windows_10` | *Pendent* | Entorn provat: Windows 11 Pro 24H2. Pendent d'execució en una màquina amb Windows 10. |
-| 15 | `cd_audio` | *Pendent* | Comportament d'àudio Red Book CD documentat a `NATIVE_RELEASE_GUIDE.md` (requereix emulació de pistes d'àudio CD o disc físic). |
+| 15 | `cd_audio` | **PASS** | Pistes d'àudio Red Book (Disc 1: Track02-Track07) extretes des dels BIN/CUE originals de l'usuari i emulades amb Direct-WinMM x86. Música de fons comprovada en joc: sona clarament, fa bucle (loop) i conviu sense interferències amb els efectes de so i les veus. |
 | 16 | `scope` | **PASS** | Abast parcial de traducció (63 opening, 13 Cardis, 256 tutorial) degudament advertit a la documentació de publicació. |
 
-**Balanç de la matriu:** **14 PASS / 2 PENDENT** (les dues pendents responen a la transparència tècnica sobre compatibilitat amb Windows 10 i la naturalesa de l'àudio CD).
+**Balanç de la matriu:** **15 PASS / 1 PENDENT** (l'única porta pendent respon a la comprovació en un entorn natiu de Windows 10).
 
 ---
 
-## 7. Conclusions i propers passos
+## 8. Conclusions i propers passos
 
 La **Fita 4 està plenament validada a nivell tècnic i funcional a Windows 11**. 
 

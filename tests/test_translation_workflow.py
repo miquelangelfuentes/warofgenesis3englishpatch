@@ -52,7 +52,7 @@ class TranslationWorkflowTests(unittest.TestCase):
         batch = flow.make_batch("Btls/0007.dlg", self.rows, self.inventory)
         forged = copy.deepcopy(batch)
         forged["entries"][0]["source"] = "wrong original"
-        with self.assertRaisesRegex(flow.TranslationWorkflowError, "original source"):
+        with self.assertRaisesRegex(flow.TranslationWorkflowError, "[Oo]riginal source"):
             flow.check_batch(forged, self.rows, self.inventory)
         truncated = copy.deepcopy(batch)
         truncated["entries"].pop()

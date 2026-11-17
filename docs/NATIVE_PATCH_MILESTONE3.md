@@ -49,7 +49,7 @@ Uninstall checks all existing files and saved backups **before restoring anythin
 
 This installer changes **local text resources and optionally alpha.dll only**. It does not mount the four-disc content, set registry CDRoot, manage Windows DirectDraw compatibility flags, restore Red Book CD music or launch the game. The tested disc-free gameplay setup still requires locally configured staged media and CDRoot. See [disc staging and transition report](NATIVE_PATCH_DISC_TRANSITION_REPORT.md) and the separate tools/verify_disc_stage.py and tools/test_native_transitions.ps1 helpers.
 
-The install workflow itself has not yet undergone a user-run Windows acceptance test, even though its component compiler and disc-free behavior were tested earlier.
+The user-run Windows 11 acceptance test is documented in the [Milestone 3 Test Report](NATIVE_PATCH_MILESTONE3_TEST_REPORT.md): 33 installed files, 33/33 verified, complete restoration during uninstall, and successful reinstall. Those checks validate the installer lifecycle; an independently logged post-reinstallation gameplay matrix and CD-DA restoration remain separate release criteria.
 
 ## Acceptance gates
 
@@ -58,9 +58,9 @@ The install workflow itself has not yet undergone a user-run Windows acceptance 
 - [x] Explicit static DLL opt-in, fail-closed installation and safe rollback journal.
 - [x] Install, verify, uninstall and interrupted-state recovery covered by synthetic unit tests.
 - [x] Run the installer on a fresh Windows 11 1.04a test copy.
-- [x] Verify English dialogue, scene transitions and saving/reloading with installed files.
+- [ ] Record a new gameplay-and-save/reload acceptance session **after installation by this installer** (earlier gameplay confirmation came from a manually deployed native patch).
 - [x] Verify uninstall returns every file to its original SHA-256 or restores its original absence.
-- [x] Recheck user-confirmed disc-free gameplay using the new installer workflow.
+- [ ] Attach repeatable game-launch and disc-free transition evidence with the installer-produced files.
 - [ ] Validate Windows 10 and CD audio separately before considering a general release.
 
 Keep the draft PR unmerged until these Windows checks are completed.

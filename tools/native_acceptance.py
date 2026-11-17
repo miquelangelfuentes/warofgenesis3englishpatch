@@ -17,6 +17,7 @@ GATES = (
     ("baseline", "Official 1.04a source baseline and original target confirmed"),
     ("release_package", "Code-only release ZIP independently SHA-256 verified"),
     ("install", "Final released installer installs native resources"),
+    ("graphics_16bit", "Both supported launch modes initialize 16-bit DirectDraw without the color-depth error"),
     ("verify", "All installed target files and retained backups hash-verified"),
     ("opening", "Opening English, speaker controls and page changes visible"),
     ("first_battle", "Cardis first-battle English renders correctly"),

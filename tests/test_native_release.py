@@ -57,6 +57,7 @@ class NativeReleaseTests(unittest.TestCase):
             [sys.executable, "tools/native_installer.py", "--help"],
             [sys.executable, "tools/build_native_patch.py", "--help"],
             [sys.executable, "tools/native_acceptance.py", "--help"],
+            [sys.executable, "tools/native_cd_audio.py", "--help"],
             [sys.executable, "-c",
              "import sys; sys.path.insert(0, 'tools'); import build_native_patch as p; assert len(p.engine_replacements()) == 5"],
         ]

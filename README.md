@@ -61,6 +61,22 @@ that ZIP and attaches an all-pending [manual gameplay QA checklist](docs/NATIVE_
 The bundle is a **preview**, not an approved public release; Windows 10,
 CD music and broader in-game regression checks remain pending.
 
+## CD-DA music restoration (priority: experimental)
+
+The native disc-free setup serves all game data from the verified unified
+local stage but does not supply Red Book CD music. The
+[local CD-DA prototype](docs/NATIVE_CD_AUDIO.md) optionally extracts
+WAV music tracks from **user-owned raw BIN/CUE images**, audits
+`TrackNN` audio and reversibly installs a separately obtained **x86
+Direct-WinMM** wrapper and private music files next to the *test game's*
+executable. The code-only distribution includes the tooling and guide,
+**not** the wrapper binary or copyrighted audio.
+
+**In-game music playback is still unverified.** CD-DA stays an open Milestone 4
+acceptance gate until audible sound, looping and no-disc transitions pass
+in the real game. The previously accepted 14/16 Windows 11 QA results
+remain valid for their tested revision.
+
 ## Windows 11: 16-bit DirectDraw display compatibility
 
 A recently reported `GENERIC - Current Color Depth is not 16bit` startup

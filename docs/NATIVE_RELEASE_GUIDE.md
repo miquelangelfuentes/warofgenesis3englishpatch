@@ -68,6 +68,21 @@ local staging tools. Episode 2/3 selection and one mid-game transition
 were previously confirmed in a Windows 11 test environment, but that
 does not establish full-game operation for every Windows version.
 
+## Optional CD-DA soundtrack support (experimental)
+
+This preview now contains `tools/native_cd_audio.py` and
+[the CD-audio preparation guide](NATIVE_CD_AUDIO.md). It can audit
+user-owned `BIN/CUE` disc images, extract their Red Book tracks to
+private WAV files, then install a **separately obtained x86
+Direct-WinMM `winmm.dll`** with the numbered audio tracks into the
+native test game. It does not distribute any recorded music or external
+DLL, and retains the tested staged-disc `CDRoot` mapping.
+
+**No successful audible in-game soundtrack test has yet been recorded
+for this prototype.** Do not mark `cd_audio` PASS solely because files
+were extracted or installed. See the guide for audio, loop and
+episode-transition test criteria.
+
 ## Record gameplay validation
 
 From the extracted directory:

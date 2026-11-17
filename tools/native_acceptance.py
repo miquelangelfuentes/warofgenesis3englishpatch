@@ -28,7 +28,7 @@ GATES = (
     ("save_reload", "Save, exit, restart and reload continue successfully"),
     ("uninstall", "Uninstall restores original hashes and absent-file state"),
     ("windows_10", "Windows 10 supported setup and gameplay smoke test"),
-    ("cd_audio", "CD music behavior documented and verified for release"),
+    ("cd_audio", "Original CD-DA music audibly plays and loops in-game without mounted CD or disc swap"),
     ("scope", "Partial English coverage and unsupported features disclosed"),
 )
 

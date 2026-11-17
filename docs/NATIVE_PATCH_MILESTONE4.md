@@ -84,6 +84,24 @@ for the previously tested paths. Do **not** transfer those PASS results
 automatically to a new release revision. Run end-to-end tests with the
 exact extracted bundle and record the test environment and revision.
 
+### Priority: CD-DA / BGM soundtrack compatibility
+
+The [CD-DA proof of concept](NATIVE_CD_AUDIO.md) prepares private
+user-owned WAV tracks from supported mixed-mode `BIN/CUE` originals
+and reversibly stages the x86 Direct-WinMM MCI wrapper. This
+**preserves the unified data-drive architecture** instead of routing
+`CDRoot` back to one mounted optical disc. The `.bgm` files in
+the game archives are short loop segments, not replacement Red Book
+CD tracks.
+
+The complete local staging/extraction workflow can be tested offline
+with synthetic fixtures; it cannot establish whether this specific
+game's MCI call sequence is intercepted correctly. **CD-DA audio
+remains pending** until Windows gameplay verifies actual audible
+tracks, looping and scene-to-scene changes. See also the
+[Windows 11 QA report](NATIVE_PATCH_MILESTONE4_TEST_REPORT.md):
+14/16 pass, with Windows 10 and CD audio outstanding.
+
 ### Remaining release blockers
 
 - [x] Code-only bundle with reproducible timestamps, fixed files and SHA-256 manifest.
@@ -92,7 +110,9 @@ exact extracted bundle and record the test environment and revision.
 - [x] Machine-readable **all-pending** QA template and fail-closed result evaluator.
 - [ ] Playtest the **extracted release ZIP** on Windows 11, including text rendering and save/reload.
 - [ ] Verify the full install/verify/uninstall/reinstall lifecycle using this exact ZIP revision.
-- [ ] Document Windows 10, CD audio and additional chapters; do not guess an outcome.
+- [x] Implement private CD-DA track preparation and reversible local x86 wrapper staging (synthetic tests).
+- [ ] Confirm **audible** CD-DA track playback, looping and chapter/episode switching on Windows 11 using the new tool.
+- [ ] Document Windows 10 compatibility and additional chapters; do not guess an outcome.
 - [ ] Review a fully completed acceptance matrix and approve a release policy.
 - [ ] Decide whether to distribute the current partial-English preview or require wider translation coverage.
 

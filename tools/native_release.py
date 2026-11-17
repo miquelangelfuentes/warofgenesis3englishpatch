@@ -26,6 +26,7 @@ ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 # Intentional fixed allowlist, NOT a directory glob. New resources must be
 # reviewed explicitly before being added to a redistributable artifact.
 BUNDLE_FILES = (
+    "docs/NATIVE_CD_AUDIO.md",
     "docs/NATIVE_RELEASE_GUIDE.md",
     "patch/attack_text.py",
     "patch/catalogue/additional.json",
@@ -51,6 +52,7 @@ BUNDLE_FILES = (
     "tools/build_native_patch.py",
     "tools/export_battle_records.py",
     "tools/native_acceptance.py",
+    "tools/native_cd_audio.py",
     "tools/native_dialogue.py",
     "tools/native_installer.py",
     "tools/native_release.py",

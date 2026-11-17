@@ -118,6 +118,21 @@ blocker is addressed.** Editorial glossary decisions may continue
 without asking the project owner to know Korean: we document the best
 source-grounded choice and any unresolved uncertainty.
 
+## Planned: persistent multi-agent translation queue (not activated)
+
+The [multi-agent automation design](docs/AGENT_TRANSLATION_AUTOMATION.md)
+replaces hundreds of manual chat turns with a recoverable queue of
+scene-sized jobs, parallel Korean-to-English drafting, independent
+semantic/character-voice critics, strict byte/control validation,
+review PRs and later Windows gameplay QA. It draws on the
+[translate-retro-game](https://github.com/minhnhattonthat/translate-retro-game)
+workflow, adapted for this Korean Windows PC game's native resources.
+
+**No continuous translation agent, paid LLM API or new scheduled workflow
+has been started.** The owner requested completing automatic four-disc
+CD-DA first. Agent code can be prepared offline, but model credentials,
+operating budget and explicit activation are separate gates.
+
 ## Milestone 5: translation scale, specialist reviews and character voices
 
 The [realistic translation production plan](docs/TRANSLATION_PRODUCTION_PLAN.md)

@@ -20,7 +20,7 @@ def fixture_pe() -> bytes:
     data[:2]=b"MZ"
     struct.pack_into("<I",data,0x3C,0x80)
     data[0x80:0x84]=b"PE\0\0"
-    struct.pack_into("<H",data,0x84+4,0x14C)
+    struct.pack_into("<H",data,0x84,0x14C)
     struct.pack_into("<H",data,0x80+6,2)
     struct.pack_into("<H",data,0x80+20,0xE0)
     opt=0x80+24

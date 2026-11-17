@@ -157,8 +157,8 @@ try {
     Write-Host "`nReady for testing:" -ForegroundColor Yellow
     Write-Host " - Test 1: Select 'New Game' -> Select 'Episode 2' or 'Episode 3'."
     Write-Host "   Observe if it begins cutscenes directly without requesting Disc 2 or Disc 3."
-    Write-Host " - Test 2: Select 'Load Game' -> Load Slot 10 (G30009.sav)."
-    Write-Host "   Observe if scenario progresses without disc prompts."
+    Write-Host " - Test 2: Load a SAFE existing boundary save (the prior accepted test used Slot 1, G30000.sav)." 
+    Write-Host "   Do not overwrite a save; observe if the scenario changes without disc prompts."
 
     # The wrapper is not enough on every driver: set the same compatibility
     # mitigation used by successful earlier Windows 11 research tests.

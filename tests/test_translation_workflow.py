@@ -65,6 +65,9 @@ class TranslationWorkflowTests(unittest.TestCase):
         row["english"] = "X" * (row["source_byte_budget"] + 1)
         with self.assertRaisesRegex(flow.TranslationWorkflowError, "exceeds"):
             flow.check_batch(batch, self.rows, self.inventory)
+        row["english"] = "Unsafe\nnewline"
+        with self.assertRaisesRegex(flow.TranslationWorkflowError, "Literal control"):
+            flow.check_batch(batch, self.rows, self.inventory)
         row["english"] = "Not English 한"
         with self.assertRaisesRegex(flow.TranslationWorkflowError, "Non-ASCII"):
             flow.check_batch(batch, self.rows, self.inventory)

@@ -1,7 +1,7 @@
 # Informe complet de validació i acceptació de la Fita 4: Paquet natiu i proves de joc
 
 Data: 17 de novembre de 2026  
-Entorn de prova: Windows 11 Pro 24H2 (OS build 26100.2894)  
+Entorn de prova: Windows 11 Home 21H2 (OS build 22000.2538)  
 Revisió Git analitzada: `cfbcb32` (branca `native-patch`)  
 Instal·lació base oficial: `E:\Games\Genesis3part1` (100% preservada i intacta, 6.125 fitxers)  
 Banc de proves natiu: `E:\Games\Genesis3part1_NativeTest`  
@@ -134,7 +134,7 @@ Avaluació mitjançant `tools/native_acceptance.py check --file C:\Temp\genesis3
 | 11 | `chapter_change` | **PASS** | Càrrega de partida desada (Slot 1) i transició de capítol sense canvi de CD. |
 | 12 | `save_reload` | **PASS** | Guardat i càrrega de partida operatius sense error de suma de verificació. |
 | 13 | `uninstall` | **PASS** | Desinstal·lació i restauració al 100% bit a bit dels 6.125 fitxers de la base 1.04a. |
-| 14 | `windows_10` | *Pendent* | Entorn provat: Windows 11 Pro 24H2. Pendent d'execució en una màquina amb Windows 10. |
+| 14 | `windows_10` | *Pendent* | Entorn provat: Windows 11 Home 21H2 (build 22000.2538). Pendent d'execució en una màquina amb Windows 10. |
 | 15 | `cd_audio` | **PASS** | Pistes d'àudio Red Book (Disc 1: Track02-Track07) extretes des dels BIN/CUE originals de l'usuari i emulades amb Direct-WinMM x86. Música de fons comprovada en joc: sona clarament, fa bucle (loop) i conviu sense interferències amb els efectes de so i les veus. |
 | 16 | `scope` | **PASS** | Abast parcial de traducció (63 opening, 13 Cardis, 256 tutorial) degudament advertit a la documentació de publicació. |
 

@@ -11,7 +11,7 @@
 
 | Component | Detail |
 | :--- | :--- |
-| **Operating System** | Microsoft Windows 11 Pro 64-bit (NT 10.0.22000.0) |
+| **Operating System** | Microsoft Windows 11 Home 64-bit (NT 10.0.22000.0) |
 | **Graphics Processing Unit** | NVIDIA GeForce RTX 4070 SUPER |
 | **Graphics Driver** | Version 32.0.16.2114 |
 | **Python Runtime** | Python 3.13.3 (`py -3`) |

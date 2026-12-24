@@ -17,12 +17,15 @@ Older Korean PC releases from this era often fail silently on modern 64-bit Wind
 
 - **Installing the original game (`setup.exe` does nothing):**
   1. Run `setup.exe` under a Korean locale using [Locale Emulator](https://github.com/xupefei/Locale-Emulator) (Korean profile set to run as administrator), or temporarily switch Windows' language for non-Unicode programs to Korean.
-  2. If the legacy 16-bit / InstallShield installer still fails silently on 64-bit Windows 10/11, use a 16-bit compatibility wrapper (`otvdm`/`winevdm`), a 32-bit InstallShield launcher, or install the game inside a Windows 98/XP VM and copy the installed folder and registry entries over to Windows 10/11.
+  2. If the legacy 16-bit / InstallShield installer still fails silently on 64-bit Windows 10/11, use a 16-bit compatibility wrapper ([otvdm / winevdm](https://github.com/otya128/winevdm)), a [32-bit InstallShield launcher](https://reactos.org/wiki/InstallShield), or install the game inside a Windows 98/XP VM and copy the installed folder and registry entries over to Windows 10/11.
+- **Official Korean patches (Internet Archive):**
+  - **Part 1 — v1.04a (`G3104a.exe`, required baseline for this project):** [direct download](https://archive.org/download/pc-the-war-of-genesis-iii-korea/Disc%20Images/PATCHES/G3104a.exe) ([Internet Archive item](https://archive.org/details/pc-the-war-of-genesis-iii-korea))
+  - **Part 2 — v1.005 (`G3P21005.exe`, final official Softmax patch, for reference):** [direct download](https://archive.org/download/pc-the-war-of-genesis-iii-part-2-first-print-edition-korea/Disc%20Images/PATCHES/G3P21005.exe) ([Internet Archive item](https://archive.org/details/pc-the-war-of-genesis-iii-part-2-first-print-edition-korea))
 - **Locale and display compatibility:**
   - Use a Korean [Locale Emulator](https://github.com/xupefei/Locale-Emulator) admin profile to prevent garbled text and scene-transition crashes (required for the v26 runtime launcher; the experimental native patch has only been tested without Locale Emulator on the opening scene).
   - Modern Windows runs the desktop at 32-bit color, which triggers `GENERIC - Current Color Depth is not 16bit` in windowed mode. The repo handles this automatically: the windowed launcher copies in the bundled **DDrawCompat** wrapper (`DesktopColorDepth = 16`), and the transition test helper (`tools/test_native_transitions.ps1`) applies `DWM8And16BitMitigation`, cleaning up on exit. See [display compatibility notes](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
   - Avoid Alt+Tab while playing: the game's 1999 DirectDraw renderer corrupts graphics surfaces after losing focus.
-- **Tested OS status:** On **Windows 11 Pro (24H2)**, 15 of 16 release-readiness checks passed across the tested English scenes with no known failures ([Milestone 4 test report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md)). The 16th check — **Windows 10** — has not been tested yet.
+- **Tested OS status:** On **Windows 11 Home (21H2, build 22000.2538)**, 15 of 16 release-readiness checks passed across the tested English scenes with no known failures ([Milestone 4 test report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md)). The 16th check — **Windows 10** — has not been tested yet.
 
 ## Contributing
 
@@ -87,7 +90,7 @@ backups and uninstall. See the [release and QA guide](docs/NATIVE_RELEASE_GUIDE.
 for usage instructions and the manual checklist.
 
 This bundle is a **pre-release preview**, not a general public release.
-Validation results on Windows 11 Pro (24H2) — covering the preview package,
+Validation results on Windows 11 Home (21H2, build 22000.2538) — covering the preview package,
 install/verify/uninstall cycle, 16-bit DirectDraw display mode, English
 scenes, disc-free episode/chapter transitions, save/reload integrity checks,
 and CD-DA music playback — are recorded in the

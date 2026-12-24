@@ -108,7 +108,7 @@ audio. Those remain separate tasks.
 
 ## Completed manual acceptance results & findings (2026-11-15)
 
-The manual acceptance experiment was executed against official 1.04a game files on Windows 11 Pro 64-bit (NT 10.0.22000.0) with an NVIDIA GeForce RTX 4070 SUPER.
+The manual acceptance experiment was executed against official 1.04a game files on Windows 11 Home 64-bit (NT 10.0.22000.0) with an NVIDIA GeForce RTX 4070 SUPER.
 
 ### 1. Reverse-engineering proof of loose-file loading precedence
 Disassembly of official 1.04a `alpha.dll` (SHA-256 `B7201EF4...`) resolves the loader precedence question conclusively:

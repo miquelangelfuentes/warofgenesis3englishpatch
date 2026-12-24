@@ -10,3 +10,12 @@ build/
 *.bin
 *.pak
 *.rar
+
+# Private CD-DA source media, extracted tracks and audio emulation state
+*.cue
+*.wav
+*.flac
+*.ogg
+*.mp3
+audio-extraction-manifest.json
+cdda-install-state/

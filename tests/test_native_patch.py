@@ -1,0 +1,173 @@
+"""Synthetic tests for the read-only native-patch compiler; no proprietary data."""
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+import struct
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+import build_native_patch as native
+
+
+def index_entry(name: str, start: int, end: int) -> bytes:
+    return name.encode("ascii").ljust(22, b"\0") + struct.pack("<II", start, end)
+
+
+class ArchiveReaderTests(unittest.TestCase):
+    def test_inclusive_archive_bounds_and_loose_override(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            game = Path(temporary)
+            folder = game / "Flds"
+            folder.mkdir()
+            (folder / "Flds.idx").write_bytes(
+                struct.pack("<I", 2)
+                + index_entry("0000.flg", 0, 2)
+                + index_entry("0001.flg", 3, 7)
+            )
+            (folder / "Flds.pak").write_bytes(b"abcHELLO")
+            data, origin = native.read_archive_member(game, "Flds", "0001.flg")
+            self.assertEqual((data, origin), (b"HELLO", "pak"))
+            (folder / "0001.flg").write_bytes(b"PATCHED")
+            data, origin = native.read_archive_member(game, "Flds", "0001.flg")
+            self.assertEqual((data, origin), (b"PATCHED", "loose"))
+
+    def test_reject_truncated_and_ambiguous_archive(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary) / "Flds"
+            folder.mkdir()
+            (folder / "Flds.pak").write_bytes(b"123456")
+            (folder / "Flds.idx").write_bytes(
+                struct.pack("<I", 2) + index_entry("0001.flg", 0, 2)
+            )
+            with self.assertRaisesRegex(native.NativePatchError, "Truncated"):
+                native.read_archive_member(Path(temporary), "Flds", "0001.flg")
+            (folder / "Flds.idx").write_bytes(
+                struct.pack("<I", 2)
+                + index_entry("0001.flg", 0, 2)
+                + index_entry("0001.FLG", 3, 5)
+            )
+            with self.assertRaisesRegex(native.NativePatchError, "duplicate"):
+                native.read_archive_member(Path(temporary), "Flds", "0001.flg")
+
+    def test_reject_invalid_offsets(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary) / "Flds"
+            folder.mkdir()
+            (folder / "Flds.pak").write_bytes(b"ABC")
+            (folder / "Flds.idx").write_bytes(
+                struct.pack("<I", 1) + index_entry("0001.flg", 0, 3)
+            )
+            with self.assertRaisesRegex(native.NativePatchError, "Invalid offsets"):
+                native.read_archive_member(Path(temporary), "Flds", "0001.flg")
+
+
+class ReplacementTests(unittest.TestCase):
+    def test_single_inverted_record_with_null_padding(self):
+        source = native.invert("/m0[발라]/m1/n대장, 칼리프측으로부터 사람들이 왔습니다.\0".encode("cp949"))
+        replacement = native.opening_replacements()[0]
+        self.assertEqual(replacement[0], source)
+        before = b"HEADER" + source + b"TRAILER"
+        after, report = native.apply_exact_replacements(before, [replacement])
+        self.assertEqual(len(before), len(after))
+        self.assertEqual(len(report), 1)
+        self.assertNotIn(source, after)
+        self.assertIn(native.invert(b"Captain, the Caliph sent visitors."), after)
+
+    def test_all_opening_mappings_are_fixed_width(self):
+        entries = native.opening_replacements()
+        self.assertEqual(len(entries), len(native.OPENING_STORY_MAP))
+        self.assertEqual(len({label for _, _, label in entries}), len(entries))
+        for source, target, label in entries:
+            with self.subTest(label=label):
+                self.assertEqual(len(source), len(target))
+                self.assertNotEqual(source, target)
+
+    def test_engine_research_patterns_are_fixed_width(self):
+        entries = native.engine_replacements()
+        self.assertEqual(len(entries), 5)
+        for source, target, label in entries:
+            with self.subTest(label=label):
+                self.assertEqual(len(source), len(target))
+
+    def test_reject_missing_duplicate_overlong_and_overlap(self):
+        with self.assertRaisesRegex(native.NativePatchError, "not found"):
+            native.apply_exact_replacements(b"AAAA", [(b"ZZ", b"YY", "absent")])
+        with self.assertRaisesRegex(native.NativePatchError, "multiple matches"):
+            native.apply_exact_replacements(b"ABAB", [(b"AB", b"CD", "repeat")])
+        with self.assertRaisesRegex(native.NativePatchError, "length"):
+            native.apply_exact_replacements(b"AAAA", [(b"AA", b"XYZ", "long")])
+        with self.assertRaisesRegex(native.NativePatchError, "Overlapping"):
+            native.apply_exact_replacements(
+                b"ABCDEFG", [(b"ABC", b"123", "first"), (b"BCD", b"456", "second")]
+            )
+
+
+class BuildSafetyTests(unittest.TestCase):
+    def test_archive_variant_is_alternative_and_does_not_edit_original_pak(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            game = root / "game"
+            folder = game / "Flds"
+            folder.mkdir(parents=True)
+            (game / "alpha.dll").write_bytes(b"synthetic-engine")
+            source, target, label = native.opening_replacements()[0]
+            (folder / "Flds.idx").write_bytes(
+                struct.pack("<I", 1) + index_entry("0001.flg", 0, len(source) - 1)
+            )
+            (folder / "Flds.pak").write_bytes(source)
+            with patch.object(native, "verify_alpha", return_value=b"synthetic-engine"), \
+                 patch.object(native, "expected_member_digest", return_value=native.digest(source)), \
+                 patch.object(native, "opening_replacements", return_value=[(source, target, label)]):
+                report = native.build(game, root / "output", archive_variant=True)
+            self.assertEqual(len(report["generated_files"]), 3)
+            from native_pak import parse_archive
+            index = (root / "output" / "archive-variant" / "Flds" / "Flds.idx").read_bytes()
+            archive = (root / "output" / "archive-variant" / "Flds" / "Flds.pak").read_bytes()
+            self.assertEqual(parse_archive(index, archive), [("0001.flg", target)])
+            self.assertEqual((folder / "Flds.pak").read_bytes(), source)
+
+    def test_reject_output_inside_game_and_wrong_engine(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            game = Path(temporary) / "game"
+            game.mkdir()
+            (game / "alpha.dll").write_bytes(b"wrong-engine")
+            with self.assertRaisesRegex(native.NativePatchError, "outside"):
+                native.build(game, game / "native")
+            with self.assertRaisesRegex(native.NativePatchError, "hash"):
+                native.build(game, Path(temporary) / "output")
+            self.assertFalse((Path(temporary) / "output").exists())
+
+    def test_build_synthetic_member_without_modifying_inputs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            game = root / "game"
+            folder = game / "Flds"
+            folder.mkdir(parents=True)
+            (game / "alpha.dll").write_bytes(b"synthetic-alpha")
+            entry = native.opening_replacements()[0]
+            original = b"PFX" + entry[0] + b"SFX"
+            (folder / "Flds.idx").write_bytes(
+                struct.pack("<I", 1) + index_entry("0001.flg", 0, len(original) - 1)
+            )
+            (folder / "Flds.pak").write_bytes(original)
+            output = root / "native-output"
+            with patch.object(native, "verify_alpha", return_value=b"synthetic-alpha"), \
+                 patch.object(native, "expected_member_digest", return_value=native.digest(original)), \
+                 patch.object(native, "opening_replacements", return_value=[entry]):
+                report = native.build(game, output)
+            result = (output / "Flds" / "0001.flg").read_bytes()
+            self.assertEqual(result, b"PFX" + entry[1] + b"SFX")
+            self.assertEqual((folder / "Flds.pak").read_bytes(), original)
+            self.assertEqual(report["generated_files"][0]["replacement_count"], 1)
+            self.assertFalse(report["gameplay_tested"])
+            with self.assertRaisesRegex(native.NativePatchError, "overwrite"):
+                native.build(game, output)
+
+
+if __name__ == "__main__":
+    unittest.main()

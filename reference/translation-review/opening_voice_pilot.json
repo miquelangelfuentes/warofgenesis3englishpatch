@@ -1,0 +1,126 @@
+{
+  "schema": "genesis3-opening-voice-pilot-v1",
+  "source_catalogue": "patch/catalogue/opening.json",
+  "source_speaker_map": "patch/opening_story_dialogue.py:OPENING_SPEAKER_BY_RECORD",
+  "scope": "first-pass character voice; not approved/installed",
+  "review_state": "draft-needs-independent-Korean-and-voice-review",
+  "entries": [
+    {
+      "context": "Opening 07",
+      "speaker": "Saladin",
+      "decision": "revise",
+      "priority": "high",
+      "english": "Relax. Would they send a mighty Janissary to kill a mere mercenary captain like me?/n/n/nThe Caliph must be in trouble. Let's hear them out.",
+      "meaning_note": "Restores Saladin's self-mocking mercenary-captain status and his inference that the Caliph faces serious trouble; preserves three original newline controls.",
+      "voice_note": "Confident, dry and conversational with his own crew; not a flat heroic order."
+    },
+    {
+      "context": "Opening 11",
+      "speaker": "Al Mufasa",
+      "decision": "revise",
+      "priority": "high",
+      "english": "Fool! The Sultan wants us to spread our forces around Cardis, then crush us one by one. How many times must I tell you?",
+      "meaning_note": "Restores the geographical trap near Cardis and the defeat-in-detail tactic, plus the elder's repeated scolding.",
+      "voice_note": "Severe strategist chastising his subordinate, distinct from Shahriyar's posturing."
+    },
+    {
+      "context": "Opening 14",
+      "speaker": "Al Mufasa",
+      "decision": "revise",
+      "priority": "high",
+      "english": "Shahriyar! Quiet!/nForgive my rude pupil. I'm Al Mufasa.",
+      "meaning_note": "Restores the explanation that the apprentice's conduct is ill-mannered.",
+      "voice_note": "Abrupt reprimand to pupil, then controlled civility to the mercenaries."
+    },
+    {
+      "context": "Opening 16",
+      "speaker": "Shahriyar",
+      "decision": "retain",
+      "priority": "reference",
+      "english": null,
+      "meaning_note": "The two-necks threat, rank and visible contempt remain recognizable in current English.",
+      "voice_note": "Retain as a reference for aggressive, arrogant teasing; still require independent quality review."
+    },
+    {
+      "context": "Opening 21",
+      "speaker": "Saladin",
+      "decision": "revise",
+      "priority": "high",
+      "english": "A noble Janissary asks us lowly mercenaries? You need only give the order!",
+      "meaning_note": "Reintroduces the explicit contrast between high-born Janissary and low-status mercenaries.",
+      "voice_note": "Diplomatic, exaggerated humility rather than merely accepting an order."
+    },
+    {
+      "context": "Opening 23",
+      "speaker": "Mukafa",
+      "decision": "revise",
+      "priority": "medium",
+      "english": "Sherazard, the White Saint?/nThe Caliph's sister is like a goddess to lowborn folk like us./nI hear she cares for those in need...",
+      "meaning_note": "Restores the speaker's identification with lower social status and the princess's caring reputation.",
+      "voice_note": "Respectful and earnest; avoids flattening the class contrast into generic exposition."
+    },
+    {
+      "context": "Opening 24",
+      "speaker": "Shahriyar",
+      "decision": "retain",
+      "priority": "reference",
+      "english": null,
+      "meaning_note": "Current English preserves his disdain for the princess's charitable actions, though register nuance deserves independent review.",
+      "voice_note": "Dismissive and socially insensitive; strong reference for his contempt."
+    },
+    {
+      "context": "Opening 25",
+      "speaker": "Mukabala",
+      "decision": "revise",
+      "priority": "critical",
+      "english": "While Sherazard and her Muslim followers treated poor victims of an epidemic near Mutanabi, cowardly Sultan scouts abducted her.",
+      "meaning_note": "Restores the epidemic, low-status patients, Muslim entourage and hostile description of the scouts; all lost from abbreviated English.",
+      "voice_note": "Measured senior explanation; preserves the cause of the abduction and the princess's humanitarian characterization."
+    },
+    {
+      "context": "Opening 31",
+      "speaker": "Marzana",
+      "decision": "retain",
+      "priority": "reference",
+      "english": null,
+      "meaning_note": "Current English preserves the vow to never forgive Osman while she lives.",
+      "voice_note": "Emotional oath and personal loss; do not generalize her assertiveness to every scene."
+    },
+    {
+      "context": "Opening 38",
+      "speaker": "Shahriyar",
+      "decision": "revise",
+      "priority": "medium",
+      "english": "Told you! Waste of time!",
+      "meaning_note": "Restores the insistent, reiterated complaint of 글쎄 ... 라니까요.",
+      "voice_note": "Petulant insistence, not a generic statement of frustration."
+    },
+    {
+      "context": "Opening 42",
+      "speaker": "Al Mufasa",
+      "decision": "terminology-hold",
+      "priority": "high",
+      "english": null,
+      "meaning_note": "The Korean 시반슈미터 and the current Shivan Scimitars spelling need a canon/glossary decision before changing active English.",
+      "voice_note": "Measured respect for the mercenary group's reputation; do not force a new spelling by guesswork."
+    },
+    {
+      "context": "Opening 49",
+      "speaker": "Saladin",
+      "decision": "revise",
+      "priority": "high",
+      "english": "Heh. A diversion, I'd wager./nThe Caliph wants us to attack Cardis so the Sultan mistakes it for his main thrust and splits his army./nThe Sultan, in turn, uses Sherazard to lure the Caliph here.",
+      "meaning_note": "Restores reciprocal deception and explicitly distinguishes Caliph, Sultan and each side's objective.",
+      "voice_note": "Analytical captain who uses dry amusement before a coherent tactical explanation."
+    },
+    {
+      "context": "Opening 50",
+      "speaker": "Mukafa",
+      "decision": "retain",
+      "priority": "reference",
+      "english": null,
+      "meaning_note": "The moths-flying-into-fire simile survives in current English.",
+      "voice_note": "A memorable metaphor that separates Mukafa from purely functional NPC exposition."
+    }
+  ]
+}

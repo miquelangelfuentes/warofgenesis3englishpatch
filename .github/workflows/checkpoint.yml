@@ -23,11 +23,54 @@ jobs:
           python tools/check_translation.py
       - name: Build checkpoint without game files
         run: python tools/build_checkpoint.py
+      - name: Audit localization scope without game files
+        run: python tools/translation_workflow.py summary > build/checkpoint/translation-workload.json
+      - name: Validate evidence-anchored opening character-voice pilot
+        run: python tools/audit_opening_voice.py --output build/checkpoint/opening-voice-pilot.json
+      - name: Build and validate native code-only preview
+        env:
+          NATIVE_RELEASE_REVISION: ${{ github.sha }}
+        run: |
+          python tools/native_release.py build --output build/native-release/genesis3-native-preview.zip --revision "$NATIVE_RELEASE_REVISION"
+          python tools/native_release.py verify --archive build/native-release/genesis3-native-preview.zip
+          python tools/native_acceptance.py template --output build/native-release/qa-template.json --revision "$NATIVE_RELEASE_REVISION"
+          python tools/native_acceptance.py check --file build/native-release/qa-template.json --allow-pending
       - name: Publish progress summary
-        run: cat build/checkpoint/progress.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          cat build/checkpoint/progress.md >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Native code-only preview and an all-pending human acceptance checklist generated." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7.0.2
         with:
           name: checkpoint-${{ github.sha }}
           path: build/checkpoint/*
           if-no-files-found: error
           retention-days: 90
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: native-preview-${{ github.sha }}
+          path: build/native-release/*
+          if-no-files-found: error
+          retention-days: 90
+
+
+  windows-script-syntax:
+    name: Windows native transition helper syntax
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Parse PowerShell helper without launching game
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          $script = Join-Path $env:GITHUB_WORKSPACE 'tools/test_native_transitions.ps1'
+          [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
+          if ($errors.Count -gt 0) {
+            foreach ($problem in $errors) { Write-Error $problem.ToString() }
+            exit 1
+          }
+          Write-Host 'Windows PowerShell syntax validated; no game executed.'

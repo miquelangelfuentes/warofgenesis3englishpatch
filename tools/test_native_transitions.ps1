@@ -14,6 +14,20 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+$principal = [Security.Principal.WindowsPrincipal]$identity
+$isElevated = $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+
+function Fail-Preflight {
+    param([string]$Message)
+    Write-Host "[ERROR] $Message" -ForegroundColor Red
+    if ($isElevated) {
+        Write-Host "`nPrem Enter per tancar aquesta finestra..."
+        $null = Read-Host
+    }
+    exit 1
+}
+
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 if (-not $scriptDir) { $scriptDir = $PSScriptRoot }
 $repoDir = Split-Path -Parent $scriptDir
@@ -22,8 +36,7 @@ $repoDir = Split-Path -Parent $scriptDir
 $effectiveConfigPath = if ($ConfigPath) { $ConfigPath } else { Join-Path $repoDir 'patch\config.local.json' }
 $config = $null
 if ($ConfigPath -and -not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
-    Write-Error "Config file not found: $ConfigPath"
-    exit 1
+    Fail-Preflight "Config file not found: $ConfigPath"
 }
 if (Test-Path -LiteralPath $effectiveConfigPath -PathType Leaf) {
     $config = Get-Content -LiteralPath $effectiveConfigPath -Raw | ConvertFrom-Json
@@ -40,8 +53,7 @@ $sandboxGame = if ($GameDirectory) {
 }
 
 if (-not $sandboxGame) {
-    Write-Error "Game directory not configured. Pass -GameDirectory or set 'nativeGameDirectory'/'gameDirectory' in patch/config.local.json (copy from patch/config.example.json)."
-    exit 1
+    Fail-Preflight "Game directory not configured. Pass -GameDirectory or set 'nativeGameDirectory'/'gameDirectory' in patch/config.local.json (copy from patch/config.example.json)."
 }
 
 $resolvedStagedData = if ($StagedData) {
@@ -58,8 +70,7 @@ $resolvedStagedData = if ($StagedData) {
 }
 
 if (-not $resolvedStagedData) {
-    Write-Error "Staged disc data directory not configured. Pass -StagedData, set 'stagedData' in patch/config.local.json (copy from patch/config.example.json), or place merged discs in $sandboxGame\G3Part1LocalCD."
-    exit 1
+    Fail-Preflight "Staged disc data directory not configured. Pass -StagedData, set 'stagedData' in patch/config.local.json (copy from patch/config.example.json), or place merged discs in $sandboxGame\G3Part1LocalCD."
 }
 
 $lePath = if ($LocaleEmulator) {
@@ -100,36 +111,29 @@ $compatHadValue = $false
 $compatChanged = $false
 
 if (-not (Test-Path -LiteralPath $resolvedStagedData -PathType Container)) {
-    Write-Error "Staged disc data directory not found: $resolvedStagedData"
-    exit 1
+    Fail-Preflight "Staged disc data directory not found: $resolvedStagedData"
 }
 
 if ($Windowed) {
     if (-not (Test-Path -LiteralPath $exePath -PathType Leaf) -and
         -not (Test-Path -LiteralPath $baseExePath -PathType Leaf)) {
-        Write-Error "Game launcher not found: $baseExePath (or $exePath)"
-        exit 1
+        Fail-Preflight "Game launcher not found: $baseExePath (or $exePath)"
     }
 } elseif (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
-    Write-Error "Test game launcher not found: $exePath"
-    exit 1
+    Fail-Preflight "Test game launcher not found: $exePath"
 }
 
 if ($UseLocaleEmulator) {
     if (-not $lePath -or -not (Test-Path -LiteralPath $lePath -PathType Leaf)) {
-        Write-Error "Locale Emulator executable not found. Pass -LocaleEmulator or set 'localeEmulator' in patch/config.local.json (copy from patch/config.example.json)."
-        exit 1
+        Fail-Preflight "Locale Emulator executable not found. Pass -LocaleEmulator or set 'localeEmulator' in patch/config.local.json (copy from patch/config.example.json)."
     }
     if (-not $leProfile -or $leProfile -match 'REPLACE-WITH') {
-        Write-Error "Valid Locale Emulator Korean profile GUID not configured. Pass -LocaleProfile or set 'localeProfile' in patch/config.local.json."
-        exit 1
+        Fail-Preflight "Valid Locale Emulator Korean profile GUID not configured. Pass -LocaleProfile or set 'localeProfile' in patch/config.local.json."
     }
 }
 
 # Ensure running elevated so subst drive and HKLM are synchronized
-$identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-$principal = [Security.Principal.WindowsPrincipal]$identity
-if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
+if (-not $isElevated) {
     Write-Host "Elevating helper to Administrator..." -ForegroundColor Cyan
     $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'))
     if ($Windowed) {
@@ -156,8 +160,8 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     if ($ConfigPath) {
         $arguments += @('-ConfigPath', ('"' + $ConfigPath + '"'))
     }
-    Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $arguments
-    exit 0
+    $elevated = Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $arguments -Wait -PassThru
+    exit $elevated.ExitCode
 }
 
 Write-Host "=== Genesis III Native Patch Transition Test ===" -ForegroundColor Green
@@ -185,8 +189,7 @@ if (-not $selectedLetter) {
 }
 
 if (-not $selectedLetter) {
-    Write-Error "No unused drive letter available for temporary CD mounting."
-    exit 1
+    Fail-Preflight "No unused drive letter available for temporary CD mounting."
 }
 
 $virtualDrive = "${selectedLetter}:"

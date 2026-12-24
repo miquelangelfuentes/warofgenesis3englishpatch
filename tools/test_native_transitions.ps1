@@ -4,7 +4,12 @@
 param(
     [switch]$Windowed,
     [switch]$UseLocaleEmulator,
-    [switch]$DirectDrawCompat
+    [switch]$DirectDrawCompat,
+    [string]$GameDirectory,
+    [string]$StagedData,
+    [string]$LocaleEmulator,
+    [string]$LocaleProfile,
+    [string]$ConfigPath
 )
 
 $ErrorActionPreference = "Stop"
@@ -12,17 +17,71 @@ $ErrorActionPreference = "Stop"
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 if (-not $scriptDir) { $scriptDir = $PSScriptRoot }
 $repoDir = Split-Path -Parent $scriptDir
-if (-not (Test-Path -LiteralPath (Join-Path $repoDir 'patch\DDrawCompat\ddraw.dll') -PathType Leaf)) {
-    $fallbackRepo = "c:\Users\mique\Documents\Antigravity\warofgenesis3englishpatch"
-    if (Test-Path -LiteralPath (Join-Path $fallbackRepo 'patch\DDrawCompat\ddraw.dll') -PathType Leaf) {
-        $repoDir = $fallbackRepo
+
+# Optional local JSON config (copy patch/config.example.json to patch/config.local.json)
+$effectiveConfigPath = if ($ConfigPath) { $ConfigPath } else { Join-Path $repoDir 'patch\config.local.json' }
+$config = $null
+if ($ConfigPath -and -not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
+    Write-Error "Config file not found: $ConfigPath"
+    exit 1
+}
+if (Test-Path -LiteralPath $effectiveConfigPath -PathType Leaf) {
+    $config = Get-Content -LiteralPath $effectiveConfigPath -Raw | ConvertFrom-Json
+}
+
+$sandboxGame = if ($GameDirectory) {
+    $GameDirectory
+} elseif ($config -and $config.nativeGameDirectory) {
+    [string]$config.nativeGameDirectory
+} elseif ($config -and $config.gameDirectory) {
+    [string]$config.gameDirectory
+} else {
+    $null
+}
+
+if (-not $sandboxGame) {
+    Write-Error "Game directory not configured. Pass -GameDirectory or set 'nativeGameDirectory'/'gameDirectory' in patch/config.local.json (copy from patch/config.example.json)."
+    exit 1
+}
+
+$resolvedStagedData = if ($StagedData) {
+    $StagedData
+} elseif ($config -and $config.stagedData) {
+    [string]$config.stagedData
+} else {
+    $candidateStage = Join-Path $sandboxGame 'G3Part1LocalCD'
+    if (Test-Path -LiteralPath $candidateStage -PathType Container) {
+        $candidateStage
+    } else {
+        $null
     }
 }
-$stagedData = "C:\Temp\Genesis3-unified-disc\data"
-$sandboxGame = "E:\Games\Genesis3part1_NativeTest"
 
+if (-not $resolvedStagedData) {
+    Write-Error "Staged disc data directory not configured. Pass -StagedData, set 'stagedData' in patch/config.local.json (copy from patch/config.example.json), or place merged discs in $sandboxGame\G3Part1LocalCD."
+    exit 1
+}
+
+$lePath = if ($LocaleEmulator) {
+    $LocaleEmulator
+} elseif ($config -and $config.localeEmulator) {
+    [string]$config.localeEmulator
+} else {
+    $null
+}
+
+$leProfile = if ($LocaleProfile) {
+    $LocaleProfile
+} elseif ($config -and $config.localeProfile) {
+    [string]$config.localeProfile
+} else {
+    $null
+}
+
+$baseExePath = Join-Path $sandboxGame 'G3Launch.exe'
 $exeName = if ($Windowed) { "G3Launch_Windowed.exe" } else { "G3Launch.exe" }
 $exePath = Join-Path $sandboxGame $exeName
+$windowedExeCreated = $false
 
 # This is a temporary DirectDraw compatibility wrapper; never replace an
 # existing ddraw.dll or silently bundle its binary in the code-only ZIP.
@@ -33,21 +92,38 @@ $ddrawIniTarget = Join-Path $sandboxGame 'DDrawCompat.ini'
 $ddrawCopied = $false
 $ddrawIniCopied = $false
 
-# The native 1.04a engine needs 16-bit DirectDraw compatibility on Windows 11.
+# The native 1.04a engine needs 16-bit DirectDraw compatibility on modern Windows.
 # This HKCU AppCompatFlags value is specific to the executable path.
 $compatKey = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
 $compatPrevious = $null
 $compatHadValue = $false
 $compatChanged = $false
 
-if (-not (Test-Path $stagedData)) {
-    Write-Error "Staged disc data directory not found: $stagedData"
+if (-not (Test-Path -LiteralPath $resolvedStagedData -PathType Container)) {
+    Write-Error "Staged disc data directory not found: $resolvedStagedData"
     exit 1
 }
 
-if (-not (Test-Path $exePath)) {
+if ($Windowed) {
+    if (-not (Test-Path -LiteralPath $exePath -PathType Leaf) -and
+        -not (Test-Path -LiteralPath $baseExePath -PathType Leaf)) {
+        Write-Error "Game launcher not found: $baseExePath (or $exePath)"
+        exit 1
+    }
+} elseif (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
     Write-Error "Test game launcher not found: $exePath"
     exit 1
+}
+
+if ($UseLocaleEmulator) {
+    if (-not $lePath -or -not (Test-Path -LiteralPath $lePath -PathType Leaf)) {
+        Write-Error "Locale Emulator executable not found. Pass -LocaleEmulator or set 'localeEmulator' in patch/config.local.json (copy from patch/config.example.json)."
+        exit 1
+    }
+    if (-not $leProfile -or $leProfile -match 'REPLACE-WITH') {
+        Write-Error "Valid Locale Emulator Korean profile GUID not configured. Pass -LocaleProfile or set 'localeProfile' in patch/config.local.json."
+        exit 1
+    }
 }
 
 # Ensure running elevated so subst drive and HKLM are synchronized
@@ -64,6 +140,21 @@ if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administra
     }
     if ($DirectDrawCompat) {
         $arguments += '-DirectDrawCompat'
+    }
+    if ($GameDirectory) {
+        $arguments += @('-GameDirectory', ('"' + $GameDirectory + '"'))
+    }
+    if ($StagedData) {
+        $arguments += @('-StagedData', ('"' + $StagedData + '"'))
+    }
+    if ($LocaleEmulator) {
+        $arguments += @('-LocaleEmulator', ('"' + $LocaleEmulator + '"'))
+    }
+    if ($LocaleProfile) {
+        $arguments += @('-LocaleProfile', ('"' + $LocaleProfile + '"'))
+    }
+    if ($ConfigPath) {
+        $arguments += @('-ConfigPath', ('"' + $ConfigPath + '"'))
     }
     Start-Process -FilePath 'powershell.exe' -Verb RunAs -ArgumentList $arguments
     exit 0
@@ -101,26 +192,71 @@ if (-not $selectedLetter) {
 $virtualDrive = "${selectedLetter}:"
 $virtualDriveRoot = "${selectedLetter}:\"
 Write-Host "1. Selected unused drive letter: $virtualDrive (verified free)" -ForegroundColor Cyan
-Write-Host "   Mounting $virtualDrive to $stagedData..."
+Write-Host "   Mounting $virtualDrive to $resolvedStagedData..."
 
 # Configure both the Korean Unicode key and the CP1252 mojibake alias so that
-# alpha.dll finds CDRoot under both Locale Emulator (CP949) and native Windows 11 (CP1252)
+# alpha.dll finds CDRoot under both Locale Emulator (CP949) and native Windows (CP1252)
 $regKeys = @(
     "HKLM:\Software\WOW6432Node\Softmax\창세기전3",
     "HKLM:\Software\WOW6432Node\Softmax\Ã¢¼¼±âÀü3"
 )
 
 $originalCdRoots = @{}
+$originalAllowWindowModes = @{}
+$allowWindowModeChanged = $false
 foreach ($k in $regKeys) {
     if (Test-Path $k) {
         $item = Get-ItemProperty -Path $k -Name "CDRoot" -ErrorAction SilentlyContinue
         if ($item) {
             $originalCdRoots[$k] = $item.CDRoot
         }
+        $winItem = Get-ItemProperty -Path $k -Name "AllowWindowMode" -ErrorAction SilentlyContinue
+        if ($winItem) {
+            $originalAllowWindowModes[$k] = $winItem.AllowWindowMode
+        }
     }
 }
 
+function Initialize-WindowedExecutable {
+    param(
+        [string]$SourcePath,
+        [string]$DestinationPath
+    )
+    $source = [IO.File]::ReadAllBytes($SourcePath)
+    $needle = [Text.Encoding]::ASCII.GetBytes('/startjob:6 /startfile:0 /full')
+    $replacement = [Text.Encoding]::ASCII.GetBytes('/startjob:6 /startfile:0      ')
+    $match = -1
+
+    for ($index = 0; $index -le $source.Length - $needle.Length; $index++) {
+        $equal = $true
+        for ($byte = 0; $byte -lt $needle.Length; $byte++) {
+            if ($source[$index + $byte] -ne $needle[$byte]) {
+                $equal = $false
+                break
+            }
+        }
+        if ($equal) {
+            if ($match -ge 0) {
+                throw 'The fullscreen command occurred more than once in G3Launch.exe.'
+            }
+            $match = $index
+        }
+    }
+
+    if ($match -lt 0) {
+        throw 'The fullscreen command was not found in G3Launch.exe.'
+    }
+    [Array]::Copy($replacement, 0, $source, $match, $replacement.Length)
+    [IO.File]::WriteAllBytes($DestinationPath, $source)
+}
+
 try {
+    if ($Windowed -and -not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
+        Initialize-WindowedExecutable -SourcePath $baseExePath -DestinationPath $exePath
+        $windowedExeCreated = $true
+        Write-Host 'Created temporary G3Launch_Windowed.exe from G3Launch.exe.' -ForegroundColor Cyan
+    }
+
     if ($DirectDrawCompat) {
         if (-not (Test-Path -LiteralPath $ddrawSource -PathType Leaf) -or
             -not (Test-Path -LiteralPath $ddrawIniSource -PathType Leaf)) {
@@ -138,9 +274,9 @@ try {
     }
 
     # Mount virtual drive to staged data
-    & "$env:SystemRoot\System32\subst.exe" $virtualDrive $stagedData
+    & "$env:SystemRoot\System32\subst.exe" $virtualDrive $resolvedStagedData
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path (Join-Path $virtualDriveRoot "G3CD_0"))) {
-        throw "Failed to mount $virtualDrive to $stagedData or verify G3CD_0 marker."
+        throw "Failed to mount $virtualDrive to $resolvedStagedData or verify G3CD_0 marker."
     }
     Write-Host "   $virtualDrive successfully mapped to staged data." -ForegroundColor Cyan
 
@@ -151,13 +287,17 @@ try {
             New-Item -Path $k -Force | Out-Null
         }
         Set-ItemProperty -Path $k -Name "CDRoot" -Value $cdRootBytes -Type Binary
+        if ($Windowed) {
+            Set-ItemProperty -Path $k -Name "AllowWindowMode" -Value ([byte[]](1, 0, 0, 0)) -Type Binary
+            $allowWindowModeChanged = $true
+        }
     }
     Write-Host "2. Registry CDRoot updated to $virtualDriveRoot (Unicode & CP1252 alias)" -ForegroundColor Cyan
 
     Write-Host "`nReady for testing:" -ForegroundColor Yellow
     Write-Host " - Test 1: Select 'New Game' -> Select 'Episode 2' or 'Episode 3'."
     Write-Host "   Observe if it begins cutscenes directly without requesting Disc 2 or Disc 3."
-    Write-Host " - Test 2: Load a SAFE existing boundary save (the prior accepted test used Slot 1, G30000.sav)." 
+    Write-Host " - Test 2: Load a SAFE existing boundary save (the prior accepted test used Slot 1, G30000.sav)."
     Write-Host "   Do not overwrite a save; observe if the scenario changes without disc prompts."
 
     # The wrapper is not enough on every driver: set the same compatibility
@@ -183,17 +323,14 @@ try {
         Write-Host 'Temporarily enabled DWM8And16BitMitigation for game executable.' -ForegroundColor Cyan
     }
 
-    $lePath = "C:\Users\mique\Downloads\Locale.Emulator.2.5.0.1\LEProc.exe"
-    $leProfile = "2285a794-f065-4b7e-a086-20245d7843e1"
-    
-    if ($UseLocaleEmulator -and (Test-Path $lePath)) {
+    if ($UseLocaleEmulator) {
         Write-Host "`nLaunching game ($exeName) with Locale Emulator..." -ForegroundColor Green
         $process = Start-Process -FilePath $lePath -ArgumentList @("-runas", $leProfile, "`"$exePath`"") -WorkingDirectory $sandboxGame -PassThru
     } else {
         Write-Host "`nLaunching game ($exeName) in sandbox..." -ForegroundColor Green
         $process = Start-Process -FilePath $exePath -WorkingDirectory $sandboxGame -PassThru
     }
-    
+
     $process.WaitForExit()
     Write-Host "`nGame exited with code $($process.ExitCode)." -ForegroundColor Cyan
 }
@@ -223,6 +360,13 @@ finally {
             Set-ItemProperty -Path $k -Name "CDRoot" -Value $originalCdRoots[$k] -Type Binary
             Write-Host "Restored original registry CDRoot for $k." -ForegroundColor Cyan
         }
+        if ($allowWindowModeChanged -and (Test-Path $k)) {
+            if ($originalAllowWindowModes.ContainsKey($k)) {
+                Set-ItemProperty -Path $k -Name "AllowWindowMode" -Value $originalAllowWindowModes[$k] -Type Binary
+            } else {
+                Remove-ItemProperty -Path $k -Name "AllowWindowMode" -ErrorAction SilentlyContinue
+            }
+        }
     }
     if ($ddrawIniCopied) {
         Remove-Item -LiteralPath $ddrawIniTarget -Force -ErrorAction SilentlyContinue
@@ -232,6 +376,10 @@ finally {
     }
     if ($ddrawCopied -or $ddrawIniCopied) {
         Write-Host 'Removed temporary DDrawCompat files from sandbox.' -ForegroundColor Cyan
+    }
+    if ($windowedExeCreated -and (Test-Path -LiteralPath $exePath -PathType Leaf)) {
+        Remove-Item -LiteralPath $exePath -Force -ErrorAction SilentlyContinue
+        Write-Host 'Removed temporary G3Launch_Windowed.exe.' -ForegroundColor Cyan
     }
     Write-Host "Cleanup completed successfully." -ForegroundColor Green
     Write-Host "`nPrem Enter per tancar aquesta finestra..."

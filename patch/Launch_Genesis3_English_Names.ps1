@@ -249,6 +249,10 @@ $targetExecutable = $gameExecutable
 $targetProcessName = 'G3Launch'
 $ddrawCompatInstalled = $false
 $ddrawCompatConfigInstalled = $false
+$compatKey = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
+$compatPrevious = $null
+$compatHadValue = $false
+$compatChanged = $false
 
 try {
     if ($DirectDrawCompat) {
@@ -267,6 +271,25 @@ try {
         Initialize-WindowedExecutable
         $targetExecutable = $windowedExecutable
         $targetProcessName = 'G3Launch_Windowed'
+    }
+    if ($Windowed -or $DirectDrawCompat) {
+        if (-not (Test-Path -LiteralPath $compatKey)) {
+            New-Item -Path $compatKey -Force -ErrorAction Stop | Out-Null
+        }
+        $oldLayer = (Get-ItemProperty -LiteralPath $compatKey -ErrorAction Stop).PSObject.Properties[$targetExecutable]
+        if ($null -ne $oldLayer) {
+            $compatHadValue = $true
+            $compatPrevious = [string]$oldLayer.Value
+        }
+        if (-not ($compatHadValue -and $compatPrevious -match '(?i)(?:^|\s)DWM8And16BitMitigation(?:\s|$)')) {
+            $newLayer = if ($compatHadValue -and $compatPrevious.Trim()) {
+                $compatPrevious.Trim() + ' DWM8And16BitMitigation'
+            } else {
+                '~ DWM8And16BitMitigation'
+            }
+            New-ItemProperty -LiteralPath $compatKey -Name $targetExecutable -PropertyType String -Value $newLayer -Force -ErrorAction Stop | Out-Null
+            $compatChanged = $true
+        }
     }
 
     $activeCdRoot = $null
@@ -385,6 +408,17 @@ finally {
     }
     if ($virtualDrive) {
         & "$env:SystemRoot\System32\subst.exe" "${virtualDrive}:" /D | Out-Null
+    }
+    if ($compatChanged) {
+        try {
+            if ($compatHadValue) {
+                Set-ItemProperty -LiteralPath $compatKey -Name $targetExecutable -Value $compatPrevious -ErrorAction Stop
+            } else {
+                Remove-ItemProperty -LiteralPath $compatKey -Name $targetExecutable -ErrorAction Stop
+            }
+        } catch {
+            Write-Warning "Could not restore compatibility layer for $targetExecutable : $($_.Exception.Message)"
+        }
     }
     if ($ddrawCompatConfigInstalled) {
         Remove-Item -LiteralPath $ddrawCompatConfigTarget -Force -ErrorAction SilentlyContinue

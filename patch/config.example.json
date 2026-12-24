@@ -1,5 +1,7 @@
 {
   "gameDirectory": "C:\\Games\\Genesis3part1",
+  "nativeGameDirectory": "C:\\Games\\Genesis3part1_NativeTest",
+  "stagedData": "C:\\Temp\\Genesis3-unified-disc\\data",
   "localeEmulator": "C:\\Tools\\LocaleEmulator\\LEProc.exe",
   "localeProfile": "REPLACE-WITH-YOUR-KOREAN-PROFILE-GUID",
   "python": "C:\\Tools\\Python312\\python.exe"

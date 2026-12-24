@@ -4,7 +4,9 @@ echo Iniciant el banc de proves de Genesis III amb Locale Emulator...
 
 set "PS_SCRIPT=%~dp0test_native_transitions.ps1"
 if not exist "%PS_SCRIPT%" (
-    set "PS_SCRIPT=c:\Users\mique\Documents\Antigravity\warofgenesis3englishpatch\tools\test_native_transitions.ps1"
+    echo [ERROR] Could not find test_native_transitions.ps1 next to this script.
+    pause
+    exit /b 1
 )
 
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%PS_SCRIPT%" -UseLocaleEmulator %*

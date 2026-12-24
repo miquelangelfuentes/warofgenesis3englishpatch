@@ -5,6 +5,7 @@ Covers:
 - Flds/*.flg early story/tutorial-intro/Shiban Fortress records (excluding 0001.flg)
 - Chars/*.chr full (24-byte) and short (10-byte) inverted character names
 - Chps/*.clg chapter-map labels that fit their original slot without shifting offsets
+- Eps/episode.eps episode/chapter titles shown in the save/load menu (with mod-32000 checksum)
 
 Only compiles from user-owned local 1.04a files. Never distributes game assets.
 """
@@ -209,7 +210,7 @@ def compile_characters(game: Path) -> list[tuple[str, bytes, str, list[dict], st
                 updated[:24] = replacement
                 changes.append({"label": f"Character {filename} full", "offset": 0, "length": 24})
 
-        english_short = full_name_map.get(korean_short, "")
+        english_short = CHARACTER_NAME_OVERRIDES.get(korean_short) or full_name_map.get(korean_short, "")
         if not english_short and len(english_full) <= 10:
             english_short = english_full
         if english_short and any(ord(ch) > 127 for ch in korean_short):
@@ -277,6 +278,140 @@ def compile_chapter_maps(game: Path) -> list[tuple[str, bytes, str, list[dict], 
     return results
 
 
+EPISODE_CHAPTER_MAP: dict[str, str] = {
+    # Episode 1 (20 chapters)
+    "카디스 요새": "Cardis Fortress",
+    "무타나비의 성녀": "Saint of Mutanabi",
+    "포위망 돌파": "Breaking the Siege",
+    "항구 티비앙": "Port Tivian",
+    "사략해적": "Privateers",
+    "호위선단": "Escort Convoy",
+    "예니체리 얀 지슈카": "Janissary Jan Zizka",
+    "카디스 공략작전": "Assault on Cardis",
+    "자마후자리의 비밀": "Secret of Jamahuzari",
+    "동방밀사": "Eastern Envoy",
+    "시지아의 결전": "Battle of Sijia",
+    "백의검객": "White-Clad Swordsman",
+    "조의선인": "Joui Seonin",
+    "불타는 자비단": "Burning Jabidan",
+    "광휘의 후예": "Heir of Radiance",
+    "사막의 광풍": "Desert Tempest",
+    "시지아 방어작전": "Defense of Sijia",
+    "운명의 사슬": "Chains of Fate",
+    "불사조": "Phoenix",
+    "형제": "Brothers",
+    # Episode 2 (17 chapters)
+    "반기": "Rebellion",
+    "바이올라 헤이스팅스": "Viola Hastings",
+    "과학마법연구소": "Sci-Magic Lab",
+    "버킹엄": "Buckingham",
+    "아델라이데 우드빌": "Adelaide Woodville",
+    "다카마의 대상": "Merchant of Dakama",
+    "크리사오르의 영광": "Glory of Chrysaor",
+    "왕성탈환": "Retaking the Capital",
+    "레이지 오브 라이언": "Rage of the Lion",
+    "난공불락": "Impregnable",
+    "호수의 여왕": "Queen of the Lake",
+    "커티스침공작전": "Invasion of Curtis",
+    "아스타니아의 바람": "Winds of Astania",
+    "크림슨 크루세이더": "Crimson Crusader",
+    "사막의 덫": "Desert Trap",
+    "피로물든 대지": "Blood-Stained Land",
+    "무영릉": "Shadowless Tomb",
+    # Episode 3 (20 chapters)
+    "인페르노의 음모": "Plot of Inferno",
+    "임페리얼 발키리": "Imperial Valkyrie",
+    "안타나나리보의 괴사": "Antananarivo Mystery",
+    "철가면단 등장": "The Iron Mask Appears",
+    "수수께끼의 방해자": "Mysterious Intruder",
+    "암흑성": "Dark Castle",
+    "흑태자교 봉기": "Black Prince Uprising",
+    "그라나다": "Granada",
+    "폭풍도의 결전": "Battle of Storm Isle",
+    "자마후자리": "Jamahuzari",
+    "흑전사": "Black Warrior",
+    "생츄어리": "Sanctuary",
+    "망국의 후예": "Heir of a Fallen Land",
+    "사이럽스": "Cyrups",
+    "기즈공작의 최후": "Fall of Duke Guise",
+    "사막의 검": "Sword of the Desert",
+    "살라딘": "Saladin",
+    "라이트블링거": "Lightbringer",
+    "크리스탈 신전": "Crystal Temple",
+    "묵시록": "Apocalypse",
+}
+
+
+def compile_episode_chapters(game: Path) -> list[tuple[str, bytes, str, list[dict], str]]:
+    """Translate 22-byte inverted CP949 chapter names in Eps/episode.eps and update checksum."""
+    path = game / "Eps" / "episode.eps"
+    if not path.is_file():
+        raise NativePatchError(f"Missing required episode file: {path}")
+    data = path.read_bytes()
+    if len(data) < 4:
+        raise NativePatchError("Truncated Eps/episode.eps")
+
+    expected_sum = struct.unpack_from("<H", data, len(data) - 2)[0]
+    actual_sum = dat_checksum(data[:-2])
+    if expected_sum != actual_sum:
+        raise NativePatchError(
+            f"Checksum mismatch in Eps/episode.eps: expected {expected_sum}, got {actual_sum}"
+        )
+
+    updated = bytearray(data)
+    changes: list[dict] = []
+    off = 0
+    episode = 0
+    limit = len(data) - 2
+    while off < limit:
+        episode += 1
+        if off + 2 > limit:
+            raise NativePatchError(f"Truncated episode header in Eps/episode.eps at 0x{off:x}")
+        count = struct.unpack_from("<H", data, off)[0]
+        off += 2
+        if off + count * 34 > limit:
+            raise NativePatchError(
+                f"Truncated episode {episode} records in Eps/episode.eps (count={count})"
+            )
+        for index in range(count):
+            name_off = off + 4
+            field = data[name_off : name_off + 22]
+            end = len(field)
+            for marker in (b"\xFF", b"\x00"):
+                pos = field.find(marker)
+                if pos >= 0 and pos < end:
+                    end = pos
+            try:
+                korean = invert(field[:end]).decode("cp949")
+            except UnicodeDecodeError:
+                korean = ""
+            english = EPISODE_CHAPTER_MAP.get(korean)
+            if english is not None:
+                encoded = english.encode("ascii")
+                if len(encoded) > 21:
+                    raise NativePatchError(
+                        f"Episode chapter exceeds 21 bytes in Eps/episode.eps "
+                        f"Ep{episode} #{index + 1:02d}: {english!r}"
+                    )
+                replacement = invert(encoded) + b"\xFF" * (22 - len(encoded))
+                if replacement != field:
+                    updated[name_off : name_off + 22] = replacement
+                    changes.append({
+                        "label": f"Episode {episode} chapter {index + 1:02d}: {english}",
+                        "offset": name_off,
+                        "length": 22,
+                    })
+            off += 34
+
+    if not changes:
+        return []
+    new_sum = dat_checksum(bytes(updated[:-2]))
+    struct.pack_into("<H", updated, len(updated) - 2, new_sum)
+    if len(updated) != len(data):
+        raise NativePatchError("Unexpected size change in Eps/episode.eps")
+    return [("Eps/episode.eps", bytes(updated), digest(data), changes, "loose")]
+
+
 def compile_all_v26_resources(game: Path) -> list[tuple[str, bytes, str, list[dict], str]]:
     """Compile all remaining static v26 resources in deterministic order."""
     combined: list[tuple[str, bytes, str, list[dict], str]] = []
@@ -284,5 +419,6 @@ def compile_all_v26_resources(game: Path) -> list[tuple[str, bytes, str, list[di
     combined.extend(compile_dat_tables(game))
     combined.extend(compile_characters(game))
     combined.extend(compile_chapter_maps(game))
+    combined.extend(compile_episode_chapters(game))
     combined.sort(key=lambda item: item[0].casefold())
     return combined

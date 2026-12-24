@@ -125,6 +125,10 @@ class NativeV26ResourcesTests(unittest.TestCase):
                 native.invert(b"Bala Evil Eye") + b"\xFF" * (24 - len(b"Bala Evil Eye")),
                 by_path["Chars/0001.chr"][:24],
             )
+            self.assertEqual(
+                by_path["Chars/0001.chr"][48:58],
+                native.invert(b"Bala") + b"\xFF" * 6,
+            )
             for data in by_path.values():
                 stored = struct.unpack_from("<H", data, 173)[0]
                 self.assertEqual(stored, v26.dat_checksum(data[:173]))
@@ -158,6 +162,53 @@ class NativeV26ResourcesTests(unittest.TestCase):
             self.assertEqual(len(changes), 1)
             self.assertIn(native.invert(b"Cardis"), updated)
             self.assertIn(native.invert("불사조".encode("cp949")), updated)
+
+    def test_episode_chapters_translate_and_recompute_checksum(self):
+        self.assertEqual(len(v26.EPISODE_CHAPTER_MAP), 57)
+        for korean, english in v26.EPISODE_CHAPTER_MAP.items():
+            with self.subTest(chapter=korean):
+                encoded = english.encode("ascii")
+                self.assertLessEqual(len(encoded), 21)
+
+        episodes = [
+            ["카디스 요새", "형제"],
+            ["반기"],
+            ["인페르노의 음모", "묵시록"],
+        ]
+        buf = bytearray()
+        for chapters in episodes:
+            buf += struct.pack("<H", len(chapters))
+            for idx, title in enumerate(chapters):
+                raw_name = native.invert(title.encode("cp949"))
+                buf += struct.pack("<I", idx)
+                buf += raw_name + b"\xFF" * (22 - len(raw_name))
+                buf += b"\x00" * 8
+        buf += struct.pack("<H", v26.dat_checksum(bytes(buf)))
+
+        with tempfile.TemporaryDirectory() as temporary:
+            game = Path(temporary)
+            eps_dir = game / "Eps"
+            eps_dir.mkdir()
+            (eps_dir / "episode.eps").write_bytes(bytes(buf))
+            results = v26.compile_episode_chapters(game)
+            self.assertEqual(len(results), 1)
+            rel, updated, _, changes, origin = results[0]
+            self.assertEqual(rel, "Eps/episode.eps")
+            self.assertEqual(origin, "loose")
+            self.assertEqual(len(updated), len(buf))
+            self.assertEqual(len(changes), 5)
+            stored = struct.unpack_from("<H", updated, len(updated) - 2)[0]
+            self.assertEqual(stored, v26.dat_checksum(updated[:-2]))
+            for expected_en in (
+                b"Cardis Fortress", b"Brothers", b"Rebellion", b"Plot of Inferno", b"Apocalypse"
+            ):
+                self.assertIn(native.invert(expected_en) + b"\xFF", updated)
+
+            bad = bytearray(buf)
+            bad[-1] ^= 0x01
+            (eps_dir / "episode.eps").write_bytes(bytes(bad))
+            with self.assertRaisesRegex(native.NativePatchError, "Checksum mismatch"):
+                v26.compile_episode_chapters(game)
 
 
 if __name__ == "__main__":

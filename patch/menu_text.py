@@ -164,7 +164,7 @@ MENU_TEXT_MAP = [
     ("커티스공화국", "Curtis Rep.", "Curtis Republic faction"),
     ("그라나다상단", "Granada Co.", "Granada faction"),
     ("가나다라마", "ABCDEF", "Internal test label"),
-    ("%d년      일", "%dY    D  ", "Timeline date"),
+    ("%d년      일", "%dY        D", "Timeline date"),
     ("%d 팀", "T.%d", "Team number"),
     ("%d일 남았습니다.", "%d days left.", "Days remaining"),
     ("내                          용", "Description", "Description header"),

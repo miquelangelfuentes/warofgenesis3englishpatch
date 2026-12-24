@@ -69,7 +69,7 @@ menu_patterns = build_patterns()
 date_row = next(row for row in MENU_TEXT_MAP if row[2] == "Timeline date")
 date_source = date_row[0].encode("cp949") + b"\0"
 date_replacement = menu_patterns[date_source][0]
-assert date_replacement.rstrip(b"\0") == b"%dY    D  "
+assert date_replacement.rstrip(b"\0") == b"%dY        D"
 
 alpha104 = (PATCH104 / "alpha.dll").read_bytes()
 matched_code = [label for pattern, (_, label) in IMAGE_CODE_PATCH_MAP.items() if pattern in alpha104]

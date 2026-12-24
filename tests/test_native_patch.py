@@ -111,7 +111,8 @@ class ReplacementTests(unittest.TestCase):
         menu_battle = b"\0" + "전투 시스템 메뉴".encode("cp949") + b"\0"
         menu_shivan = "시반 슈미터".encode("cp949") + b"\0"
         menu_qload = "퀵 로드".encode("cp949") + b"\0"
-        sample = reg_key + title + menu_battle + menu_shivan + menu_shivan + menu_qload
+        menu_date = "%d년      일".encode("cp949") + b"\0"
+        sample = reg_key + title + menu_battle + menu_shivan + menu_shivan + menu_qload + menu_date
         after, report = native.apply_alpha_ui_replacements(sample)
         self.assertEqual(len(after), len(sample))
         self.assertIn(reg_key, after)
@@ -119,10 +120,51 @@ class ReplacementTests(unittest.TestCase):
         self.assertIn(b"\0Battle Menu\0", after)
         self.assertEqual(after.count(b"\0Shivan\0"), 2)
         self.assertIn(b"\0Q.Load\0", after)
+        self.assertIn(b"\0%dY        D\0", after)
         self.assertNotIn(b"Q.Load".replace(b"Load", b"Loa"), after.replace(b"Q.Load", b""))
-        self.assertEqual(len(report), 5)  # title + Battle Menu + 2x Shivan + Q.Load
+        self.assertEqual(len(report), 6)  # title + Battle Menu + 2x Shivan + Q.Load + Timeline date
         with self.assertRaisesRegex(native.NativePatchError, "Window title"):
             native.apply_alpha_ui_replacements(b"\0no title here\0")
+
+    def test_alpha_pe_enhancements_skips_non_pe_and_patches_synthetic_pe(self):
+        unchanged, report = native.apply_alpha_pe_enhancements(b"small-non-pe")
+        self.assertEqual(unchanged, b"small-non-pe")
+        self.assertEqual(report, [])
+
+        buf = bytearray(0x136000)
+        buf[:2] = b"MZ"
+        orig_push = b"\x68\x18\xba\x11\x10"
+        for site in native.FULL_WINDOW_TITLE_PUSH_SITES:
+            buf[site : site + 5] = orig_push
+        for reloc_off, reloc_val in native.FULL_WINDOW_TITLE_RELOCS:
+            buf[reloc_off : reloc_off + 2] = struct.pack("<H", reloc_val)
+        for site in native.SET_TEXT_COLOR_CALL_SITES:
+            buf[site : site + 6] = native.SET_TEXT_COLOR_CALL_ORIG
+        for reloc_off, reloc_val in native.SET_TEXT_COLOR_RELOCS:
+            buf[reloc_off : reloc_off + 2] = struct.pack("<H", reloc_val)
+
+        after, report = native.apply_alpha_pe_enhancements(bytes(buf))
+        self.assertEqual(len(after), len(buf))
+        self.assertEqual(len(report), 8)
+        self.assertEqual(
+            after[native.FULL_WINDOW_TITLE_RAW : native.FULL_WINDOW_TITLE_RAW + 23],
+            b"The War of Genesis III\0",
+        )
+        self.assertEqual(after[0x715D : 0x715D + 5], b"\x68\x00\xac\x11\x10")
+        self.assertEqual(after[0x85B2 : 0x85B2 + 5], b"\x68\x00\xac\x11\x10")
+        self.assertEqual(
+            after[native.SET_TEXT_COLOR_STUB_RAW : native.SET_TEXT_COLOR_STUB_RAW + 27],
+            native.SET_TEXT_COLOR_STUB,
+        )
+        self.assertEqual(after[0x19500 : 0x19506], bytes.fromhex("e8 7b 96 0e 00 90"))
+        self.assertEqual(after[0x1959D : 0x195A3], bytes.fromhex("e8 de 95 0e 00 90"))
+        self.assertEqual(after[0x1238CE : 0x1238D0], b"\x00\x00")
+        self.assertEqual(after[0x1238E2 : 0x1238E4], b"\x00\x00")
+
+        bad = bytearray(buf)
+        bad[0x19500] ^= 0xFF
+        with self.assertRaisesRegex(native.NativePatchError, "SetTextColor call bytes"):
+            native.apply_alpha_pe_enhancements(bytes(bad))
 
     def test_reject_missing_duplicate_overlong_and_overlap(self):
         with self.assertRaisesRegex(native.NativePatchError, "not found"):

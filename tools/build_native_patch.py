@@ -271,6 +271,91 @@ def apply_alpha_ui_replacements(alpha: bytes) -> tuple[bytes, list[dict]]:
     return bytes(changed), report
 
 
+FULL_WINDOW_TITLE = b"The War of Genesis III\0"
+FULL_WINDOW_TITLE_RAW = 0x11AC00
+FULL_WINDOW_TITLE_PUSH_SITES = (0x715D, 0x85B2)
+FULL_WINDOW_TITLE_RELOCS = ((0x1226F4, 0x315E), (0x122858, 0x35B3))
+
+SET_TEXT_COLOR_STUB_RAW = 0x102B80
+SET_TEXT_COLOR_STUB = bytes.fromhex(
+    "83 7C 24 08 FF 75 08 C7 44 24 08 FF FF FF 00 E8 00 00 00 00 58 FF A0 A8 04 00 00"
+)
+SET_TEXT_COLOR_CALL_SITES = (0x19500, 0x1959D)
+SET_TEXT_COLOR_CALL_ORIG = bytes.fromhex("FF 15 3C 30 10 10")
+SET_TEXT_COLOR_RELOCS = ((0x1238CE, 0x3502), (0x1238E2, 0x359F))
+
+
+def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
+    """Apply full window title and static SetTextColor white-text stub to 1.04a alpha.dll."""
+    if len(alpha) < 0x136000 or alpha[:2] != b"MZ":
+        return alpha, []
+
+    changed = bytearray(alpha)
+    report: list[dict] = []
+
+    title_end = FULL_WINDOW_TITLE_RAW + len(FULL_WINDOW_TITLE)
+    if alpha[FULL_WINDOW_TITLE_RAW:title_end] != b"\x00" * len(FULL_WINDOW_TITLE):
+        raise NativePatchError("Expected zeroed .rdata tail for full window title")
+    orig_push = b"\x68\x18\xba\x11\x10"
+    new_push = b"\x68" + struct.pack("<I", 0x10000000 + FULL_WINDOW_TITLE_RAW)
+    for site in FULL_WINDOW_TITLE_PUSH_SITES:
+        if alpha[site : site + 5] != orig_push:
+            raise NativePatchError(f"Unexpected window title push bytes at 0x{site:x}")
+    for reloc_off, reloc_val in FULL_WINDOW_TITLE_RELOCS:
+        if alpha[reloc_off : reloc_off + 2] != struct.pack("<H", reloc_val):
+            raise NativePatchError(f"Unexpected window title reloc entry at 0x{reloc_off:x}")
+
+    changed[FULL_WINDOW_TITLE_RAW:title_end] = FULL_WINDOW_TITLE
+    report.append({
+        "label": "Full window title string (The War of Genesis III)",
+        "offset": FULL_WINDOW_TITLE_RAW,
+        "length": len(FULL_WINDOW_TITLE),
+    })
+    for site in FULL_WINDOW_TITLE_PUSH_SITES:
+        changed[site : site + 5] = new_push
+        report.append({
+            "label": f"Window title push redirect (0x{site:x})",
+            "offset": site,
+            "length": 5,
+        })
+
+    stub_end = SET_TEXT_COLOR_STUB_RAW + len(SET_TEXT_COLOR_STUB)
+    if alpha[SET_TEXT_COLOR_STUB_RAW:stub_end] != b"\x00" * len(SET_TEXT_COLOR_STUB):
+        raise NativePatchError("Expected zeroed .text tail for SetTextColor stub")
+    for site in SET_TEXT_COLOR_CALL_SITES:
+        if alpha[site : site + 6] != SET_TEXT_COLOR_CALL_ORIG:
+            raise NativePatchError(f"Unexpected SetTextColor call bytes at 0x{site:x}")
+    for reloc_off, reloc_val in SET_TEXT_COLOR_RELOCS:
+        if alpha[reloc_off : reloc_off + 2] != struct.pack("<H", reloc_val):
+            raise NativePatchError(f"Unexpected SetTextColor reloc entry at 0x{reloc_off:x}")
+
+    changed[SET_TEXT_COLOR_STUB_RAW:stub_end] = SET_TEXT_COLOR_STUB
+    report.append({
+        "label": "SetTextColor 0xFFFFFFFF->0x00FFFFFF PIC stub",
+        "offset": SET_TEXT_COLOR_STUB_RAW,
+        "length": len(SET_TEXT_COLOR_STUB),
+    })
+    for site in SET_TEXT_COLOR_CALL_SITES:
+        disp = SET_TEXT_COLOR_STUB_RAW - (site + 5)
+        changed[site : site + 6] = b"\xe8" + struct.pack("<i", disp) + b"\x90"
+        report.append({
+            "label": f"SetTextColor call redirect (0x{site:x})",
+            "offset": site,
+            "length": 6,
+        })
+    for reloc_off, _ in SET_TEXT_COLOR_RELOCS:
+        changed[reloc_off : reloc_off + 2] = b"\x00\x00"
+        report.append({
+            "label": f"SetTextColor reloc neutralize (0x{reloc_off:x})",
+            "offset": reloc_off,
+            "length": 2,
+        })
+
+    if len(changed) != len(alpha):
+        raise NativePatchError("Unexpected alpha.dll output size change")
+    return bytes(changed), report
+
+
 def build(
     game: Path,
     output: Path,
@@ -320,7 +405,8 @@ def build(
     if experimental_engine:
         modified_alpha, engine_records = apply_exact_replacements(alpha, engine_replacements())
         modified_alpha, ui_records = apply_alpha_ui_replacements(modified_alpha)
-        generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records + ui_records))
+        modified_alpha, pe_records = apply_alpha_pe_enhancements(modified_alpha)
+        generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records + ui_records + pe_records))
 
     if archive_variant:
         from native_pak import build_archive_variants

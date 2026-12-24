@@ -2060,7 +2060,7 @@
   {
     "id": "menu-d3d2fe959749",
     "source": "%d년      일",
-    "english": "%dY    D  ",
+    "english": "%dY        D",
     "status": "translated",
     "context": "Timeline date",
     "template": [
@@ -2069,7 +2069,7 @@
       "Timeline date"
     ],
     "translation_index": 1,
-    "baseline_english": "%dY    D  "
+    "baseline_english": "%dY        D"
   },
   {
     "id": "menu-9fc2fa1d702a",

@@ -29,7 +29,7 @@ class NativeInstallError(ValueError):
 
 SCHEMA = "genesis3-native-local-install-v1"
 INSTALLABLE = {"alpha.dll"}
-ALLOWED_FOLDERS = {"Flds": ".flg", "Btls": ".dlg", "Dats": ".dat", "Chars": ".chr", "Chps": ".clg"}
+ALLOWED_FOLDERS = {"Flds": ".flg", "Btls": ".dlg", "Dats": ".dat", "Chars": ".chr", "Chps": ".clg", "Eps": ".eps"}
 
 
 def file_hash(path: Path) -> str:

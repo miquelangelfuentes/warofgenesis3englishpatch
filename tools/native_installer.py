@@ -296,6 +296,7 @@ def install(
     first_battle: bool = True,
     tutorial: bool = True,
     v26_resources: bool = True,
+    debug_win_hotkey: bool = False,
 ) -> dict:
     source, target, state = distinct_locations(source, target, state)
     if state.exists():
@@ -312,6 +313,7 @@ def install(
             include_first_battle=first_battle, include_tutorial=tutorial,
             include_v26_resources=v26_resources,
             archive_variant=False,
+            debug_win_hotkey=debug_win_hotkey,
         )
         rows = validate_files(generated, manifest, target)
         # Backup every existing target BEFORE installing any translated file.
@@ -336,6 +338,7 @@ def install(
                 "include_first_battle": first_battle,
                 "include_tutorial": tutorial,
                 "include_v26_resources": v26_resources,
+                "debug_win_hotkey": debug_win_hotkey,
                 "files": rows,
                 "note": "User-owned resources; do not publish backup data",
             }
@@ -385,6 +388,10 @@ def main() -> None:
     add.add_argument("--without-first-battle", action="store_true")
     add.add_argument("--without-tutorial", action="store_true")
     add.add_argument("--without-v26-resources", action="store_true")
+    add.add_argument(
+        "--debug-win-hotkey", action="store_true",
+        help="Debug only: bind F9 during player battle turn to trigger instant battle victory",
+    )
     for command in ("verify", "uninstall"):
         subcommand = sub.add_parser(command)
         subcommand.add_argument("--target-game", type=Path, required=True)
@@ -398,6 +405,7 @@ def main() -> None:
                 first_battle=not args.without_first_battle,
                 tutorial=not args.without_tutorial,
                 v26_resources=not args.without_v26_resources,
+                debug_win_hotkey=args.debug_win_hotkey,
             )
         elif args.command == "verify":
             result = installed_status(args.target_game, args.state)

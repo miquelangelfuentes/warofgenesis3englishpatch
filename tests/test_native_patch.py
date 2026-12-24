@@ -149,10 +149,21 @@ class ReplacementTests(unittest.TestCase):
             buf[site : site + 6] = orig
         for site, orig in native.CHAR_SAV_REFRESH_CALL_SITES:
             buf[site : site + 5] = orig
+        buf[native.DEBUG_WIN_HOTKEY_CALL_SITE : native.DEBUG_WIN_HOTKEY_CALL_SITE + 6] = (
+            native.DEBUG_WIN_HOTKEY_CALL_ORIG
+        )
 
         after, report = native.apply_alpha_pe_enhancements(bytes(buf))
         self.assertEqual(len(after), len(buf))
         self.assertEqual(len(report), 20)
+        self.assertEqual(
+            after[native.DEBUG_WIN_HOTKEY_CALL_SITE : native.DEBUG_WIN_HOTKEY_CALL_SITE + 6],
+            native.DEBUG_WIN_HOTKEY_CALL_ORIG,
+        )
+        self.assertEqual(
+            after[native.DEBUG_WIN_HOTKEY_STUB_RAW : native.DEBUG_WIN_HOTKEY_STUB_RAW + 45],
+            b"\x00" * 45,
+        )
         self.assertEqual(
             after[native.FULL_WINDOW_TITLE_RAW : native.FULL_WINDOW_TITLE_RAW + 31],
             b"The War of Genesis III: Part 1\0",
@@ -186,6 +197,14 @@ class ReplacementTests(unittest.TestCase):
         self.assertEqual(after[0xAD774 : 0xAD779], bytes.fromhex("e8 47 54 05 00"))
         self.assertEqual(after[0xB4B42 : 0xB4B47], bytes.fromhex("e8 79 e0 04 00"))
 
+        after_dbg, report_dbg = native.apply_alpha_pe_enhancements(bytes(buf), debug_win_hotkey=True)
+        self.assertEqual(len(report_dbg), 22)
+        self.assertEqual(
+            after_dbg[native.DEBUG_WIN_HOTKEY_STUB_RAW : native.DEBUG_WIN_HOTKEY_STUB_RAW + 45],
+            native.DEBUG_WIN_HOTKEY_STUB,
+        )
+        self.assertEqual(after_dbg[0x31383 : 0x31389], bytes.fromhex("e8 28 19 0d 00 90"))
+
         bad = bytearray(buf)
         bad[0x19500] ^= 0xFF
         with self.assertRaisesRegex(native.NativePatchError, "SetTextColor call bytes"):
@@ -205,6 +224,11 @@ class ReplacementTests(unittest.TestCase):
         bad_sav[0xAD774] ^= 0xFF
         with self.assertRaisesRegex(native.NativePatchError, "Unexpected save character load call bytes"):
             native.apply_alpha_pe_enhancements(bytes(bad_sav))
+
+        bad_dbg = bytearray(buf)
+        bad_dbg[0x31383] ^= 0xFF
+        with self.assertRaisesRegex(native.NativePatchError, "Unexpected battle cheat buffer load bytes"):
+            native.apply_alpha_pe_enhancements(bytes(bad_dbg), debug_win_hotkey=True)
 
     def test_reject_missing_duplicate_overlong_and_overlap(self):
         with self.assertRaisesRegex(native.NativePatchError, "not found"):

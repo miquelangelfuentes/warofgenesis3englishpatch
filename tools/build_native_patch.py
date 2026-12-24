@@ -322,8 +322,21 @@ CHAR_SAV_REFRESH_CALL_SITES = (
     (0xB4B42, bytes.fromhex("E8 29 0B F5 FF")),  # Secondary .sav character roster
 )
 
+DEBUG_WIN_HOTKEY_STUB_RAW = 0x102CB0
+DEBUG_WIN_HOTKEY_STUB = bytes.fromhex(
+    "6A 78 E8 00 00 00 00 58 FF 90 6D 07 00 00 F6 C4 80 74 13 "
+    "C7 86 0A CA 00 00 64 75 6B 6A 66 C7 86 0E CA 00 00 61 00 "
+    "8D 86 0A CA 00 00 C3"
+)
+DEBUG_WIN_HOTKEY_CALL_SITE = 0x31383
+DEBUG_WIN_HOTKEY_CALL_ORIG = bytes.fromhex("8D 86 0A CA 00 00")
 
-def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
+
+def apply_alpha_pe_enhancements(
+    alpha: bytes,
+    *,
+    debug_win_hotkey: bool = False,
+) -> tuple[bytes, list[dict]]:
     """Apply full window title and static SetTextColor white-text stub to 1.04a alpha.dll."""
     if len(alpha) < 0x136000 or alpha[:2] != b"MZ":
         return alpha, []
@@ -386,6 +399,13 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
         if alpha[site : site + 5] != orig:
             raise NativePatchError(f"Unexpected save character load call bytes at 0x{site:x}")
 
+    debug_stub_end = DEBUG_WIN_HOTKEY_STUB_RAW + len(DEBUG_WIN_HOTKEY_STUB)
+    if debug_win_hotkey:
+        if alpha[DEBUG_WIN_HOTKEY_STUB_RAW:debug_stub_end] != b"\x00" * len(DEBUG_WIN_HOTKEY_STUB):
+            raise NativePatchError("Expected zeroed .text tail for debug win hotkey stub")
+        if alpha[DEBUG_WIN_HOTKEY_CALL_SITE : DEBUG_WIN_HOTKEY_CALL_SITE + 6] != DEBUG_WIN_HOTKEY_CALL_ORIG:
+            raise NativePatchError("Unexpected battle cheat buffer load bytes at 0x31383")
+
     changed[SET_TEXT_COLOR_STUB_RAW:stub_end] = SET_TEXT_COLOR_STUB
     report.append({
         "label": "SetTextColor 0xFFFFFFFF->0x00FFFFFF PIC stub",
@@ -445,6 +465,23 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
             "length": 5,
         })
 
+    if debug_win_hotkey:
+        changed[DEBUG_WIN_HOTKEY_STUB_RAW:debug_stub_end] = DEBUG_WIN_HOTKEY_STUB
+        report.append({
+            "label": "Debug F9 instant-win battle stub",
+            "offset": DEBUG_WIN_HOTKEY_STUB_RAW,
+            "length": len(DEBUG_WIN_HOTKEY_STUB),
+        })
+        disp = DEBUG_WIN_HOTKEY_STUB_RAW - (DEBUG_WIN_HOTKEY_CALL_SITE + 5)
+        changed[DEBUG_WIN_HOTKEY_CALL_SITE : DEBUG_WIN_HOTKEY_CALL_SITE + 6] = (
+            b"\xe8" + struct.pack("<i", disp) + b"\x90"
+        )
+        report.append({
+            "label": "Debug F9 battle win hook (0x31383)",
+            "offset": DEBUG_WIN_HOTKEY_CALL_SITE,
+            "length": 6,
+        })
+
     if len(changed) != len(alpha):
         raise NativePatchError("Unexpected alpha.dll output size change")
     return bytes(changed), report
@@ -459,6 +496,7 @@ def build(
     include_tutorial: bool = False,
     include_v26_resources: bool = False,
     archive_variant: bool = False,
+    debug_win_hotkey: bool = False,
 ) -> dict:
     game = game.resolve()
     output = output.resolve()
@@ -499,7 +537,9 @@ def build(
     if experimental_engine:
         modified_alpha, engine_records = apply_exact_replacements(alpha, engine_replacements())
         modified_alpha, ui_records = apply_alpha_ui_replacements(modified_alpha)
-        modified_alpha, pe_records = apply_alpha_pe_enhancements(modified_alpha)
+        modified_alpha, pe_records = apply_alpha_pe_enhancements(
+            modified_alpha, debug_win_hotkey=debug_win_hotkey
+        )
         generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records + ui_records + pe_records))
 
     if archive_variant:
@@ -520,6 +560,7 @@ def build(
         "include_tutorial": include_tutorial,
         "include_v26_resources": include_v26_resources,
         "archive_variant": archive_variant,
+        "debug_win_hotkey": debug_win_hotkey,
         "member_origin": origin,
         "generated_files": [
             {
@@ -576,6 +617,10 @@ def main() -> None:
         "--archive-variant", action="store_true",
         help="Also emit untested rebuilt .idx/.pak archives under archive-variant/ as an alternative to loose members",
     )
+    parser.add_argument(
+        "--debug-win-hotkey", action="store_true",
+        help="Debug only: bind F9 during player battle turn to trigger instant battle victory",
+    )
     args = parser.parse_args()
     try:
         manifest = build(
@@ -583,6 +628,7 @@ def main() -> None:
             include_first_battle=args.include_first_battle, include_tutorial=args.include_tutorial,
             include_v26_resources=args.include_v26_resources,
             archive_variant=args.archive_variant,
+            debug_win_hotkey=args.debug_win_hotkey,
         )
     except (ValueError, OSError) as exc:
         parser.exit(2, f"Native patch build failed: {exc}\n")

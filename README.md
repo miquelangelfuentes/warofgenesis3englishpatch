@@ -127,10 +127,12 @@ separately obtained **x86 Direct-WinMM** `winmm.dll` wrapper (linked from the
 guide) — next to the executable in your **separate test copy** of the game.
 
 In-game playback and looping are verified on Windows 11 without interfering
-with sound effects, voice lines, or disc-free episode transitions. Automatic
-soundtrack switching across different discs is not implemented yet — copy in
-only one disc's `TrackNN` set at a time (replace those files if you need
-another disc's music). If you use the v26 runtime launcher instead, its CD
+with sound effects, voice lines, or disc-free episode transitions. For full four-disc soundtrack playback without swapping track sets,
+`tools/native_cd_audio.py merge-discs` combines all 12 unique music tracks across
+Discs 0–3 plus the silent end track into `Track02.wav`–`Track14.wav`, and
+`install --unified-tracks-ini` updates `Tracks.ini` (backed up and restored on
+`uninstall`) so every episode and the tutorial play their matching music
+automatically. If you use the v26 runtime launcher instead, its CD
 Music variants expect original `Disc 1` (the Episode 1 game disc) mounted in
 a real or virtual optical drive.
 

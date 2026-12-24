@@ -3,7 +3,7 @@
 **Priority:** restore original battle/background CD audio while retaining
 the previously validated single-root, disc-free native English patch.
 
-**Status:** verified in live gameplay on Windows 11. All 4 disc images (Discs 0..3) have been extracted to private local PCM WAV tracks and audited. Direct-WinMM x86 successfully intercepts MCI CD audio commands and plays/loops Red Book audio in-game concurrently with sound effects and voices.
+**Status:** verified in live gameplay on Windows 11. All 4 disc images (Discs 0..3) have been extracted to private local PCM WAV tracks and audited. Direct-WinMM x86 successfully intercepts MCI CD audio commands and plays/loops Red Book audio in-game concurrently with sound effects and voices. Unified 4-disc soundtrack merging (`merge-discs`) and automatic episode switching (`install --unified-tracks-ini`) are also verified in live Windows 11 gameplay.
 
 ## Why the existing approach cannot supply music
 
@@ -75,6 +75,16 @@ The preflight checks track names, duplicate numbers and common
 format signatures; it is **not** an audio decoder and does not
 establish that the music sounds correct.
 
+### Option C: merge all four discs for automatic switching
+
+Once Discs 0–3 have each been extracted into separate folders, merge the 12
+unique music tracks (`8 7 6 9 10 11 12 13 14 15 26 29`) plus the 4-second
+silent end track into a single `Track02.wav`–`Track14.wav` folder:
+
+```powershell
+py -3 tools/native_cd_audio.py merge-discs --disc0 "C:\Temp\Genesis3-private-CDDA-Disc0" --disc1 "C:\Temp\Genesis3-private-CDDA-Disc1" --disc2 "C:\Temp\Genesis3-private-CDDA-Disc2" --disc3 "C:\Temp\Genesis3-private-CDDA-Disc3" --output "C:\Temp\Genesis3-private-CDDA-Unified"
+```
+
 ## 2. Opt in to the emulation on the existing native test installation
 
 Quit the game first. The paths below are illustrative; keep your
@@ -82,6 +92,14 @@ private tracks and third-party DLL outside the repository:
 
 ```powershell
 py -3 tools/native_cd_audio.py install --game "E:\Games\Genesis3part1_NativeTest" --tracks "C:\Temp\Genesis3-private-CDDA" --wrapper "C:\Temp\DirectWinMM-x86\winmm.dll" --state "C:\Temp\Genesis3-cdda-install-state"
+```
+
+When using the merged folder from Option C, append `--unified-tracks-ini` to
+back up `Tracks.ini` to the state directory and switch it to the unified
+12-track layout (restored automatically on `uninstall`):
+
+```powershell
+py -3 tools/native_cd_audio.py install --game "E:\Games\Genesis3part1_NativeTest" --tracks "C:\Temp\Genesis3-private-CDDA-Unified" --wrapper "C:\Temp\DirectWinMM-x86\winmm.dll" --state "C:\Temp\Genesis3-cdda-install-state" --unified-tracks-ini
 ```
 
 The installer refuses unsupported original `alpha.dll` versions,
@@ -126,11 +144,10 @@ track number, might select a different audio disc, or might load
 wrapper version/hash, whether short sound effects work, and whether
 the wrapper initialized. **Do not commit private audio or game logs.**
 
-Audio tracks from multiple discs can share the same `TrackNN`
-numbers. This first prototype intentionally stages **one verified
-track set at a time**; automatic soundtrack selection across discs
-requires additional engine/MCI tracing and a validated mapping.
-Do not pretend Disc 1 provides every scene's music without a test.
+Audio tracks from multiple discs can share the same `TrackNN` numbers. Single-disc
+staging remains supported if you only want one disc's tracks; for all four discs
+at once, use `merge-discs` and `install --unified-tracks-ini` so every episode
+and the tutorial automatically resolve to their matching tracks.
 
 ## 4. Uninstall safely
 
@@ -152,6 +169,6 @@ states can be recovered with the same command.
 - [x] CD-DA calls intercepted by **this original game** (Windows 11 test).
 - [x] Audible music on the tested soundtrack scene, including looping.
 - [x] Disc-free transitions continue to work with emulated music enabled.
-- [ ] Automated episode-level soundtrack mapping and track switching across episodes (currently staged per disc set).
+- [x] Automated episode-level soundtrack mapping and track switching across episodes (verified in live Windows 11 gameplay with `merge-discs` and `--unified-tracks-ini`).
 
 **CD audio acceptance for Milestone 4 is fully verified.**

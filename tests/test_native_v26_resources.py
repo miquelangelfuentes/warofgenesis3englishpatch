@@ -117,6 +117,7 @@ class NativeV26ResourcesTests(unittest.TestCase):
             chars.mkdir()
             (chars / "0000.chr").write_bytes(make_chr("살라딘", "Salad", "살라딘"))
             (chars / "0001.chr").write_bytes(make_chr("발라 디 에빌 아이", "BalaEye", "발라"))
+            (chars / "0002.chr").write_bytes(make_chr("플랑드르 백작", "Earl Flandre", "플랑드르"))
             results = v26.compile_characters(game)
             by_path = {r[0]: r[1] for r in results}
             self.assertIn(native.invert(b"Saladin") + b"\xFF" * (24 - 7), by_path["Chars/0000.chr"][:24])
@@ -128,6 +129,10 @@ class NativeV26ResourcesTests(unittest.TestCase):
             self.assertEqual(
                 by_path["Chars/0001.chr"][48:58],
                 native.invert(b"Bala") + b"\xFF" * 6,
+            )
+            self.assertEqual(
+                by_path["Chars/0002.chr"][48:58],
+                native.invert(b"Earl Fland"),
             )
             for data in by_path.values():
                 stored = struct.unpack_from("<H", data, 173)[0]

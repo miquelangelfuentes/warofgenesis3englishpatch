@@ -271,7 +271,7 @@ def apply_alpha_ui_replacements(alpha: bytes) -> tuple[bytes, list[dict]]:
     return bytes(changed), report
 
 
-FULL_WINDOW_TITLE = b"The War of Genesis III\0"
+FULL_WINDOW_TITLE = b"The War of Genesis III: Part 1\0"
 FULL_WINDOW_TITLE_RAW = 0x11AC00
 FULL_WINDOW_TITLE_PUSH_SITES = (0x715D, 0x85B2)
 FULL_WINDOW_TITLE_RELOCS = ((0x1226F4, 0x315E), (0x122858, 0x35B3))
@@ -283,6 +283,12 @@ SET_TEXT_COLOR_STUB = bytes.fromhex(
 SET_TEXT_COLOR_CALL_SITES = (0x19500, 0x1959D)
 SET_TEXT_COLOR_CALL_ORIG = bytes.fromhex("FF 15 3C 30 10 10")
 SET_TEXT_COLOR_RELOCS = ((0x1238CE, 0x3502), (0x1238E2, 0x359F))
+SET_TEXT_COLOR_REG_SITES = (
+    # (raw_offset, orig_bytes, replacement_bytes, reloc_raw_offset, reloc_entry_u16)
+    (0x182B1, bytes.fromhex("8B 1D 3C 30 10 10"), bytes.fromhex("90 BB 80 2B 10 10"), 0x1236FA, 0x32B3),
+    (0x1938A, bytes.fromhex("8B 2D 3C 30 10 10"), bytes.fromhex("90 BD 80 2B 10 10"), 0x123890, 0x338C),
+    (0xF6F88, bytes.fromhex("8B 3D 3C 30 10 10"), bytes.fromhex("90 BF 80 2B 10 10"), 0x12B504, 0x3F8A),
+)
 
 
 def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
@@ -307,7 +313,7 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
 
     changed[FULL_WINDOW_TITLE_RAW:title_end] = FULL_WINDOW_TITLE
     report.append({
-        "label": "Full window title string (The War of Genesis III)",
+        "label": "Full window title string (The War of Genesis III: Part 1)",
         "offset": FULL_WINDOW_TITLE_RAW,
         "length": len(FULL_WINDOW_TITLE),
     })
@@ -328,6 +334,11 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
     for reloc_off, reloc_val in SET_TEXT_COLOR_RELOCS:
         if alpha[reloc_off : reloc_off + 2] != struct.pack("<H", reloc_val):
             raise NativePatchError(f"Unexpected SetTextColor reloc entry at 0x{reloc_off:x}")
+    for site, orig, _, reloc_off, reloc_val in SET_TEXT_COLOR_REG_SITES:
+        if alpha[site : site + 6] != orig:
+            raise NativePatchError(f"Unexpected SetTextColor reg load bytes at 0x{site:x}")
+        if alpha[reloc_off : reloc_off + 2] != struct.pack("<H", reloc_val):
+            raise NativePatchError(f"Unexpected SetTextColor reg reloc entry at 0x{reloc_off:x}")
 
     changed[SET_TEXT_COLOR_STUB_RAW:stub_end] = SET_TEXT_COLOR_STUB
     report.append({
@@ -349,6 +360,13 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
             "label": f"SetTextColor reloc neutralize (0x{reloc_off:x})",
             "offset": reloc_off,
             "length": 2,
+        })
+    for site, _, repl, _, _ in SET_TEXT_COLOR_REG_SITES:
+        changed[site : site + 6] = repl
+        report.append({
+            "label": f"SetTextColor reg load redirect (0x{site:x})",
+            "offset": site,
+            "length": 6,
         })
 
     if len(changed) != len(alpha):

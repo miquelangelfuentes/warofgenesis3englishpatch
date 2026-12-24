@@ -42,14 +42,15 @@ def make_chr(korean_full: str, english_internal: str, korean_short: str) -> byte
     kf = native.invert(korean_full.encode("cp949"))
     ef = native.invert(english_internal.encode("ascii"))
     ks = native.invert(korean_short.encode("cp949"))
-    rec = (
+    rec = bytearray(
         kf + b"\xFF" * (24 - len(kf))
         + ef + b"\xFF" * (24 - len(ef))
         + ks + b"\xFF" * (10 - len(ks))
         + b"\x00" * (175 - 58)
     )
     assert len(rec) == 175
-    return rec
+    struct.pack_into("<H", rec, 173, v26.dat_checksum(bytes(rec[:173])))
+    return bytes(rec)
 
 
 class NativeV26ResourcesTests(unittest.TestCase):
@@ -124,6 +125,16 @@ class NativeV26ResourcesTests(unittest.TestCase):
                 native.invert(b"Bala Evil Eye") + b"\xFF" * (24 - len(b"Bala Evil Eye")),
                 by_path["Chars/0001.chr"][:24],
             )
+            for data in by_path.values():
+                stored = struct.unpack_from("<H", data, 173)[0]
+                self.assertEqual(stored, v26.dat_checksum(data[:173]))
+
+            # Corrupted incoming .chr checksum must fail closed.
+            bad = bytearray((chars / "0000.chr").read_bytes())
+            bad[174] ^= 0x01
+            (chars / "0000.chr").write_bytes(bytes(bad))
+            with self.assertRaisesRegex(native.NativePatchError, "Checksum mismatch"):
+                v26.compile_characters(game)
 
     def test_chapter_maps_preserve_offsets_and_skip_overlong_entries(self):
         fake_maps = [

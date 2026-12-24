@@ -177,6 +177,12 @@ def compile_characters(game: Path) -> list[tuple[str, bytes, str, list[dict], st
         record = path.read_bytes()
         if len(record) != 175:
             raise NativePatchError(f"Unexpected Chars/{path.name} size: {len(record)} (expected 175)")
+        expected_sum = struct.unpack_from("<H", record, 173)[0]
+        actual_sum = dat_checksum(record[:173])
+        if expected_sum != actual_sum:
+            raise NativePatchError(
+                f"Checksum mismatch in Chars/{path.name}: expected {expected_sum}, got {actual_sum}"
+            )
         korean_full = decode_inverted_field(record[:24], "cp949")
         try:
             english_full = decode_inverted_field(record[24:48], "ascii").strip()
@@ -215,6 +221,7 @@ def compile_characters(game: Path) -> list[tuple[str, bytes, str, list[dict], st
                     changes.append({"label": f"Character {filename} short", "offset": 48, "length": 10})
 
         if changes:
+            struct.pack_into("<H", updated, 173, dat_checksum(bytes(updated[:173])))
             results.append((f"Chars/{filename}", bytes(updated), digest(record), changes, "loose"))
     return results
 

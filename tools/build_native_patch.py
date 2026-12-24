@@ -195,6 +195,82 @@ def engine_replacements() -> list[tuple[bytes, bytes, str]]:
     return result
 
 
+def window_title_replacement() -> tuple[bytes, bytes, str]:
+    """Replace the G3MainWnd window title without touching the registry key path."""
+    source = b"\0" + "창세기전3".encode("cp949") + b"\0\0\0G3MainWnd\0"
+    target = b"\0Genesis 3\0\0\0G3MainWnd\0"
+    if len(source) != len(target):
+        raise NativePatchError("Window title replacement length mismatch")
+    return source, target, "Window title (Genesis 3)"
+
+
+def _pe_data_section_bounds(data: bytes) -> tuple[int, int]:
+    """Return raw [start, end) bounds for the PE .data section, or full buffer if non-PE."""
+    if len(data) < 0x40 or data[:2] != b"MZ":
+        return 0, len(data)
+    pe_offset = struct.unpack_from("<I", data, 0x3C)[0]
+    if pe_offset + 24 > len(data) or data[pe_offset : pe_offset + 4] != b"PE\0\0":
+        return 0, len(data)
+    num_sections = struct.unpack_from("<H", data, pe_offset + 6)[0]
+    opt_size = struct.unpack_from("<H", data, pe_offset + 20)[0]
+    section_offset = pe_offset + 24 + opt_size
+    for index in range(num_sections):
+        entry = section_offset + index * 40
+        if entry + 40 > len(data):
+            break
+        name = data[entry : entry + 8].rstrip(b"\0")
+        if name == b".data":
+            raw_size, raw_ptr = struct.unpack_from("<II", data, entry + 16)
+            return raw_ptr, min(raw_ptr + raw_size, len(data))
+    raise NativePatchError("PE .data section not found in alpha.dll")
+
+
+def apply_alpha_ui_replacements(alpha: bytes) -> tuple[bytes, list[dict]]:
+    """Translate the window title and null-delimited .data menu strings in alpha.dll."""
+    from catalogue_loader import load_group
+
+    menu_entries = load_group("menu")
+    lo, hi = _pe_data_section_bounds(alpha)
+    spans: list[tuple[int, int, bytes, str]] = []
+
+    title_src, title_dst, title_label = window_title_replacement()
+    title_at = alpha.find(title_src)
+    if title_at < 0:
+        raise NativePatchError(f"Original bytes not found: {title_label}")
+    if alpha.find(title_src, title_at + 1) >= 0:
+        raise NativePatchError(f"Ambiguous original bytes (multiple matches): {title_label}")
+    spans.append((title_at, title_at + len(title_src), title_dst, title_label))
+
+    for korean, english, label in menu_entries:
+        src = korean.encode("cp949")
+        dst = english.encode("ascii")
+        if len(dst) > len(src):
+            raise NativePatchError(f"English exceeds alpha.dll menu field capacity: {label}")
+        needle = b"\0" + src + b"\0"
+        padded = dst + b"\0" * (len(src) - len(dst))
+        pos = lo
+        while True:
+            at = alpha.find(needle, pos, hi)
+            if at < 0:
+                break
+            spans.append((at + 1, at + 1 + len(src), padded, label))
+            pos = at + 1
+
+    spans.sort(key=lambda item: (item[0], item[1]))
+    for previous, current in zip(spans, spans[1:]):
+        if previous[1] > current[0]:
+            raise NativePatchError(f"Overlapping UI mappings: {previous[3]}, {current[3]}")
+
+    changed = bytearray(alpha)
+    report: list[dict] = []
+    for start, end, target, label in spans:
+        changed[start:end] = target
+        report.append({"label": label, "offset": start, "length": end - start})
+    if len(changed) != len(alpha):
+        raise NativePatchError("Unexpected alpha.dll output size change")
+    return bytes(changed), report
+
+
 def build(
     game: Path,
     output: Path,
@@ -236,7 +312,8 @@ def build(
 
     if experimental_engine:
         modified_alpha, engine_records = apply_exact_replacements(alpha, engine_replacements())
-        generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records))
+        modified_alpha, ui_records = apply_alpha_ui_replacements(modified_alpha)
+        generated.append(("alpha.dll", modified_alpha, digest(alpha), engine_records + ui_records))
 
     if archive_variant:
         from native_pak import build_archive_variants

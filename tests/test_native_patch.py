@@ -94,6 +94,36 @@ class ReplacementTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertEqual(len(source), len(target))
 
+    def test_window_title_replacement_leaves_registry_key_untouched(self):
+        reg_key = b"SOFTWARE\\Softmax\\" + "창세기전3".encode("cp949") + b"\0"
+        title = b"\0" + "창세기전3".encode("cp949") + b"\0\0\0G3MainWnd\0"
+        sample = b"PFX" + reg_key + b"MID" + title + b"SFX"
+        after, report = native.apply_exact_replacements(sample, [native.window_title_replacement()])
+        self.assertEqual(len(after), len(sample))
+        self.assertEqual(len(report), 1)
+        self.assertIn(reg_key, after)
+        self.assertIn(b"\0Genesis 3\0\0\0G3MainWnd\0", after)
+        self.assertNotIn(title, after)
+
+    def test_alpha_ui_replacements_null_delimited_and_multi_occurrence(self):
+        title = b"\0" + "창세기전3".encode("cp949") + b"\0\0\0G3MainWnd\0"
+        reg_key = b"SOFTWARE\\Softmax\\" + "창세기전3".encode("cp949") + b"\0"
+        menu_battle = b"\0" + "전투 시스템 메뉴".encode("cp949") + b"\0"
+        menu_shivan = "시반 슈미터".encode("cp949") + b"\0"
+        menu_qload = "퀵 로드".encode("cp949") + b"\0"
+        sample = reg_key + title + menu_battle + menu_shivan + menu_shivan + menu_qload
+        after, report = native.apply_alpha_ui_replacements(sample)
+        self.assertEqual(len(after), len(sample))
+        self.assertIn(reg_key, after)
+        self.assertIn(b"\0Genesis 3\0\0\0G3MainWnd\0", after)
+        self.assertIn(b"\0Battle Menu\0", after)
+        self.assertEqual(after.count(b"\0Shivan\0"), 2)
+        self.assertIn(b"\0Q.Load\0", after)
+        self.assertNotIn(b"Q.Load".replace(b"Load", b"Loa"), after.replace(b"Q.Load", b""))
+        self.assertEqual(len(report), 5)  # title + Battle Menu + 2x Shivan + Q.Load
+        with self.assertRaisesRegex(native.NativePatchError, "Window title"):
+            native.apply_alpha_ui_replacements(b"\0no title here\0")
+
     def test_reject_missing_duplicate_overlong_and_overlap(self):
         with self.assertRaisesRegex(native.NativePatchError, "not found"):
             native.apply_exact_replacements(b"AAAA", [(b"ZZ", b"YY", "absent")])

@@ -301,6 +301,27 @@ STATUS_NAME_CALL_SITES = (
     (0xCBA40, bytes.fromhex("8B 4E 64 83 C2 06"), 0x102BA0),  # Town/party status (+0x06)
 )
 
+CHAR_SAV_REFRESH_STUB_RAW = 0x102BC0
+CHAR_SAV_REFRESH_STUB = bytes.fromhex(
+    "55 89 E5 83 EC 64 53 56 57 FF 75 14 FF 75 10 FF 75 0C FF 75 08 E8 96 2A "
+    "F0 FF 83 C4 10 89 C3 85 C0 0F 84 B9 00 00 00 8B 75 08 83 3E 00 0F 84 AD "
+    "00 00 00 0F B7 46 04 3D 74 02 00 00 0F 83 9E 00 00 00 E8 00 00 00 00 5F "
+    "50 8D 8F 55 99 01 00 51 8D 55 D8 52 E8 45 38 FE FF 83 C4 0C 8D 8F 31 89 "
+    "01 00 51 8D 55 D8 52 E8 F0 3E FE FF 83 C4 08 85 C0 0F 84 69 00 00 00 89 "
+    "C7 57 6A 3A 6A 01 8D 55 9C 52 E8 D0 40 FE FF 83 C4 10 50 57 E8 1D 3E FE "
+    "FF 83 C4 04 58 83 F8 3A 0F 85 42 00 00 00 31 C9 8A 44 0D 9C F6 D0 88 44 "
+    "0E 06 41 80 F9 18 72 F0 C6 46 1E 00 31 C9 8A 44 0D B4 F6 D0 88 44 0E 1F "
+    "41 80 F9 18 72 F0 C6 46 37 00 31 C9 8A 44 0D CC F6 D0 88 44 0E 38 41 80 "
+    "F9 0A 72 F0 C6 46 42 00 89 D8 5F 5E 5B 89 EC 5D C3"
+)
+CHAR_SAV_REFRESH_CALL_SITES = (
+    # (raw_offset, orig_call_bytes)  # original calls to fread_inv (0x10005670)
+    (0x34134, bytes.fromhex("E8 37 15 FD FF")),  # BattleUnit::LoadFromSav
+    (0x9F07D, bytes.fromhex("E8 EE 65 F6 FF")),  # Character::LoadFromSav
+    (0xAD774, bytes.fromhex("E8 F7 7E F5 FF")),  # Global .sav character roster
+    (0xB4B42, bytes.fromhex("E8 29 0B F5 FF")),  # Secondary .sav character roster
+)
+
 
 def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
     """Apply full window title and static SetTextColor white-text stub to 1.04a alpha.dll."""
@@ -358,6 +379,13 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
         if alpha[site : site + 6] != orig:
             raise NativePatchError(f"Unexpected status name bytes at 0x{site:x}")
 
+    char_stub_end = CHAR_SAV_REFRESH_STUB_RAW + len(CHAR_SAV_REFRESH_STUB)
+    if alpha[CHAR_SAV_REFRESH_STUB_RAW:char_stub_end] != b"\x00" * len(CHAR_SAV_REFRESH_STUB):
+        raise NativePatchError("Expected zeroed .text tail for save character refresh stub")
+    for site, orig in CHAR_SAV_REFRESH_CALL_SITES:
+        if alpha[site : site + 5] != orig:
+            raise NativePatchError(f"Unexpected save character load call bytes at 0x{site:x}")
+
     changed[SET_TEXT_COLOR_STUB_RAW:stub_end] = SET_TEXT_COLOR_STUB
     report.append({
         "label": "SetTextColor 0xFFFFFFFF->0x00FFFFFF PIC stub",
@@ -400,6 +428,21 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
             "label": f"Status name fallback redirect (0x{site:x})",
             "offset": site,
             "length": 6,
+        })
+
+    changed[CHAR_SAV_REFRESH_STUB_RAW:char_stub_end] = CHAR_SAV_REFRESH_STUB
+    report.append({
+        "label": "Save character name refresh stub",
+        "offset": CHAR_SAV_REFRESH_STUB_RAW,
+        "length": len(CHAR_SAV_REFRESH_STUB),
+    })
+    for site, _ in CHAR_SAV_REFRESH_CALL_SITES:
+        disp = CHAR_SAV_REFRESH_STUB_RAW - (site + 5)
+        changed[site : site + 5] = b"\xe8" + struct.pack("<i", disp)
+        report.append({
+            "label": f"Save character load refresh redirect (0x{site:x})",
+            "offset": site,
+            "length": 5,
         })
 
     if len(changed) != len(alpha):

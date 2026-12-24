@@ -127,6 +127,10 @@ class NativeV26ResourcesTests(unittest.TestCase):
                 by_path["Chars/0001.chr"][:24],
             )
             self.assertEqual(
+                by_path["Chars/0001.chr"][24:48],
+                native.invert(b"Bala Evil Eye") + b"\xFF" * (24 - len(b"Bala Evil Eye")),
+            )
+            self.assertEqual(
                 by_path["Chars/0001.chr"][48:58],
                 native.invert(b"Bala") + b"\xFF" * 6,
             )

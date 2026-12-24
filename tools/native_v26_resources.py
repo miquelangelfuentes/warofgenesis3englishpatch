@@ -209,6 +209,9 @@ def compile_characters(game: Path) -> list[tuple[str, bytes, str, list[dict], st
             if replacement != record[:24]:
                 updated[:24] = replacement
                 changes.append({"label": f"Character {filename} full", "offset": 0, "length": 24})
+            if replacement != record[24:48]:
+                updated[24:48] = replacement
+                changes.append({"label": f"Character {filename} eng", "offset": 24, "length": 24})
 
         english_short = CHARACTER_NAME_OVERRIDES.get(korean_short) or full_name_map.get(korean_short, "")
         if not english_short and english_full:

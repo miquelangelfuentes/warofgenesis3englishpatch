@@ -147,10 +147,12 @@ class ReplacementTests(unittest.TestCase):
             buf[reloc_off : reloc_off + 2] = struct.pack("<H", reloc_val)
         for site, orig, _ in native.STATUS_NAME_CALL_SITES:
             buf[site : site + 6] = orig
+        for site, orig in native.CHAR_SAV_REFRESH_CALL_SITES:
+            buf[site : site + 5] = orig
 
         after, report = native.apply_alpha_pe_enhancements(bytes(buf))
         self.assertEqual(len(after), len(buf))
-        self.assertEqual(len(report), 15)
+        self.assertEqual(len(report), 20)
         self.assertEqual(
             after[native.FULL_WINDOW_TITLE_RAW : native.FULL_WINDOW_TITLE_RAW + 31],
             b"The War of Genesis III: Part 1\0",
@@ -175,6 +177,14 @@ class ReplacementTests(unittest.TestCase):
         self.assertEqual(after[0x918E3 : 0x918E9], bytes.fromhex("e8 bd 12 07 00 90"))
         self.assertEqual(after[0xBB76D : 0xBB773], bytes.fromhex("e8 2e 74 04 00 90"))
         self.assertEqual(after[0xCBA40 : 0xCBA46], bytes.fromhex("e8 5b 71 03 00 90"))
+        self.assertEqual(
+            after[native.CHAR_SAV_REFRESH_STUB_RAW : native.CHAR_SAV_REFRESH_STUB_RAW + 233],
+            native.CHAR_SAV_REFRESH_STUB,
+        )
+        self.assertEqual(after[0x34134 : 0x34139], bytes.fromhex("e8 87 ea 0c 00"))
+        self.assertEqual(after[0x9F07D : 0x9F082], bytes.fromhex("e8 3e 3b 06 00"))
+        self.assertEqual(after[0xAD774 : 0xAD779], bytes.fromhex("e8 47 54 05 00"))
+        self.assertEqual(after[0xB4B42 : 0xB4B47], bytes.fromhex("e8 79 e0 04 00"))
 
         bad = bytearray(buf)
         bad[0x19500] ^= 0xFF
@@ -190,6 +200,11 @@ class ReplacementTests(unittest.TestCase):
         bad_status[0xBB76D] ^= 0xFF
         with self.assertRaisesRegex(native.NativePatchError, "Unexpected status name bytes"):
             native.apply_alpha_pe_enhancements(bytes(bad_status))
+
+        bad_sav = bytearray(buf)
+        bad_sav[0xAD774] ^= 0xFF
+        with self.assertRaisesRegex(native.NativePatchError, "Unexpected save character load call bytes"):
+            native.apply_alpha_pe_enhancements(bytes(bad_sav))
 
     def test_reject_missing_duplicate_overlong_and_overlap(self):
         with self.assertRaisesRegex(native.NativePatchError, "not found"):

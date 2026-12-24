@@ -704,7 +704,7 @@
   {
     "id": "table-4a1aa908c13bb810",
     "source_hex": "3827484d4a1adf4e164243ffffffffffffffffffffffffff",
-    "english": "Herald Gibson",
+    "english": "Harold Gibson",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0304 full",
@@ -1091,7 +1091,7 @@
   {
     "id": "table-34d5917db0fc419d",
     "source_hex": "3a56475142453943412cdf47214a0f3b5effffffffffffff",
-    "english": "Chrystian de Medich",
+    "english": "Christian de Medici",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0065 full",
@@ -1100,7 +1100,7 @@
   {
     "id": "table-6283326ec3a6ca92",
     "source_hex": "3a56475142453943412cdf4a5adf47214a0f3b5effffffff",
-    "english": "Chrystian de Medich",
+    "english": "Christian de Medici",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0182 full",
@@ -1325,7 +1325,7 @@
   {
     "id": "table-c6c32fb36c9468cc",
     "source_hex": "3b543951474f4b3fdf47214a0f423c4245ffffffffffffff",
-    "english": "Kathrine Medisis",
+    "english": "Catherine de Medici",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0078 full",
@@ -1523,7 +1523,7 @@
   {
     "id": "table-798f2e398fccb67e",
     "source_hex": "3e094e2846513951df46254418ffffffffffffffffffffff",
-    "english": "DR.Sigmund",
+    "english": "Dr. Sigmund",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0034 full",
@@ -1532,7 +1532,7 @@
   {
     "id": "table-62de31ff38532483",
     "source_hex": "3e094e2846513951ffff",
-    "english": "DR.Sigmund",
+    "english": "Sigmund",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0034 short",
@@ -1595,7 +1595,7 @@
   {
     "id": "table-6c2ffd8aa0779e34",
     "source_hex": "3e2d4137df3b543951490c3f333951ffffffffffffffffff",
-    "english": "Joan Kartright",
+    "english": "Joan Cartwright",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0297 full",
@@ -1694,7 +1694,7 @@
   {
     "id": "table-a1209407ef91bc61",
     "source_hex": "3f2542453924df39564b0affffffffffffffffffffffffff",
-    "english": "Jasper Tuder",
+    "english": "Jasper Tudor",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0054 full",
@@ -1739,7 +1739,7 @@
   {
     "id": "table-c4812e5688340acd",
     "source_hex": "3f333f254558df4a5adf47214a0f3b5effffffffffffffff",
-    "english": "Isabel de Medich",
+    "english": "Isabel de Medici",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0066 full",
@@ -1802,7 +1802,7 @@
   {
     "id": "table-b159328f6f44e35b",
     "source_hex": "3f3347494a1adf405e4a1adf3e07df3f234e1dffffffffff",
-    "english": "Imad ed Din Zangi",
+    "english": "Imad ad-Din Zangi",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0020 full",
@@ -1811,7 +1811,7 @@
   {
     "id": "table-90f9262cc19671cc",
     "source_hex": "3f334e284c55394341114245ffffffffffffffffffffffff",
-    "english": "Ignatears",
+    "english": "Ignatius",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0028 full",
@@ -1820,7 +1820,7 @@
   {
     "id": "table-a8bf55e83c82851c",
     "source_hex": "3f334e284c55ffffffff",
-    "english": "Ignatears",
+    "english": "Ignatius",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0028 short",
@@ -1829,7 +1829,7 @@
   {
     "id": "table-fd27d8e87f4561d1",
     "source_hex": "3f5547514109df38133f334245393c4245ffffffffffffff",
-    "english": "Willam Heistings",
+    "english": "William Hastings",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0181 full",
@@ -1856,7 +1856,7 @@
   {
     "id": "table-9df1480ab609f649",
     "source_hex": "4009490bffffffffffff",
-    "english": "Warock",
+    "english": "Warlock",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0229 short",
@@ -1865,7 +1865,7 @@
   {
     "id": "table-a7506487910e4466",
     "source_hex": "4009490bffffffffffffffffffffffffffffffffffffffff",
-    "english": "Warock",
+    "english": "Warlock",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0229 full",
@@ -2369,7 +2369,7 @@
   {
     "id": "table-e43812dae4854673",
     "source_hex": "403f42454747df4b564751393b4401ffffffffffffffffff",
-    "english": "Osman Nurifasha",
+    "english": "Osman Nuri Pasha",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0592 full",
@@ -2540,7 +2540,7 @@
   {
     "id": "table-06028cba5f6c2ccd",
     "source_hex": "411edf3e09424b3b54ffffffffffffffffffffffffffffff",
-    "english": "Yan Zisuka",
+    "english": "Jan Zizka",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0479 full",
@@ -2549,7 +2549,7 @@
   {
     "id": "table-263feb185d91db7d",
     "source_hex": "411effffffffffffffff",
-    "english": "Yan Zisuka",
+    "english": "Jan",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0479 short",
@@ -2576,7 +2576,7 @@
   {
     "id": "table-9206d78969c91d70",
     "source_hex": "41343e594515475cdf402fdf46543b544620490cffffffff",
-    "english": "Mukabala",
+    "english": "Al-Jabr wal-Muqabala",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0013 full",
@@ -2585,7 +2585,7 @@
   {
     "id": "table-dcb1d2c7c251638e",
     "source_hex": "41343e594515475cffff",
-    "english": "Mukabala",
+    "english": "Al-Jabr",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0013 short",
@@ -2594,7 +2594,7 @@
   {
     "id": "table-c4b7fe5eca7d8385",
     "source_hex": "4134462639434b30df4a5adf47214a0f3b5effffffffffff",
-    "english": "Albatini de Medich",
+    "english": "Albatini de Medici",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0064 full",
@@ -2630,7 +2630,7 @@
   {
     "id": "table-714374e30445dae4",
     "source_hex": "4134df3f334245393b37084b30ffffffffffffffffffffff",
-    "english": "Al Isfahini",
+    "english": "Al-Isfahani",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0022 full",
@@ -2981,7 +2981,7 @@
   {
     "id": "table-4b845b06d0240061",
     "source_hex": "413942453951484ddf42453a3d39083951ffffffffffffff",
-    "english": "Astral Stafort",
+    "english": "Astral Stafford",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0102 full",
@@ -3026,7 +3026,7 @@
   {
     "id": "table-bd5dca208fb1df10",
     "source_hex": "41394a314245df455c3f33ffffffffffffffffffffffffff",
-    "english": "Adus Bay",
+    "english": "Adus Bey",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0017 full",
@@ -3035,7 +3035,7 @@
   {
     "id": "table-fd752a375a4fe42c",
     "source_hex": "41394a314245ffffffff",
-    "english": "Adus Bay",
+    "english": "Adus",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0017 short",
@@ -3044,7 +3044,7 @@
   {
     "id": "table-46af3042d68353de",
     "source_hex": "41394a57490c3f334a5adf40134a1a450bffffffffffffff",
-    "english": "Adelide Woodvile",
+    "english": "Adelaide Woodville",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0180 full",
@@ -3188,7 +3188,7 @@
   {
     "id": "table-3e4b75962da25b26",
     "source_hex": "42364c25df485a46093951ffffffffffffffffffffffffff",
-    "english": "Simnel Rambert",
+    "english": "Lambert Simnel",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0062 full",
@@ -3764,7 +3764,7 @@
   {
     "id": "table-3acea5adc7d2fffb",
     "source_hex": "44183838df4134df4a0d",
-    "english": "Ssi Al Din",
+    "english": "Safi",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0009 short",
@@ -3773,7 +3773,7 @@
   {
     "id": "table-6cbd01ce0d844555",
     "source_hex": "44183838df4134df4a0dffffffffffffffffffffffffffff",
-    "english": "Ssi Al Din",
+    "english": "Safi al-Din",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0009 full",
@@ -4268,7 +4268,7 @@
   {
     "id": "table-4a6303c1f9bd5cd6",
     "source_hex": "4609470c3951df4b144f07ffffffffffffffffffffffffff",
-    "english": "Grandduke of Beamont",
+    "english": "Grand Duke of Beaumont",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0356 full",
@@ -4367,7 +4367,7 @@
   {
     "id": "table-daa6c33d820a24c0",
     "source_hex": "4620490cdf4a0fdf405e450bdf41393f33ffffffffffffff",
-    "english": "Bala Evil Eye",
+    "english": "Vala di Evilai",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0005 full",
@@ -4403,7 +4403,7 @@
   {
     "id": "table-23fa06349e63fb71",
     "source_hex": "46263f33403c490cdf38133f334245393c4245ffffffffff",
-    "english": "Viola Heistings",
+    "english": "Viola Hastings",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0051 full",
@@ -4412,7 +4412,7 @@
   {
     "id": "table-dfbc041682939644",
     "source_hex": "46333b54405b4831df383040094a1affffffffffffffffff",
-    "english": "Michaelo haward",
+    "english": "Michael Howard",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0050 full",
@@ -4484,7 +4484,7 @@
   {
     "id": "table-71a2a224441dc9d8",
     "source_hex": "4654393b4418ffffffff",
-    "english": "Al Mufasa",
+    "english": "Mufasa",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0014 short",
@@ -4502,7 +4502,7 @@
   {
     "id": "table-8b5dc81e5fa488c5",
     "source_hex": "46543b54393bffffffff",
-    "english": "Mukafa",
+    "english": "Mukaffa",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0002 short",
@@ -4511,7 +4511,7 @@
   {
     "id": "table-5ec839f82b68a466",
     "source_hex": "46543b54393bffffffffffffffffffffffffffffffffffff",
-    "english": "Mukafa",
+    "english": "Mukaffa",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0002 full",
@@ -4520,7 +4520,7 @@
   {
     "id": "table-50953b3dc30ccaea",
     "source_hex": "470f4f38df475cdf391b3f33ffffffffffffffffffffffff",
-    "english": "Morgan le Feye",
+    "english": "Morgan le Fay",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0044 full",
@@ -4547,7 +4547,7 @@
   {
     "id": "table-8f549a625997251d",
     "source_hex": "47443b21ffffffffffff",
-    "english": "Malcom",
+    "english": "Malcolm",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0060 short",
@@ -4556,7 +4556,7 @@
   {
     "id": "table-db4f471376194b99",
     "source_hex": "47443b21ffffffffffffffffffffffffffffffffffffffff",
-    "english": "Malcom",
+    "english": "Malcolm",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0060 full",
@@ -4682,7 +4682,7 @@
   {
     "id": "table-45e144d8e2aa2484",
     "source_hex": "47513b5effffffffffff",
-    "english": "Rich",
+    "english": "Lich",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0599 short",
@@ -4691,7 +4691,7 @@
   {
     "id": "table-fc7f8c57670ec44f",
     "source_hex": "47513b5effffffffffffffffffffffffffffffffffffffff",
-    "english": "Rich",
+    "english": "Lich",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0294 full",
@@ -4736,7 +4736,7 @@
   {
     "id": "table-c13e0fa6d6a54425",
     "source_hex": "48183a56df382e4341ffffffffffffffffffffffffffffff",
-    "english": "Ruke Hansen",
+    "english": "Luke Hansen",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0061 full",
@@ -4817,7 +4817,7 @@
   {
     "id": "table-20b5a7e9c0a49ab6",
     "source_hex": "4831455c475cdf4a0f42453b54475cffffffffffffffffff",
-    "english": "Robere Discard",
+    "english": "Robert Discard",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0043 full",
@@ -4871,7 +4871,7 @@
   {
     "id": "table-8c82e8d292c46b5f",
     "source_hex": "4846403f4c55475c4a4adf405b383642453a19ffffffffff",
-    "english": "Reonardo Elfinston",
+    "english": "Leonardo Elphinstone",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0305 full",
@@ -5105,7 +5105,7 @@
   {
     "id": "table-d3fccfd99f454e91",
     "source_hex": "4a0f4137df4a1adf385540323943405effffffffffffffff",
-    "english": "Dian de Fuatier",
+    "english": "Diane de Poitiers",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0079 full",
@@ -5114,7 +5114,7 @@
   {
     "id": "table-908bce190efcd259",
     "source_hex": "4a4a3f04ffffffffffff",
-    "english": "Theif",
+    "english": "Thief",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0610 short",
@@ -5123,7 +5123,7 @@
   {
     "id": "table-c43dbe044e833a5a",
     "source_hex": "4a4a3f04ffffffffffffffffffffffffffffffffffffffff",
-    "english": "Theif",
+    "english": "Thief",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0610 full",
@@ -5294,7 +5294,7 @@
   {
     "id": "table-61ead7afc32cb4e7",
     "source_hex": "4b56475cdf405e4a1adf4a0dffffffffffffffffffffffff",
-    "english": "Nur ed Din",
+    "english": "Nur ad-Din",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0021 full",
@@ -5303,7 +5303,7 @@
   {
     "id": "table-dfa0ada14d28bbd3",
     "source_hex": "4b56475cffffffffffff",
-    "english": "Nur ed Din",
+    "english": "Nur",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0021 short",
@@ -5321,7 +5321,7 @@
   {
     "id": "table-f4abeb749b636b84",
     "source_hex": "4c1439083a56df373b3f24ffffffffffffffffffffffffff",
-    "english": "Marquis Norfork",
+    "english": "Marquis Norfolk",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0048 full",
@@ -5420,7 +5420,7 @@
   {
     "id": "table-b578688f9f2ae5f4",
     "source_hex": "4e1d393b4904ffffffff",
-    "english": "Gipayrang",
+    "english": "Giparang",
     "encoding": "inverted",
     "width": 10,
     "context": "Character 0620 short",
@@ -5429,7 +5429,7 @@
   {
     "id": "table-f4189f08af569887",
     "source_hex": "4e1d393b4904ffffffffffffffffffffffffffffffffffff",
-    "english": "Gipayrang",
+    "english": "Giparang",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0620 full",
@@ -5636,7 +5636,7 @@
   {
     "id": "table-a5f31ece617e3b4d",
     "source_hex": "522ebfa4c7c9bdbac5e60000000000000000000000000000",
-    "english": "Reonardo Elfinston",
+    "english": "Leonardo Elphinstone",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0038 full",
@@ -5645,7 +5645,7 @@
   {
     "id": "table-593f85389f5c9953",
     "source_hex": "add1405b383642453a19ffffffffffffffffffffffffffff",
-    "english": "Reonardo Elfinston",
+    "english": "Leonardo Elphinstone",
     "encoding": "inverted",
     "width": 24,
     "context": "Character 0038 full",
@@ -5852,7 +5852,7 @@
   {
     "id": "table-ba6b99603e424be9",
     "source_hex": "b1e2c6c4b6fb00000000",
-    "english": "Gipayrang",
+    "english": "Giparang",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0620 short",
@@ -5861,7 +5861,7 @@
   {
     "id": "table-b38b57284dcaa38a",
     "source_hex": "b1e2c6c4b6fb000000000000000000000000000000000000",
-    "english": "Gipayrang",
+    "english": "Giparang",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0620 full",
@@ -5960,7 +5960,7 @@
   {
     "id": "table-0af7ec5d2e8f7284",
     "source_hex": "b3ebc6f7c5a920c8c4c0db00000000000000000000000000",
-    "english": "Marquis Norfork",
+    "english": "Marquis Norfolk",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0048 full",
@@ -5978,7 +5978,7 @@
   {
     "id": "table-0adb48cf8ecd850c",
     "source_hex": "b4a9b8a3000000000000",
-    "english": "Nur ed Din",
+    "english": "Nur",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0021 short",
@@ -5987,7 +5987,7 @@
   {
     "id": "table-8f2021fd35d36feb",
     "source_hex": "b4a9b8a320bfa1b5e520b5f2000000000000000000000000",
-    "english": "Nur ed Din",
+    "english": "Nur ad-Din",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0021 full",
@@ -6158,7 +6158,7 @@
   {
     "id": "table-4da1c2a7543c462e",
     "source_hex": "b5b5c0fb000000000000",
-    "english": "Theif",
+    "english": "Thief",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0610 short",
@@ -6167,7 +6167,7 @@
   {
     "id": "table-6b5dc907834b5941",
     "source_hex": "b5b5c0fb0000000000000000000000000000000000000000",
-    "english": "Theif",
+    "english": "Thief",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0610 full",
@@ -6176,7 +6176,7 @@
   {
     "id": "table-44a79138df1c51d2",
     "source_hex": "b5f0bec820b5e520c7aabfcdc6bcbfa10000000000000000",
-    "english": "Dian de Fuatier",
+    "english": "Diane de Poitiers",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0079 full",
@@ -6410,7 +6410,7 @@
   {
     "id": "table-426d568630e3d76f",
     "source_hex": "b7b9bfc0b3aab8a3b5b520bfa4c7c9bdbac5e60000000000",
-    "english": "Reonardo Elfinston",
+    "english": "Leonardo Elphinstone",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0305 full",
@@ -6464,7 +6464,7 @@
   {
     "id": "table-77c543cd8dda423c",
     "source_hex": "b7cebaa3b8a320b5f0bdbac4abb8a3000000000000000000",
-    "english": "Robere Discard",
+    "english": "Robert Discard",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0043 full",
@@ -6545,7 +6545,7 @@
   {
     "id": "table-50a6f558f0f64e59",
     "source_hex": "b7e7c5a920c7d1bcbe000000000000000000000000000000",
-    "english": "Ruke Hansen",
+    "english": "Luke Hansen",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0061 full",
@@ -6590,7 +6590,7 @@
   {
     "id": "table-baf72285c467d9ce",
     "source_hex": "b8aec4a1000000000000",
-    "english": "Rich",
+    "english": "Lich",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0599 short",
@@ -6599,7 +6599,7 @@
   {
     "id": "table-548880ec87cc19ca",
     "source_hex": "b8aec4a10000000000000000000000000000000000000000",
-    "english": "Rich",
+    "english": "Lich",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0294 full",
@@ -6725,7 +6725,7 @@
   {
     "id": "table-e519914556326134",
     "source_hex": "b8bbc4de000000000000",
-    "english": "Malcom",
+    "english": "Malcolm",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0060 short",
@@ -6734,7 +6734,7 @@
   {
     "id": "table-b8faa3327de89475",
     "source_hex": "b8bbc4de0000000000000000000000000000000000000000",
-    "english": "Malcom",
+    "english": "Malcolm",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0060 full",
@@ -6761,7 +6761,7 @@
   {
     "id": "table-9db092b069cfa787",
     "source_hex": "b8f0b0c720b8a320c6e4c0cc000000000000000000000000",
-    "english": "Morgan le Feye",
+    "english": "Morgan le Fay",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0044 full",
@@ -6770,7 +6770,7 @@
   {
     "id": "table-4c2001217b225a9b",
     "source_hex": "b9abc4abc6c400000000",
-    "english": "Mukafa",
+    "english": "Mukaffa",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0002 short",
@@ -6779,7 +6779,7 @@
   {
     "id": "table-7b34efd9c65b8833",
     "source_hex": "b9abc4abc6c4000000000000000000000000000000000000",
-    "english": "Mukafa",
+    "english": "Mukaffa",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0002 full",
@@ -6797,7 +6797,7 @@
   {
     "id": "table-7c4a36cc48011a7d",
     "source_hex": "b9abc6c4bbe700000000",
-    "english": "Al Mufasa",
+    "english": "Mufasa",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0014 short",
@@ -6869,7 +6869,7 @@
   {
     "id": "table-ee3cffb35a1fb7c1",
     "source_hex": "b9ccc4abbfa4b7ce20c7cfbff6b5e5000000000000000000",
-    "english": "Michaelo haward",
+    "english": "Michael Howard",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0050 full",
@@ -6878,7 +6878,7 @@
   {
     "id": "table-30d538cd7e844df7",
     "source_hex": "b9d9c0ccbfc3b6f320c7ecc0ccbdbac6c3bdba0000000000",
-    "english": "Viola Heistings",
+    "english": "Viola Hastings",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0051 full",
@@ -6914,7 +6914,7 @@
   {
     "id": "table-21d2d101a046bd51",
     "source_hex": "b9dfb6f320b5f020bfa1baf420bec6c0cc00000000000000",
-    "english": "Bala Evil Eye",
+    "english": "Vala di Evilai",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0005 full",
@@ -7013,7 +7013,7 @@
   {
     "id": "table-87c9920147e52b76",
     "source_hex": "b9f6b8f3c6ae20b4ebb0f800000000000000000000000000",
-    "english": "Grandduke of Beamont",
+    "english": "Grand Duke of Beaumont",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0356 full",
@@ -7508,7 +7508,7 @@
   {
     "id": "table-3699eae34181361c",
     "source_hex": "bbe7c7c720becb20b5f2",
-    "english": "Ssi Al Din",
+    "english": "Safi",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0009 short",
@@ -7517,7 +7517,7 @@
   {
     "id": "table-0c469b61c0ab7574",
     "source_hex": "bbe7c7c720becb20b5f20000000000000000000000000000",
-    "english": "Ssi Al Din",
+    "english": "Safi al-Din",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0009 full",
@@ -8093,7 +8093,7 @@
   {
     "id": "table-cd3f0d23957f5654",
     "source_hex": "bdc9b3da20b7a5b9f6c6ae00000000000000000000000000",
-    "english": "Simnel Rambert",
+    "english": "Lambert Simnel",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0062 full",
@@ -8237,7 +8237,7 @@
   {
     "id": "table-137c6af44ca87416",
     "source_hex": "bec6b5a8b6f3c0ccb5a520bfecb5e5baf400000000000000",
-    "english": "Adelide Woodvile",
+    "english": "Adelaide Woodville",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0180 full",
@@ -8246,7 +8246,7 @@
   {
     "id": "table-6d7052bc3a91aad3",
     "source_hex": "bec6b5cebdba00000000",
-    "english": "Adus Bay",
+    "english": "Adus",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0017 short",
@@ -8255,7 +8255,7 @@
   {
     "id": "table-9e2895883d40f636",
     "source_hex": "bec6b5cebdba20baa3c0cc00000000000000000000000000",
-    "english": "Adus Bay",
+    "english": "Adus Bey",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0017 full",
@@ -8300,7 +8300,7 @@
   {
     "id": "table-a5d13b156d3f2ebf",
     "source_hex": "bec6bdbac6aeb7b220bdbac5c2c6f7c6ae00000000000000",
-    "english": "Astral Stafort",
+    "english": "Astral Stafford",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0102 full",
@@ -8651,7 +8651,7 @@
   {
     "id": "table-2dfeb855e4184df6",
     "source_hex": "becb20c0ccbdbac6c4c8f7b4cf0000000000000000000000",
-    "english": "Al Isfahini",
+    "english": "Al-Isfahani",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0022 full",
@@ -8687,7 +8687,7 @@
   {
     "id": "table-9ad745cdb6577998",
     "source_hex": "becbb9d9c6bcb4cf20b5a520b8deb5f0c4a1000000000000",
-    "english": "Albatini de Medich",
+    "english": "Albatini de Medici",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0064 full",
@@ -8696,7 +8696,7 @@
   {
     "id": "table-5b7141cf5b441e44",
     "source_hex": "becbc1a6baeab8a30000",
-    "english": "Mukabala",
+    "english": "Al-Jabr",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0013 short",
@@ -8705,7 +8705,7 @@
   {
     "id": "table-76c6c492caa3538f",
     "source_hex": "becbc1a6baeab8a320bfd020b9abc4abb9dfb6f300000000",
-    "english": "Mukabala",
+    "english": "Al-Jabr wal-Muqabala",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0013 full",
@@ -8732,7 +8732,7 @@
   {
     "id": "table-3d00731023b851de",
     "source_hex": "bee10000000000000000",
-    "english": "Yan Zisuka",
+    "english": "Jan",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0479 short",
@@ -8741,7 +8741,7 @@
   {
     "id": "table-1c3cdfb6cb4de7d1",
     "source_hex": "bee120c1f6bdb4c4ab000000000000000000000000000000",
-    "english": "Yan Zisuka",
+    "english": "Jan Zizka",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0479 full",
@@ -8912,7 +8912,7 @@
   {
     "id": "table-f88672c46ee5f5fc",
     "source_hex": "bfc0bdbab8b820b4a9b8aec6c4bbfe000000000000000000",
-    "english": "Osman Nurifasha",
+    "english": "Osman Nuri Pasha",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0592 full",
@@ -9416,7 +9416,7 @@
   {
     "id": "table-60ee537877ef1413",
     "source_hex": "bff6b6f4000000000000",
-    "english": "Warock",
+    "english": "Warlock",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0229 short",
@@ -9425,7 +9425,7 @@
   {
     "id": "table-0be69f844fbe78b0",
     "source_hex": "bff6b6f40000000000000000000000000000000000000000",
-    "english": "Warock",
+    "english": "Warlock",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0229 full",
@@ -9452,7 +9452,7 @@
   {
     "id": "table-958123ccbf9cfabc",
     "source_hex": "c0aab8aebef620c7ecc0ccbdbac6c3bdba00000000000000",
-    "english": "Willam Heistings",
+    "english": "William Hastings",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0181 full",
@@ -9461,7 +9461,7 @@
   {
     "id": "table-a14e57e30e43bba4",
     "source_hex": "c0ccb1d7b3aa00000000",
-    "english": "Ignatears",
+    "english": "Ignatius",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0028 short",
@@ -9470,7 +9470,7 @@
   {
     "id": "table-f746e3ae8c63e8b0",
     "source_hex": "c0ccb1d7b3aac6bcbeeebdba000000000000000000000000",
-    "english": "Ignatears",
+    "english": "Ignatius",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0028 full",
@@ -9479,7 +9479,7 @@
   {
     "id": "table-cab9c4d10d933949",
     "source_hex": "c0ccb8b6b5e520bfa1b5e520c1f820c0dcb1e20000000000",
-    "english": "Imad ed Din Zangi",
+    "english": "Imad ad-Din Zangi",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0020 full",
@@ -9542,7 +9542,7 @@
   {
     "id": "table-ed161d5d5c52b053",
     "source_hex": "c0ccc0dabaa720b5a520b8deb5f0c4a10000000000000000",
-    "english": "Isabel de Medich",
+    "english": "Isabel de Medici",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0066 full",
@@ -9587,7 +9587,7 @@
   {
     "id": "table-fdd4261abf044082",
     "source_hex": "c0dabdbac6db20c6a9b4f500000000000000000000000000",
-    "english": "Jasper Tuder",
+    "english": "Jasper Tudor",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0054 full",
@@ -9686,7 +9686,7 @@
   {
     "id": "table-28d1012ebe83f771",
     "source_hex": "c1d2bec820c4abc6aeb6f3c0ccc6ae000000000000000000",
-    "english": "Joan Kartright",
+    "english": "Joan Cartwright",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0297 full",
@@ -9749,7 +9749,7 @@
   {
     "id": "table-918d4540aac3347e",
     "source_hex": "c1f6b1d7b9aec6ae0000",
-    "english": "DR.Sigmund",
+    "english": "Sigmund",
     "encoding": "decoded",
     "width": 10,
     "context": "Character 0034 short",
@@ -9758,7 +9758,7 @@
   {
     "id": "table-6eecaefd6fbbd80f",
     "source_hex": "c1f6b1d7b9aec6ae20b9dabbe70000000000000000000000",
-    "english": "DR.Sigmund",
+    "english": "Dr. Sigmund",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0034 full",
@@ -9956,7 +9956,7 @@
   {
     "id": "table-bef7e9376d8a6c79",
     "source_hex": "c4abc6aeb8b0b4c020b8deb5f0bdc3bdba00000000000000",
-    "english": "Kathrine Medisis",
+    "english": "Catherine de Medici",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0078 full",
@@ -10181,7 +10181,7 @@
   {
     "id": "table-c2d73f93094eb8ca",
     "source_hex": "c5a9b8aebdbac6bcbed320b5a520b8deb5f0c4a100000000",
-    "english": "Chrystian de Medich",
+    "english": "Christian de Medici",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0182 full",
@@ -10190,7 +10190,7 @@
   {
     "id": "table-00c06d370d7b5978",
     "source_hex": "c5a9b8aebdbac6bcbed320b8deb5f0c4a100000000000000",
-    "english": "Chrystian de Medich",
+    "english": "Christian de Medici",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0065 full",
@@ -10577,7 +10577,7 @@
   {
     "id": "table-2b5b5131f4d6a97a",
     "source_hex": "c7d8b7b2b5e520b1e9bdbc00000000000000000000000000",
-    "english": "Herald Gibson",
+    "english": "Harold Gibson",
     "encoding": "decoded",
     "width": 24,
     "context": "Character 0304 full",

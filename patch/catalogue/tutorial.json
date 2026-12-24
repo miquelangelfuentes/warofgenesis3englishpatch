@@ -2612,7 +2612,7 @@
   {
     "id": "tutorial-0a33c98340ff",
     "source": "근데...기파랑...",
-    "english": "Gipayrang...",
+    "english": "Giparang...",
     "status": "translated",
     "context": "0429.dlg",
     "template": [
@@ -2622,7 +2622,7 @@
       null
     ],
     "translation_index": 3,
-    "baseline_english": "Gipayrang..."
+    "baseline_english": "Giparang..."
   },
   {
     "id": "tutorial-4e5a3d06ee78",
@@ -3797,7 +3797,7 @@
   {
     "id": "tutorial-32dd742b8b8f",
     "source": "그리고,잘 봐둬라!/n이것이 기파랑 최고의 필살기!/n/n/s4위풍당당/s1이다! ",
-    "english": "Watch closely! Gipayrang's greatest move! /s4Majestic Glory/s1!",
+    "english": "Watch closely! Giparang's greatest move! /s4Majestic Glory/s1!",
     "status": "translated",
     "context": "0445.dlg",
     "template": [
@@ -3807,7 +3807,7 @@
       null
     ],
     "translation_index": 3,
-    "baseline_english": "Watch closely! Gipayrang's greatest move! /s4Majestic Glory/s1!"
+    "baseline_english": "Watch closely! Giparang's greatest move! /s4Majestic Glory/s1!"
   },
   {
     "id": "tutorial-7923c7be2851",

@@ -88,7 +88,7 @@ class NativeV26ResourcesTests(unittest.TestCase):
                 v26.compile_dat_tables(game)
 
     def test_field_story_translates_and_rejects_missing_record(self):
-        sample_row = ("/m0[발라]/m1/n테스트", "/m0Bala/m1/nTest", "Field test 01")
+        sample_row = ("/m0[발라]/m1/n테스트", "/m0Vala/m1/nTest", "Field test 01")
         with tempfile.TemporaryDirectory() as temporary:
             game = Path(temporary)
             flds = game / "Flds"
@@ -103,7 +103,7 @@ class NativeV26ResourcesTests(unittest.TestCase):
             self.assertEqual(rel, "Flds/0002.flg")
             self.assertEqual(len(changes), 1)
             self.assertEqual(len(updated), len(b"HEAD" + orig + b"TAIL"))
-            self.assertIn(native.invert(b"/m0Bala/m1/nTest\0"), updated)
+            self.assertIn(native.invert(b"/m0Vala/m1/nTest\0"), updated)
 
             (flds / "0002.flg").write_bytes(b"empty")
             with patch("catalogue_loader.load_group", return_value=[sample_row]):
@@ -118,25 +118,34 @@ class NativeV26ResourcesTests(unittest.TestCase):
             (chars / "0000.chr").write_bytes(make_chr("살라딘", "Salad", "살라딘"))
             (chars / "0001.chr").write_bytes(make_chr("발라 디 에빌 아이", "BalaEye", "발라"))
             (chars / "0002.chr").write_bytes(make_chr("플랑드르 백작", "Earl Flandre", "플랑드르"))
+            (chars / "0003.chr").write_bytes(make_chr("사피 알 딘", "Ssi Al Din", "사피 알 딘"))
             results = v26.compile_characters(game)
             by_path = {r[0]: r[1] for r in results}
             self.assertIn(native.invert(b"Saladin") + b"\xFF" * (24 - 7), by_path["Chars/0000.chr"][:24])
             self.assertIn(native.invert(b"Saladin") + b"\xFF" * (10 - 7), by_path["Chars/0000.chr"][48:58])
             self.assertIn(
-                native.invert(b"Bala Evil Eye") + b"\xFF" * (24 - len(b"Bala Evil Eye")),
+                native.invert(b"Vala di Evilai") + b"\xFF" * (24 - len(b"Vala di Evilai")),
                 by_path["Chars/0001.chr"][:24],
             )
             self.assertEqual(
                 by_path["Chars/0001.chr"][24:48],
-                native.invert(b"Bala Evil Eye") + b"\xFF" * (24 - len(b"Bala Evil Eye")),
+                native.invert(b"Vala di Evilai") + b"\xFF" * (24 - len(b"Vala di Evilai")),
             )
             self.assertEqual(
                 by_path["Chars/0001.chr"][48:58],
-                native.invert(b"Bala") + b"\xFF" * 6,
+                native.invert(b"Vala") + b"\xFF" * 6,
             )
             self.assertEqual(
                 by_path["Chars/0002.chr"][48:58],
                 native.invert(b"Earl Fland"),
+            )
+            self.assertEqual(
+                by_path["Chars/0003.chr"][:24],
+                native.invert(b"Safi al-Din") + b"\xFF" * (24 - len(b"Safi al-Din")),
+            )
+            self.assertEqual(
+                by_path["Chars/0003.chr"][48:58],
+                native.invert(b"Safi") + b"\xFF" * 6,
             )
             for data in by_path.values():
                 stored = struct.unpack_from("<H", data, 173)[0]

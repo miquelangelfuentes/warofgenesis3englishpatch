@@ -270,11 +270,11 @@ OPENING_SPEAKER_BY_RECORD = {
 OPENING_SPEAKER_NAME_MAP = {
     "살라딘": "Saladin",
     "알 무파사": "Al Mufasa",
-    "발라": "Bala",
+    "발라": "Vala",
     "마르자나 ": "Marzana",
     "샤프리야르": "Shahriyar",
-    "무카파": "Mukafa",
-    "무카발라": "Mukabala",
+    "무카파": "Mukaffa",
+    "무카발라": "Muqabala",
 }
 
 from catalogue_loader import load_group

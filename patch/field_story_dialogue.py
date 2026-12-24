@@ -11,7 +11,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[발라]/m1/n이대로 정면으로 공격하는 것은 자살행위나 다름이 없습니다.",
-        "/m0Bala/m1/nA frontal attack would be suicide.",
+        "/m0Vala/m1/nA frontal attack would be suicide.",
         "Field record 02",
     ),
     (
@@ -21,7 +21,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[무카파]/m1/n이곳은...",
-        "/m0Mukafa/m1/nHere...",
+        "/m0Mukaffa/m1/nHere...",
         "Field record 04",
     ),
     (
@@ -36,7 +36,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[발라]/m1/n카디스요새에 이런 통로가 있다는 이야기는 못 들었었는데...",
-        "/m0Bala/m1/nI never heard of a passage in Cardis Fortress...",
+        "/m0Vala/m1/nI never heard of a passage in Cardis Fortress...",
         "Field record 07",
     ),
     (
@@ -46,7 +46,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[발라]/m1/n아닙니다. 너무 뜻밖이어서.../n대장이 이런 곳의 통로를 알고 있을 줄이야...",
-        "/m0Bala/m1/nNo. It was unexpected.../nI never thought you knew this passage...",
+        "/m0Vala/m1/nNo. It was unexpected.../nI never thought you knew this passage...",
         "Field record 09",
     ),
     (
@@ -58,7 +58,7 @@ FIELD_STORY_RECORD_MAP = [
     # Disc 0 tutorial introduction in Flds member 0011.flg.
     (
         "/m0[기파랑]/m1/n어디보자....생각보다 몸이 왜소하군.",
-        "/m0Gipayrang/m1/nHmm... Smaller than I expected.",
+        "/m0Giparang/m1/nHmm... Smaller than I expected.",
         "Tutorial intro 01",
     ),
     (
@@ -68,7 +68,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n투르에서 살아가려면 앞으로 피땀좀 흘려야 겠는걸.",
-        "/m0Gipayrang/m1/nLife in Tour will take sweat and blood.",
+        "/m0Giparang/m1/nLife in Tour will take sweat and blood.",
         "Tutorial intro 03",
     ),
     (
@@ -78,7 +78,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n좋아! 마음가짐이 됐군./n그럼 바로 시작하자고.",
-        "/m0Gipayrang/m1/nGood! You are ready./nThen let us begin.",
+        "/m0Giparang/m1/nGood! You are ready./nThen let us begin.",
         "Tutorial intro 05",
     ),
     (
@@ -88,7 +88,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n왜...그런걸 물어보지?/n겁이 나나?",
-        "/m0Gipayrang/m1/nWhy ask?/nAre you afraid?",
+        "/m0Giparang/m1/nWhy ask?/nAre you afraid?",
         "Tutorial intro 07",
     ),
     (
@@ -98,7 +98,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n하하하하....하지만 조금은 각오하는게 좋을거야./n자 일단 다른곳으로 가자!",
-        "/m0Gipayrang/m1/nHa ha... Better prepare yourself./nFirst, let us go elsewhere!",
+        "/m0Giparang/m1/nHa ha... Better prepare yourself./nFirst, let us go elsewhere!",
         "Tutorial intro 09",
     ),
     (
@@ -108,7 +108,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n무영릉!!....이라는 곳이지.",
-        "/m0Gipayrang/m1/nThe Shadowless Tomb.",
+        "/m0Giparang/m1/nThe Shadowless Tomb.",
         "Tutorial intro 11",
     ),
     (
@@ -118,7 +118,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n한제국에 있는 건데 몬스터들도 있고, 보물도 있고....하여튼 훈련하기에는 최고의 장소지./n좀 위험하기는 하지만 말이야.",
-        "/m0Gipayrang/m1/nIt is in Han, with monsters and treasure./nPerfect for training, though dangerous.",
+        "/m0Giparang/m1/nIt is in Han, with monsters and treasure./nPerfect for training, though dangerous.",
         "Tutorial intro 13",
     ),
     (
@@ -128,7 +128,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n하지만 그곳은 내려가도 내려가도 끝이 없단 말이야. 까딱하단 길을 잃을 수 도 있으니까 조심하라구.",
-        "/m0Gipayrang/m1/nIt seems endless. Stay alert,/nor you may lose your way.",
+        "/m0Giparang/m1/nIt seems endless. Stay alert,/nor you may lose your way.",
         "Tutorial intro 15",
     ),
     (
@@ -138,7 +138,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n죤? 이 꼬마 도룡룡 말하는 건가?/n뭐 나쁘지는 않겠지. 여차하면 비상 식량으로도 쓸수 있고 말이야.",
-        "/m0Gipayrang/m1/nJohn? This little Azi Dahaka?/nFine. It could be emergency food.",
+        "/m0Giparang/m1/nJohn? This little Azi Dahaka?/nFine. It could be emergency food.",
         "Tutorial intro 17",
     ),
     (
@@ -153,7 +153,7 @@ FIELD_STORY_RECORD_MAP = [
     ),
     (
         "/m0[기파랑]/m1/n농담이야 농담. 여하튼 가보자구./n너를 꼭 투르 최고의 용사로 키워 주겠어.",
-        "/m0Gipayrang/m1/nJust joking. Let us go./nI will make you Tour's finest warrior.",
+        "/m0Giparang/m1/nJust joking. Let us go./nI will make you Tour's finest warrior.",
         "Tutorial intro 20",
     ),
 

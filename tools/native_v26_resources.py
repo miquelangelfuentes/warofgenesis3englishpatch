@@ -158,6 +158,11 @@ def compile_field_story(game: Path) -> list[tuple[str, bytes, str, list[dict], s
     return results
 
 
+CHARACTER_SHORT_NAME_OVERRIDES: dict[str, str] = {
+    "사피 알 딘": "Safi",
+}
+
+
 def compile_characters(game: Path) -> list[tuple[str, bytes, str, list[dict], str]]:
     """Translate full (24-byte) and short (10-byte) names in loose 175-byte Chars/*.chr files."""
     from runtime_name_monitor import (
@@ -213,9 +218,15 @@ def compile_characters(game: Path) -> list[tuple[str, bytes, str, list[dict], st
                 updated[24:48] = replacement
                 changes.append({"label": f"Character {filename} eng", "offset": 24, "length": 24})
 
-        english_short = CHARACTER_NAME_OVERRIDES.get(korean_short) or full_name_map.get(korean_short, "")
+        english_short = (
+            CHARACTER_SHORT_NAME_OVERRIDES.get(korean_short)
+            or CHARACTER_NAME_OVERRIDES.get(korean_short)
+            or full_name_map.get(korean_short, "")
+        )
         if not english_short and english_full:
-            english_short = english_full[:10].rstrip()
+            english_short = english_full
+        if english_short and len(english_short.encode("ascii")) > 10:
+            english_short = english_short[:10].rstrip()
         if english_short and any(ord(ch) > 127 for ch in korean_short):
             encoded_short = english_short.encode("ascii")
             if len(encoded_short) <= 10:

@@ -739,7 +739,7 @@ TUTORIAL_DIALOGUE_MAP = [
     ("0429.dlg", 1, "무영릉 14F", "Tomb 14F"),
     ("0429.dlg", 2, "15층으로 통하는 통로발견", "Find route to 15F"),
     ("0429.dlg", 3, "살라딘의 사망", "Saladin falls"),
-    ("0429.dlg", 4, "근데...기파랑...", "Gipayrang..."),
+    ("0429.dlg", 4, "근데...기파랑...", "Giparang..."),
     ("0429.dlg", 5, "왜그래?", "What?"),
     (
         "0429.dlg",
@@ -876,7 +876,7 @@ TUTORIAL_DIALOGUE_MAP = [
         "0445.dlg",
         16,
         "그리고,잘 봐둬라!/n이것이 기파랑 최고의 필살기!/n/n/s4위풍당당/s1이다! ",
-        "Watch closely!/nGipayrang's greatest move!/n/n/s4Majestic Glory/s1!",
+        "Watch closely!/nGiparang's greatest move!/n/n/s4Majestic Glory/s1!",
     ),
     ("0445.dlg", 17, "/s5기파랑!!!", "/s5Gipa!!!"),
     ("0445.dlg", 18, "이정도냐!", "That all?"),

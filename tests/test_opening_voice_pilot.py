@@ -41,7 +41,7 @@ class OpeningVoicePilotTests(unittest.TestCase):
         self.assertIn("epidemic", rows["Opening 25"]["english_candidate"])
         self.assertIn("Muslim followers", rows["Opening 25"]["english_candidate"])
         self.assertNotIn("epidemic", rows["Opening 25"]["english_before"])
-        self.assertEqual(rows["Opening 25"]["speaker"], "Mukabala")
+        self.assertEqual(rows["Opening 25"]["speaker"], "Muqabala")
         self.assertIn("lowly mercenaries", rows["Opening 21"]["english_candidate"])
         self.assertEqual(rows["Opening 14"]["source_controls"], ["/n"])
         self.assertEqual(rows["Opening 07"]["source_controls"], ["/n", "/n", "/n"])

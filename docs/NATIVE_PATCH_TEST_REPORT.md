@@ -1,7 +1,7 @@
 # The War of Genesis III Part 1 - Native Patch Prototype Acceptance Report
 
 **Date:** 2026-11-15  
-**Target Specification:** [`docs/NATIVE_PATCH_PROTOTYPE.md`](https://github.com/miquelangelfuentes/warofgenesis3englishpatch/blob/native-patch/docs/NATIVE_PATCH_PROTOTYPE.md)  
+**Target Specification:** [`docs/NATIVE_PATCH_PROTOTYPE.md`](NATIVE_PATCH_PROTOTYPE.md)  
 **Branch:** `native-patch` (commit `80be25dcb6097243735408d966c4909aef544924`)  
 **Status:** **PASSED / ACCEPTED**
 

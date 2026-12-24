@@ -4,8 +4,8 @@ Public repository for **The War of Genesis III: Part 1** English translation, ta
 
 There are two ways to run the translation:
 
-- **v26 runtime launcher** (stable path, see [Local setup](#local-setup-v26-runtime-launcher)): `v26` is the project's inherited runtime-patching release. It starts your unmodified 1.04a game through Locale Emulator and patches English text into memory (covering the opening, first cave battle, tutorial, UI, items/jobs/abilities/attacks, character names, map labels, and early town scenes).
-- **Experimental `native-patch` installer** (see Milestones 1–4 below): compiles translated dialogue from your own 1.04a files into a separate test copy of the game with backup/uninstall support, and optionally patches `alpha.dll` so you can start Episode 2/3 and cross chapter changes without swapping CDs.
+- **Native patch installer** (recommended, see Milestones 1–4 below): compiles translated dialogue from your own 1.04a files into a separate test copy of the game with backup/uninstall support, and optionally patches `alpha.dll` so you can start Episode 2/3 and cross chapter changes without swapping CDs.
+- **v26 runtime launcher** (legacy stable path, see [Local setup](#local-setup-v26-runtime-launcher)): `v26` is the project's inherited runtime-patching release. It starts your unmodified 1.04a game through Locale Emulator and patches English text into memory (covering the opening, first cave battle, tutorial, UI, items/jobs/abilities/attacks, character names, map labels, and early town scenes).
 
 **Cloud translation workflow:** edit JSON translation entries directly on GitHub, then download a **checkpoint** (a validated ZIP of translation data and tools built by GitHub Actions — separate from the Milestone 4 installer preview ZIP). See [cloud translation and checkpoint reviews](docs/CLOUD_WORKFLOW.md). The repository includes an audited discovery inventory of **8,536 distinct text candidates / 10,329 context-specific occurrences**; these are extracted strings awaiting review, not a complete-script or untranslated-line count.
 
@@ -25,13 +25,13 @@ Older Korean PC releases from this era often fail silently on modern 64-bit Wind
   - Use a Korean [Locale Emulator](https://github.com/xupefei/Locale-Emulator) admin profile to prevent garbled text and scene-transition crashes (required for the v26 runtime launcher; the experimental native patch has only been tested without Locale Emulator on the opening scene).
   - Modern Windows runs the desktop at 32-bit color, which triggers `GENERIC - Current Color Depth is not 16bit` in windowed mode. The repo handles this automatically: the windowed launcher copies in the bundled **DDrawCompat** wrapper (`DesktopColorDepth = 16`), and the transition test helper (`tools/test_native_transitions.ps1`) applies `DWM8And16BitMitigation`, cleaning up on exit. See [display compatibility notes](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
   - Avoid Alt+Tab while playing: the game's 1999 DirectDraw renderer corrupts graphics surfaces after losing focus.
-- **Tested OS status:** On **Windows 11 Home (21H2, build 22000.2538)**, 15 of 16 release-readiness checks passed across the tested English scenes with no known failures ([Milestone 4 test report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md)). The 16th check — **Windows 10** — has not been tested yet.
+- **Tested OS status:** On **Windows 11 Home (21H2, build 22000.2538)**, 15 of 16 release-readiness checks passed across the tested English scenes with no known failures ([Milestone 4 test report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md)). The remaining open check — **Windows 10** — has not been tested yet.
 
 ## Contributing
 
 Contributions are welcome — open an issue for regressions or playtest notes, submit a pull request, or edit translation entries in `patch/catalogue/*.json` using the [cloud translation workflow](docs/CLOUD_WORKFLOW.md). Before adding new extracted strings, check [review findings and priorities](docs/CANDIDATE_REVIEW_NOTES.md) for string-length and context cautions. Never commit copyrighted game binaries, archives, disc images, extracted audio, saves, or personal logs.
 
-## Experimental native patch (development branch)
+## Native patch (Milestones 1–2)
 
 The [first native-file patch milestone](docs/NATIVE_PATCH_PROTOTYPE.md) has
 **a reported successful Windows 11 (1.04a) gameplay test**: the game loaded
@@ -120,7 +120,7 @@ a real or virtual optical drive.
 Always keep your original 1.04a installation untouched and run experiments
 against a separate copy. The [Windows test runbook](docs/WINDOWS_TEST_SESSION_RUNBOOK.md)
 walks through read-only preflight checks, 16-bit DirectDraw startup,
-`native-patch` gameplay checks, and CD-DA audio verification. Automated CI
+native gameplay checks, and CD-DA audio verification. Automated CI
 checks validate translation data and packaging only — they never launch the
 game, so gameplay results must be recorded separately.
 
@@ -173,7 +173,7 @@ See [audit results](docs/validation.json), [the original v26 release notes](patc
 ## Local setup (v26 runtime launcher)
 
 Use these steps for the stable v26 memory-patching launcher (for the
-experimental `native-patch` loose-file installer, see
+native loose-file installer, see
 [Milestone 3](docs/NATIVE_PATCH_MILESTONE3.md) and the
 [release guide](docs/NATIVE_RELEASE_GUIDE.md)).
 

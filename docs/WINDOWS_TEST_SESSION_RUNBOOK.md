@@ -1,4 +1,4 @@
-# Sessió de proves prioritàries — Windows 11, branca native-patch
+# Sessió de proves prioritàries — Windows 11, branca main
 
 **Estat:** instruccions per al tester. **Cap prova d'aquesta nova sessió es considera aprovada fins a registrar-ne el resultat.** L'informe anterior de la fita 4 va documentar 14/16 PASS al Windows 11 amb la revisió `cfbcb32`. Des d'aleshores s'han modificat el codi, l'eina CD-DA i les eines de traducció; cal tornar a verificar el comportament de la versió exacta actual.
 
@@ -17,14 +17,14 @@ Obre PowerShell a l'arrel d'una còpia local del repositori. Si tens canvis loca
 ```powershell
 git status --short
 git branch --show-current
-git switch native-patch
-git pull --ff-only origin native-patch
+git switch main
+git pull --ff-only origin main
 git rev-parse HEAD
 py -3 -m unittest discover -s tests
 py -3 tools/verify_disc_stage.py --stage "C:\Temp\Genesis3-unified-disc"
 ```
 
-**Esperat:** branca `native-patch`, proves Python sense errors, 617 fitxers en l'estadi dels discos, amb `all_hashes_match: true`. Si el directori de dades no existeix o té una altra ruta, **no** preparis un estadi nou sobre els fitxers existents sense revisar-ne la destinació.
+**Esperat:** branca `main`, proves Python sense errors, 617 fitxers en l'estadi dels discos, amb `all_hashes_match: true`. Si el directori de dades no existeix o té una altra ruta, **no** preparis un estadi nou sobre els fitxers existents sense revisar-ne la destinació.
 
 Si es conserva el diari de la instal·lació, consulta'l en mode lectura:
 

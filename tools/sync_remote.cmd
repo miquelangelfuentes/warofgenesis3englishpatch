@@ -6,11 +6,11 @@ echo ===================================================
 echo   Sincronitzacio de Genesis III English Patch
 echo ===================================================
 echo.
-echo Executant: git fetch origin native-patch...
+echo Executant: git fetch origin main...
 echo (Si s'obre una finestra de navegador de GitHub, accepta l'inici de sessio)
 echo.
 
-git fetch origin native-patch
+git fetch origin main
 if %ERRORLEVEL% neq 0 (
     echo.
     echo [ERROR] No s'ha pogut descarregar el commit remot de GitHub.
@@ -23,6 +23,6 @@ if %ERRORLEVEL% neq 0 (
 echo.
 echo [EXIT] S'han descarregat correctament els canvis remots de GitHub!
 echo.
-git log origin/native-patch -n 3 --oneline
+git log origin/main -n 3 --oneline
 echo.
 pause

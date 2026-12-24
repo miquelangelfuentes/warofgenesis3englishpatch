@@ -4,7 +4,7 @@ Public repository for **The War of Genesis III: Part 1** English translation, ta
 
 There are two ways to run the translation:
 
-- **Native patch installer** (recommended): installs English text (opening story, first Cardis cave battle, tutorial, early town scenes, menus, Save/Load chapter titles, items/jobs/abilities/attacks, maps, and character names) compiled from your own 1.04a installation into a separate copy of the game, with backup and uninstall support. It also patches the game engine DLL (`alpha.dll`) to remove CD-swapping prompts across Episode 2/3 and chapter changes, set the window title to `The War of Genesis III: Part 1`, fix black-on-black menu text on modern Windows (restoring white text with black outlines), and display English character names when loading older Korean saves.
+- **Native patch installer** (recommended, see [setup below](#milestone-4-code-only-release-preview-and-qa)): builds English text (opening story, first Cardis cave battle, tutorial, early town scenes, menus, Save/Load chapter titles, items/jobs/abilities/attacks, maps, and character names) into a separate copy of the game using files from your 1.04a installation, with backup and uninstall support. With the engine patches enabled (`--with-engine`), it also modifies the game engine DLL (`alpha.dll`) to remove CD-swapping prompts across Part 1's three episodes and chapter changes, set the window title to `The War of Genesis III: Part 1`, fix black-on-black menu text on modern Windows (restoring white text with black outlines), and display English character names when loading saves from the unpatched Korean game.
 - **v26 runtime launcher** (legacy stable path, see [Local setup](#local-setup-v26-runtime-launcher)): `v26` is the project's inherited runtime-patching release. It starts your unmodified 1.04a game through Locale Emulator and patches English text into memory (covering the opening, first cave battle, tutorial, UI, items/jobs/abilities/attacks, character names, map labels, and early town scenes).
 
 **Cloud translation workflow:** edit JSON translation entries directly on GitHub, then download a **checkpoint** (a validated ZIP of translation data and tools built by GitHub Actions — separate from the Milestone 4 installer preview ZIP). See [cloud translation and checkpoint reviews](docs/CLOUD_WORKFLOW.md). The repository includes an audited discovery inventory of **8,536 distinct text candidates / 10,329 context-specific occurrences**; these are extracted strings awaiting review, not a complete-script or untranslated-line count.
@@ -24,7 +24,7 @@ Older Korean PC releases from this era often fail silently on modern 64-bit Wind
 - **Part 2 compatibility note:** This repository's scripts target **Part 1 (v1.04a)** only. For **The War of Genesis III: Part 2 (v1.005)**, the same Windows compatibility tools (Locale Emulator, `otvdm / winevdm` or a 32-bit InstallShield launcher, `DDrawCompat` with `DesktopColorDepth = 16`, `DWM8And16BitMitigation`, and `Direct-WinMM` CD audio) apply, but the patch scripts need porting because Part 2 uses a different engine DLL (`g3partii.dll` instead of `alpha.dll`).
 - **Locale and display compatibility:**
   - **v26 runtime launcher:** requires a Korean [Locale Emulator](https://github.com/xupefei/Locale-Emulator) admin profile to prevent garbled text and scene-transition crashes.
-  - **Native patch installer (`--with-engine`):** tested without Locale Emulator on Windows 11 Home (21H2, build 22000.2538) across menus, Save/Load, the world map, status cards, and the first Cardis cave battle. Windows 10 and a full playthrough remain untested.
+  - **Native patch installer (with engine patches):** tested without Locale Emulator on Windows 11 across menus, Save/Load, the world map, status cards, and the first Cardis cave battle (Windows 10 and a full playthrough remain untested).
   - Modern Windows runs the desktop at 32-bit color, which triggers `GENERIC - Current Color Depth is not 16bit` in windowed mode. The repo handles this automatically: the windowed launcher copies in the bundled **DDrawCompat** wrapper (`DesktopColorDepth = 16`), and the transition test helper (`tools/test_native_transitions.ps1`) applies `DWM8And16BitMitigation`, cleaning up on exit. See [display compatibility notes](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
   - Avoid Alt+Tab while playing: the game's 1999 DirectDraw renderer corrupts graphics surfaces after losing focus.
 - **Tested OS status:** On **Windows 11 Home (21H2, build 22000.2538)**, 15 of 16 release-readiness checks passed across the tested English scenes with no known failures ([Milestone 4 test report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md)). The remaining open check — **Windows 10** — has not been tested yet.
@@ -82,24 +82,31 @@ mapping, CD audio and compatibility flags remain separate.
 
 The [Milestone 4 plan](docs/NATIVE_PATCH_MILESTONE4.md) documents the
 source-only ZIP (`genesis3-native-preview.zip`, attached to GitHub Actions
-workflow runs) containing the native installer (`tools/native_installer.py`),
-JSON translation catalogues, supporting Python modules, and a checksum manifest.
-With Python 3 installed, run the installer against your unmodified 1.04a game
-folder to patch a separate copy (use a persistent `--state` directory outside
-both folders to hold backups and the uninstall journal):
+workflow runs) — or simply clone this repository. It requires Python 3
+(standard library only, no extra packages). First copy your unmodified 1.04a
+game folder to a separate target folder, then run `install` using a persistent
+`--state` folder outside both directories (which stores backups so `uninstall`
+can revert the target copy without recopying):
 
 ```powershell
+# Install (recommended: includes --with-engine alpha.dll fixes)
 py -3 tools/native_installer.py install --source-game "C:\Games\Genesis3part1" --target-game "C:\Games\Genesis3part1_NativeTest" --state "C:\Genesis3-install-state" --with-engine
+
+# Optional: verify installed hashes or revert the target copy later
 py -3 tools/native_installer.py verify --target-game "C:\Games\Genesis3part1_NativeTest" --state "C:\Genesis3-install-state"
 py -3 tools/native_installer.py uninstall --target-game "C:\Games\Genesis3part1_NativeTest" --state "C:\Genesis3-install-state"
 ```
 
-Keep `--with-engine` for the `alpha.dll` disc-free, window-title, menu,
-white-outlined text, and saved-name fixes. Launch the patched copy with
-`tools\test_native_transitions_windowed.cmd` for 16-bit windowed mode. For
-translation testing, you can also append `--debug-win-hotkey` to `install` to
-bind `F9` (during your turn in battle) to instant victory. See the
-[release and QA guide](docs/NATIVE_RELEASE_GUIDE.md) for the full checklist.
+Omitting `--with-engine` installs only loose translated resource files without
+modifying `alpha.dll`. Keep it for the disc-free, window-title, menu-text,
+white-outlined font, and unpatched-save character-name fixes. Configure
+`nativeGameDirectory` (and `stagedData` if using merged disc data) in
+`patch/config.local.json`, then run `tools\test_native_transitions_windowed.cmd`
+for 16-bit windowed mode. For translation testing, you can append
+`--debug-win-hotkey` to `install` to bind `F9` (during your turn in battle) to
+instant victory. See the [release and QA guide](docs/NATIVE_RELEASE_GUIDE.md)
+for the full checklist and [CD-DA music restoration](#cd-da-music-restoration)
+for audio setup.
 
 This bundle is a **pre-release preview**, not a general public release.
 Validation results on Windows 11 Home (21H2, build 22000.2538) — covering the preview package,

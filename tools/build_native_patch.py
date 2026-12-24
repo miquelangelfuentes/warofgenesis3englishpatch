@@ -278,6 +278,7 @@ def build(
     experimental_engine: bool = False,
     include_first_battle: bool = False,
     include_tutorial: bool = False,
+    include_v26_resources: bool = False,
     archive_variant: bool = False,
 ) -> dict:
     game = game.resolve()
@@ -310,6 +311,12 @@ def build(
             generated.append((relative, updated, source_hash, changes))
             origins[relative] = member_origin
 
+    if include_v26_resources:
+        from native_v26_resources import compile_all_v26_resources
+        for relative, updated, source_hash, changes, member_origin in compile_all_v26_resources(game):
+            generated.append((relative, updated, source_hash, changes))
+            origins[relative] = member_origin
+
     if experimental_engine:
         modified_alpha, engine_records = apply_exact_replacements(alpha, engine_replacements())
         modified_alpha, ui_records = apply_alpha_ui_replacements(modified_alpha)
@@ -331,6 +338,7 @@ def build(
         "experimental_engine": experimental_engine,
         "include_first_battle": include_first_battle,
         "include_tutorial": include_tutorial,
+        "include_v26_resources": include_v26_resources,
         "archive_variant": archive_variant,
         "member_origin": origin,
         "generated_files": [
@@ -381,6 +389,10 @@ def main() -> None:
         help="Compile 256 translated tutorial dialogue records across 30 members",
     )
     parser.add_argument(
+        "--include-v26-resources", action="store_true",
+        help="Compile remaining static v26 tables, characters, chapter maps, and field story records",
+    )
+    parser.add_argument(
         "--archive-variant", action="store_true",
         help="Also emit untested rebuilt .idx/.pak archives under archive-variant/ as an alternative to loose members",
     )
@@ -389,6 +401,7 @@ def main() -> None:
         manifest = build(
             args.game_directory, args.output, experimental_engine=args.experimental_engine,
             include_first_battle=args.include_first_battle, include_tutorial=args.include_tutorial,
+            include_v26_resources=args.include_v26_resources,
             archive_variant=args.archive_variant,
         )
     except (ValueError, OSError) as exc:

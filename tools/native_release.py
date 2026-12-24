@@ -56,6 +56,7 @@ BUNDLE_FILES = (
     "tools/native_dialogue.py",
     "tools/native_installer.py",
     "tools/native_release.py",
+    "tools/native_v26_resources.py",
 )
 
 class ReleaseBundleError(ValueError):

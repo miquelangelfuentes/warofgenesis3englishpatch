@@ -29,7 +29,7 @@ class NativeInstallError(ValueError):
 
 SCHEMA = "genesis3-native-local-install-v1"
 INSTALLABLE = {"alpha.dll"}
-ALLOWED_FOLDERS = {"Flds": ".flg", "Btls": ".dlg"}
+ALLOWED_FOLDERS = {"Flds": ".flg", "Btls": ".dlg", "Dats": ".dat", "Chars": ".chr", "Chps": ".clg"}
 
 
 def file_hash(path: Path) -> str:
@@ -295,6 +295,7 @@ def install(
     with_engine: bool = False,
     first_battle: bool = True,
     tutorial: bool = True,
+    v26_resources: bool = True,
 ) -> dict:
     source, target, state = distinct_locations(source, target, state)
     if state.exists():
@@ -309,6 +310,7 @@ def install(
         manifest = compiler.build(
             source, generated, experimental_engine=with_engine,
             include_first_battle=first_battle, include_tutorial=tutorial,
+            include_v26_resources=v26_resources,
             archive_variant=False,
         )
         rows = validate_files(generated, manifest, target)
@@ -333,6 +335,7 @@ def install(
                 "with_engine": with_engine,
                 "include_first_battle": first_battle,
                 "include_tutorial": tutorial,
+                "include_v26_resources": v26_resources,
                 "files": rows,
                 "note": "User-owned resources; do not publish backup data",
             }
@@ -381,6 +384,7 @@ def main() -> None:
     add.add_argument("--with-engine", action="store_true", help="Also apply five static disc bypasses to target alpha.dll")
     add.add_argument("--without-first-battle", action="store_true")
     add.add_argument("--without-tutorial", action="store_true")
+    add.add_argument("--without-v26-resources", action="store_true")
     for command in ("verify", "uninstall"):
         subcommand = sub.add_parser(command)
         subcommand.add_argument("--target-game", type=Path, required=True)
@@ -393,6 +397,7 @@ def main() -> None:
                 with_engine=args.with_engine,
                 first_battle=not args.without_first_battle,
                 tutorial=not args.without_tutorial,
+                v26_resources=not args.without_v26_resources,
             )
         elif args.command == "verify":
             result = installed_status(args.target_game, args.state)

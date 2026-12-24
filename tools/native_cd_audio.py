@@ -21,6 +21,27 @@ import wave
 SCHEMA = "genesis3-cdda-local-stage-v1"
 OFFICIAL_DLL = "b7201ef409552f144e8362d90808fe5c061abaa4a4bbe439bf9ed72a4a28d4a8"
 PATCHED_DLL = "c54f9ed9c2fc142339fab3fc20cd441908c9cfe772e03814f3e0cfebcdb5f461"
+OFFICIAL_ALPHA_SIZE = 1269760
+UNIFIED_TRACK_ORDER = (8, 7, 6, 9, 10, 11, 12, 13, 14, 15, 26, 29)
+# (output_track_num, source_disc_index, source_track_num, bgm_id_or_None_for_leadout)
+UNIFIED_DISC_MAP = (
+    (2, 2, 2, 8),
+    (3, 1, 3, 7),
+    (4, 1, 2, 6),
+    (5, 2, 3, 9),
+    (6, 3, 2, 10),
+    (7, 3, 3, 11),
+    (8, 1, 4, 12),
+    (9, 1, 5, 13),
+    (10, 1, 6, 14),
+    (11, 0, 2, 15),
+    (12, 3, 6, 26),
+    (13, 0, 3, 29),
+    (14, 1, 7, None),  # 4-second silent MCI lead-out tail
+)
+UNIFIED_TRACKS_INI_CONTENT = (
+    "-1\r\n" + ("8 7 6 9 10 11 12 13 14 15 26 29 -1\r\n" * 5)
+).encode("ascii")
 AUDIO_EXT = {".wav", ".flac", ".ogg", ".mp3"}
 SECTOR_BYTES = 2352
 
@@ -35,6 +56,21 @@ def sha256(path: Path) -> str:
         for block in iter(lambda: f.read(1024 * 1024), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def is_supported_alpha(path: Path) -> bool:
+    if sha256(path) in {OFFICIAL_DLL, PATCHED_DLL}:
+        return True
+    if path.stat().st_size != OFFICIAL_ALPHA_SIZE:
+        return False
+    data = path.read_bytes()
+    return (
+        data[:2] == b"MZ"
+        and b"PE\0\0" in data[:0x200]
+        and b"G3MainWnd\0" in data
+        and b"Tracks.ini\0" in data
+        and b"The War of Genesis III" in data
+    )
 
 
 def linked(path: Path) -> bool:
@@ -285,6 +321,66 @@ def extract_cue(cue: Path, output: Path) -> dict:
             shutil.rmtree(temp)
 
 
+def merge_discs(disc_dirs: dict[int, Path], output: Path) -> dict:
+    """Merge the 12 unique CD-DA tracks + silent lead-out from Discs 0..3 into Track02..Track14."""
+    if linked(output) or output.exists():
+        raise CDAudioError("Refusing to overwrite existing unified audio folder")
+    scanned: dict[int, dict[int, dict]] = {}
+    for disc in (0, 1, 2, 3):
+        folder = disc_dirs.get(disc)
+        if folder is None or linked(folder) or not folder.is_dir():
+            raise CDAudioError(f"Missing or linked Disc {disc} audio directory")
+        tracks = scan_tracks(folder)
+        scanned[disc] = {t["number"]: t for t in tracks}
+    for out_num, src_disc, src_num, _ in UNIFIED_DISC_MAP:
+        if src_num not in scanned[src_disc]:
+            raise CDAudioError(
+                f"Disc {src_disc} is missing required source Track{src_num:02} for unified Track{out_num:02}"
+            )
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temp = Path(tempfile.mkdtemp(prefix=".genesis-cdda-merge-", dir=output.parent))
+    try:
+        report = []
+        for out_num, src_disc, src_num, bgm_id in UNIFIED_DISC_MAP:
+            entry = scanned[src_disc][src_num]
+            ext = Path(entry["name"]).suffix.lower()
+            out_name = f"Track{out_num:02}{ext}"
+            dst = temp / out_name
+            atomic_copy(entry["source"], dst, entry["sha256"])
+            report.append({
+                "output_track": out_num,
+                "filename": out_name,
+                "source_disc": src_disc,
+                "source_track": src_num,
+                "bgm_id": bgm_id,
+                "bytes": entry["size"],
+                "sha256": entry["sha256"],
+            })
+        (temp / "audio-merge-manifest.json").write_text(
+            json.dumps({
+                "kind": "private-user-owned-unified-cd-audio",
+                "bgm_ids": list(UNIFIED_TRACK_ORDER),
+                "tracks": report,
+                "note": "Private, copyrighted audio. Never commit or distribute.",
+            }, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        if output.exists():
+            raise CDAudioError("Output directory appeared while merging")
+        temp.rename(output)
+        return {
+            "status": "merged",
+            "tracks": len(report),
+            "bgm_ids": list(UNIFIED_TRACK_ORDER),
+            "output": str(output),
+            "private_audio_do_not_upload": True,
+        }
+    finally:
+        if temp.exists():
+            shutil.rmtree(temp)
+
+
 def atomic_copy(src: Path, dst: Path, expected_sha: str) -> None:
     dst.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(prefix=".genesis-cdda-", dir=dst.parent)
@@ -348,10 +444,24 @@ def read_state(game: Path, state: Path) -> dict:
         raise CDAudioError("Missing wrapper entry in state")
     if not isinstance(data.get("created_music_folder"), bool):
         raise CDAudioError("State is missing folder ownership information")
+    tracks_ini = data.get("tracks_ini")
+    if tracks_ini is not None:
+        if not isinstance(tracks_ini, dict):
+            raise CDAudioError("Invalid tracks_ini record in state")
+        for key in ("original_sha256", "installed_sha256"):
+            if not re.fullmatch(r"[0-9a-f]{64}", str(tracks_ini.get(key))):
+                raise CDAudioError(f"Invalid tracks_ini {key} in state")
+        for key in ("original_bytes", "installed_bytes"):
+            if not isinstance(tracks_ini.get(key), int) or tracks_ini.get(key, 0) <= 0:
+                raise CDAudioError(f"Invalid tracks_ini {key} in state")
+        safe_parent_chain(game / "Tracks.ini", game)
     return data
 
 
-def install(game: Path, tracks_dir: Path, wrapper: Path, state: Path) -> dict:
+def install(
+    game: Path, tracks_dir: Path, wrapper: Path, state: Path,
+    *, unified_tracks_ini: bool = False,
+) -> dict:
     game, tracks_dir, wrapper, state = separate(game, tracks_dir, wrapper, state)
     if state.exists() or linked(state):
         raise CDAudioError("An audio state already exists: verify or uninstall instead")
@@ -360,10 +470,24 @@ def install(game: Path, tracks_dir: Path, wrapper: Path, state: Path) -> dict:
         safe_parent_chain(path, game)
         if not path.is_file():
             raise CDAudioError(f"Expected installed game file: {required}")
-    if sha256(game / "alpha.dll") not in {OFFICIAL_DLL, PATCHED_DLL}:
+    if not is_supported_alpha(game / "alpha.dll"):
         raise CDAudioError("Unsupported game alpha.dll; audio test supports 1.04a only")
     info = verify_pe32_winmm(wrapper)
     tracks = scan_tracks(tracks_dir)
+    tracks_ini_record = None
+    tracks_ini_path = game / "Tracks.ini"
+    if unified_tracks_ini:
+        if not set(range(2, 15)).issubset({t["number"] for t in tracks}):
+            raise CDAudioError("Unified Tracks.ini requires Track02 through Track14")
+        safe_parent_chain(tracks_ini_path, game)
+        if not tracks_ini_path.is_file():
+            raise CDAudioError("Expected existing Tracks.ini for unified multi-disc audio")
+        tracks_ini_record = {
+            "original_sha256": sha256(tracks_ini_path),
+            "original_bytes": tracks_ini_path.stat().st_size,
+            "installed_sha256": hashlib.sha256(UNIFIED_TRACKS_INI_CONTENT).hexdigest(),
+            "installed_bytes": len(UNIFIED_TRACKS_INI_CONTENT),
+        }
     names = ["winmm.dll"] + [f"Music/{r['name']}" for r in tracks]
     for label in names:
         path = game / Path(*label.split("/"))
@@ -393,10 +517,24 @@ def install(game: Path, tracks_dir: Path, wrapper: Path, state: Path) -> dict:
         "origin": "User-owned CD audio and separately obtained x86 Direct-WinMM",
         "warning": "Private game music must not be committed or redistributed"
     }
+    if tracks_ini_record is not None:
+        manifest["tracks_ini"] = tracks_ini_record
     state.parent.mkdir(parents=True, exist_ok=True)
     state.mkdir()
     try:
         write_state(state, manifest)
+        if tracks_ini_record is not None:
+            backup_path = state / "Tracks.ini.bak"
+            atomic_copy(tracks_ini_path, backup_path, tracks_ini_record["original_sha256"])
+            fd, tmp_name = tempfile.mkstemp(prefix=".genesis-tracks-", dir=game)
+            os.close(fd)
+            tmp_tracks = Path(tmp_name)
+            try:
+                tmp_tracks.write_bytes(UNIFIED_TRACKS_INI_CONTENT)
+                os.replace(tmp_tracks, tracks_ini_path)
+            finally:
+                if tmp_tracks.exists():
+                    tmp_tracks.unlink()
         atomic_copy(wrapper, game / "winmm.dll", info["sha256"])
         for track in tracks:
             dst = game / "Music" / track["name"]
@@ -425,9 +563,21 @@ def verify(game: Path, state: Path) -> dict:
         safe_parent_chain(path, game)
         if not path.is_file() or path.stat().st_size != row["bytes"] or sha256(path) != row["sha256"]:
             raise CDAudioError(f"Changed, missing or corrupted staged audio file: {row['name']}")
+    tracks_ini = record.get("tracks_ini")
+    if tracks_ini is not None:
+        tpath = game / "Tracks.ini"
+        bpath = state / "Tracks.ini.bak"
+        safe_parent_chain(tpath, game)
+        if (not tpath.is_file() or tpath.stat().st_size != tracks_ini["installed_bytes"]
+                or sha256(tpath) != tracks_ini["installed_sha256"]):
+            raise CDAudioError("Changed, missing or corrupted unified Tracks.ini")
+        if (linked(bpath) or not bpath.is_file() or bpath.stat().st_size != tracks_ini["original_bytes"]
+                or sha256(bpath) != tracks_ini["original_sha256"]):
+            raise CDAudioError("Changed, missing or corrupted Tracks.ini backup")
     return {
         "status": "audio-stage-verified", "tracks": len(record["files"]) - 1,
         "wrapper_architecture": "x86", "files_verified": len(record["files"]),
+        "unified_tracks_ini": tracks_ini is not None,
         "game": str(game), "audio_playback_in_game_confirmed": False
     }
 
@@ -435,7 +585,10 @@ def verify(game: Path, state: Path) -> dict:
 def uninstall(game: Path, state: Path) -> dict:
     game, _, _, state = separate(game, None, None, state)
     record = read_state(game, state)
-    if set(p.name for p in state.iterdir()) != {"manifest.json"}:
+    tracks_ini = record.get("tracks_ini")
+    allowed_state_files = {"manifest.json", "Tracks.ini.bak"} if tracks_ini is not None else {"manifest.json"}
+    actual_state_files = {p.name for p in state.iterdir()}
+    if not actual_state_files.issubset(allowed_state_files) or "manifest.json" not in actual_state_files:
         raise CDAudioError("Unexpected content in state directory; refuse cleanup")
     for row in record["files"]:
         path = game / Path(*row["name"].split("/"))
@@ -445,8 +598,34 @@ def uninstall(game: Path, state: Path) -> dict:
                 raise CDAudioError(f"Refusing to delete edited audio file: {row['name']}")
         elif record["phase"] == "installed":
             raise CDAudioError(f"Installed CD audio file missing: {row['name']}")
+    if tracks_ini is not None:
+        bpath = state / "Tracks.ini.bak"
+        tpath = game / "Tracks.ini"
+        safe_parent_chain(tpath, game)
+        if linked(bpath) or not bpath.is_file() or sha256(bpath) != tracks_ini["original_sha256"]:
+            raise CDAudioError("Missing or corrupted Tracks.ini backup")
+        valid_hashes = {tracks_ini["installed_sha256"]}
+        if record["phase"] != "installed":
+            valid_hashes.add(tracks_ini["original_sha256"])
+        if not tpath.is_file() or sha256(tpath) not in valid_hashes:
+            raise CDAudioError("Refusing to overwrite edited Tracks.ini")
     record["phase"] = "uninstalling"
     write_state(state, record)
+    if tracks_ini is not None:
+        bpath = state / "Tracks.ini.bak"
+        tpath = game / "Tracks.ini"
+        fd, tmp_name = tempfile.mkstemp(prefix=".genesis-tracks-restore-", dir=game)
+        os.close(fd)
+        tmp_restore = Path(tmp_name)
+        try:
+            shutil.copy2(bpath, tmp_restore)
+            if sha256(tmp_restore) != tracks_ini["original_sha256"]:
+                raise CDAudioError("Tracks.ini restore hash mismatch")
+            os.replace(tmp_restore, tpath)
+        finally:
+            if tmp_restore.exists():
+                tmp_restore.unlink()
+        bpath.unlink()
     for row in reversed(record["files"]):
         path = game / Path(*row["name"].split("/"))
         if path.exists():
@@ -471,11 +650,21 @@ def main() -> None:
     extract.add_argument("--output", required=True, type=Path)
     scan = sub.add_parser("inspect", help="Audit local audio track file names and formats")
     scan.add_argument("--tracks", required=True, type=Path)
+    merge = sub.add_parser("merge-discs", help="Merge unique CD-DA tracks from Discs 0..3 into unified Track02..Track14")
+    merge.add_argument("--disc0", required=True, type=Path)
+    merge.add_argument("--disc1", required=True, type=Path)
+    merge.add_argument("--disc2", required=True, type=Path)
+    merge.add_argument("--disc3", required=True, type=Path)
+    merge.add_argument("--output", required=True, type=Path)
     add = sub.add_parser("install", help="Opt-in reversible x86 winmm wrapper and owned tracks")
     add.add_argument("--game", required=True, type=Path)
     add.add_argument("--tracks", required=True, type=Path)
     add.add_argument("--wrapper", required=True, type=Path)
     add.add_argument("--state", required=True, type=Path)
+    add.add_argument(
+        "--unified-tracks-ini", action="store_true",
+        help="Back up and update Tracks.ini to the unified 12-track layout (requires Track02..Track14)",
+    )
     for name in ("verify", "uninstall"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--game", required=True, type=Path)
@@ -493,8 +682,15 @@ def main() -> None:
             result = {"status": "owned-audio-tracks-audited",
                       "tracks": [{k: v for k, v in t.items() if k != "source"}
                                  for t in scan_tracks(args.tracks)]}
+        elif args.action == "merge-discs":
+            result = merge_discs({
+                0: args.disc0, 1: args.disc1, 2: args.disc2, 3: args.disc3,
+            }, args.output)
         elif args.action == "install":
-            result = install(args.game, args.tracks, args.wrapper, args.state)
+            result = install(
+                args.game, args.tracks, args.wrapper, args.state,
+                unified_tracks_ini=args.unified_tracks_ini,
+            )
         elif args.action == "verify":
             result = verify(args.game, args.state)
         else:

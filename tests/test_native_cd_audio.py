@@ -202,6 +202,62 @@ class CDAudioTests(unittest.TestCase):
         with self.assertRaisesRegex(cdda.CDAudioError, "2352"):
             cdda.cue_plan(cue)
 
+    def test_merge_discs_and_unified_tracks_ini_lifecycle(self):
+        disc_dirs = {}
+        counts = {0: 4, 1: 7, 2: 7, 3: 7}
+        expected_hashes = {}
+        for d, last in counts.items():
+            folder = self.root / f"disc{d}"
+            folder.mkdir()
+            disc_dirs[d] = folder
+            for num in range(2, last + 1):
+                p = folder / f"Track{num:02}.wav"
+                make_wav(p, byte=(d * 16 + num) & 0xFF)
+                expected_hashes[(d, num)] = cdda.sha256(p)
+
+        merged = self.root / "merged"
+        result = cdda.merge_discs(disc_dirs, merged)
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["tracks"], 13)
+        self.assertEqual(result["bgm_ids"], list(cdda.UNIFIED_TRACK_ORDER))
+        for out_num, src_disc, src_num, _ in cdda.UNIFIED_DISC_MAP:
+            out_path = merged / f"Track{out_num:02}.wav"
+            self.assertTrue(out_path.is_file())
+            self.assertEqual(cdda.sha256(out_path), expected_hashes[(src_disc, src_num)])
+
+        orig_tracks_ini = b"-1\r\n15 29 -1\r\n6 7 12 13 14 -1\r\n"
+        (self.game / "Tracks.ini").write_bytes(orig_tracks_ini)
+        with patch.object(cdda, "OFFICIAL_DLL", cdda.sha256(self.game / "alpha.dll")):
+            installed = cdda.install(
+                self.game, merged, self.wrapper, self.state, unified_tracks_ini=True
+            )
+        self.assertEqual(installed["status"], "audio-stage-verified")
+        self.assertEqual(installed["tracks"], 13)
+        self.assertEqual(installed["files_verified"], 14)
+        self.assertTrue(installed["unified_tracks_ini"])
+        self.assertEqual((self.game / "Tracks.ini").read_bytes(), cdda.UNIFIED_TRACKS_INI_CONTENT)
+
+        # Editing Tracks.ini blocks uninstall
+        (self.game / "Tracks.ini").write_bytes(b"edited by user")
+        with self.assertRaisesRegex(cdda.CDAudioError, "Tracks.ini"):
+            cdda.uninstall(self.game, self.state)
+
+        # Restoring lets uninstall revert Tracks.ini cleanly
+        (self.game / "Tracks.ini").write_bytes(cdda.UNIFIED_TRACKS_INI_CONTENT)
+        done = cdda.uninstall(self.game, self.state)
+        self.assertEqual(done["status"], "audio-stage-uninstalled")
+        self.assertEqual((self.game / "Tracks.ini").read_bytes(), orig_tracks_ini)
+        self.assertFalse(self.state.exists())
+
+    def test_unified_tracks_ini_rejects_incomplete_track_set(self):
+        (self.game / "Tracks.ini").write_bytes(b"-1\r\n")
+        with patch.object(cdda, "OFFICIAL_DLL", cdda.sha256(self.game / "alpha.dll")):
+            with self.assertRaisesRegex(cdda.CDAudioError, "Track02 through Track14"):
+                cdda.install(
+                    self.game, self.tracks, self.wrapper, self.state, unified_tracks_ini=True
+                )
+        self.assertFalse(self.state.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

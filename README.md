@@ -218,6 +218,8 @@ Choose a new output directory for each build; the builder refuses to overwrite a
 
 ## Included files and rights
 
+Original scripts, tooling, documentation, and English translation files in this repository are licensed under [MIT No Attribution (MIT-0)](LICENSE), so anyone may clone, modify, and redistribute them without attribution.
+
 This repository preserves translation source, launchers, rebuild/validation/extraction tools, references, and the licensed DDrawCompat binary/configuration. DDrawCompat's 0BSD license is included alongside it. No license is asserted for the original game's text or assets. The full game, official update binaries, disc images, generated game overlays, machine-specific registry backups, logs, and saves are excluded. Supply those external game dependencies yourself.
 
 See [provenance](docs/provenance.json). Python translation sources were verified byte-for-byte against the recovered v26 ZIP before portability changes. The launcher now reads local configuration instead of developer-specific paths; the research tools accept command-line paths.

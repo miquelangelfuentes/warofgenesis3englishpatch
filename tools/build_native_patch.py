@@ -290,6 +290,17 @@ SET_TEXT_COLOR_REG_SITES = (
     (0xF6F88, bytes.fromhex("8B 3D 3C 30 10 10"), bytes.fromhex("90 BF 80 2B 10 10"), 0x12B504, 0x3F8A),
 )
 
+STATUS_NAME_FALLBACK_STUB_RAW = 0x102BA0
+STATUS_NAME_FALLBACK_STUB = bytes.fromhex(
+    "83 C2 06 EB 03 83 C2 6E F6 02 80 74 09 80 7A 19 20 7E 03 83 C2 19 8B 4E 64 C3"
+)
+STATUS_NAME_CALL_SITES = (
+    # (raw_offset, orig_bytes, stub_entry_raw)
+    (0x918E3, bytes.fromhex("8B 4E 64 83 C2 6E"), 0x102BA5),  # Battle unit status (+0x6e)
+    (0xBB76D, bytes.fromhex("8B 4E 64 83 C2 06"), 0x102BA0),  # World map status (+0x06)
+    (0xCBA40, bytes.fromhex("8B 4E 64 83 C2 06"), 0x102BA0),  # Town/party status (+0x06)
+)
+
 
 def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
     """Apply full window title and static SetTextColor white-text stub to 1.04a alpha.dll."""
@@ -340,6 +351,13 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
         if alpha[reloc_off : reloc_off + 2] != struct.pack("<H", reloc_val):
             raise NativePatchError(f"Unexpected SetTextColor reg reloc entry at 0x{reloc_off:x}")
 
+    status_stub_end = STATUS_NAME_FALLBACK_STUB_RAW + len(STATUS_NAME_FALLBACK_STUB)
+    if alpha[STATUS_NAME_FALLBACK_STUB_RAW:status_stub_end] != b"\x00" * len(STATUS_NAME_FALLBACK_STUB):
+        raise NativePatchError("Expected zeroed .text tail for status name fallback stub")
+    for site, orig, _ in STATUS_NAME_CALL_SITES:
+        if alpha[site : site + 6] != orig:
+            raise NativePatchError(f"Unexpected status name bytes at 0x{site:x}")
+
     changed[SET_TEXT_COLOR_STUB_RAW:stub_end] = SET_TEXT_COLOR_STUB
     report.append({
         "label": "SetTextColor 0xFFFFFFFF->0x00FFFFFF PIC stub",
@@ -365,6 +383,21 @@ def apply_alpha_pe_enhancements(alpha: bytes) -> tuple[bytes, list[dict]]:
         changed[site : site + 6] = repl
         report.append({
             "label": f"SetTextColor reg load redirect (0x{site:x})",
+            "offset": site,
+            "length": 6,
+        })
+
+    changed[STATUS_NAME_FALLBACK_STUB_RAW:status_stub_end] = STATUS_NAME_FALLBACK_STUB
+    report.append({
+        "label": "Status name English fallback stub",
+        "offset": STATUS_NAME_FALLBACK_STUB_RAW,
+        "length": len(STATUS_NAME_FALLBACK_STUB),
+    })
+    for site, _, entry_raw in STATUS_NAME_CALL_SITES:
+        disp = entry_raw - (site + 5)
+        changed[site : site + 6] = b"\xe8" + struct.pack("<i", disp) + b"\x90"
+        report.append({
+            "label": f"Status name fallback redirect (0x{site:x})",
             "offset": site,
             "length": 6,
         })

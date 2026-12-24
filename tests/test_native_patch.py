@@ -145,10 +145,12 @@ class ReplacementTests(unittest.TestCase):
         for site, orig, _, reloc_off, reloc_val in native.SET_TEXT_COLOR_REG_SITES:
             buf[site : site + 6] = orig
             buf[reloc_off : reloc_off + 2] = struct.pack("<H", reloc_val)
+        for site, orig, _ in native.STATUS_NAME_CALL_SITES:
+            buf[site : site + 6] = orig
 
         after, report = native.apply_alpha_pe_enhancements(bytes(buf))
         self.assertEqual(len(after), len(buf))
-        self.assertEqual(len(report), 11)
+        self.assertEqual(len(report), 15)
         self.assertEqual(
             after[native.FULL_WINDOW_TITLE_RAW : native.FULL_WINDOW_TITLE_RAW + 31],
             b"The War of Genesis III: Part 1\0",
@@ -166,6 +168,13 @@ class ReplacementTests(unittest.TestCase):
         for site, _, repl, reloc_off, reloc_val in native.SET_TEXT_COLOR_REG_SITES:
             self.assertEqual(after[site : site + 6], repl)
             self.assertEqual(after[reloc_off : reloc_off + 2], struct.pack("<H", reloc_val))
+        self.assertEqual(
+            after[native.STATUS_NAME_FALLBACK_STUB_RAW : native.STATUS_NAME_FALLBACK_STUB_RAW + 26],
+            native.STATUS_NAME_FALLBACK_STUB,
+        )
+        self.assertEqual(after[0x918E3 : 0x918E9], bytes.fromhex("e8 bd 12 07 00 90"))
+        self.assertEqual(after[0xBB76D : 0xBB773], bytes.fromhex("e8 2e 74 04 00 90"))
+        self.assertEqual(after[0xCBA40 : 0xCBA46], bytes.fromhex("e8 5b 71 03 00 90"))
 
         bad = bytearray(buf)
         bad[0x19500] ^= 0xFF
@@ -176,6 +185,11 @@ class ReplacementTests(unittest.TestCase):
         bad_reg[0x1938A] ^= 0xFF
         with self.assertRaisesRegex(native.NativePatchError, "SetTextColor reg load bytes"):
             native.apply_alpha_pe_enhancements(bytes(bad_reg))
+
+        bad_status = bytearray(buf)
+        bad_status[0xBB76D] ^= 0xFF
+        with self.assertRaisesRegex(native.NativePatchError, "Unexpected status name bytes"):
+            native.apply_alpha_pe_enhancements(bytes(bad_status))
 
     def test_reject_missing_duplicate_overlong_and_overlap(self):
         with self.assertRaisesRegex(native.NativePatchError, "not found"):

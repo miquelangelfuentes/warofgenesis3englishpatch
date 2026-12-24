@@ -1,10 +1,32 @@
 # The War of Genesis III Part 1 — English translation
 
-Private development repository for the **v26 partial English test patch**, targeting the Korean PC release with the official **1.04a** update. This is not a complete English localization.
+Public repository for **The War of Genesis III: Part 1** English translation, targeting the Korean PC release with the official **1.04a** update. This is a partial work in progress, not a complete English localization, and it contains source code, tooling, and translation data rather than game files.
 
-**Cloud workflow is ready:** edit translation JSON in GitHub, then download a validated checkpoint from Actions. Routine builds need no game files. See [cloud translation and checkpoint reviews](docs/CLOUD_WORKFLOW.md). The repository contains 10,230 discovery candidates; this is not a complete-script or untranslated-line count.
+There are two ways to run the translation:
 
-The [thorough candidate audit](reference/candidate-audit/README.md) now distinguishes duplicates, existing mapping coverage and verified battle boundaries. Read [review findings and priorities](docs/CANDIDATE_REVIEW_NOTES.md) before translating new records.
+- **v26 runtime launcher** (stable path, see [Local setup](#local-setup-v26-runtime-launcher)): `v26` is the project's inherited runtime-patching release. It starts your unmodified 1.04a game through Locale Emulator and patches English text into memory (covering the opening, first cave battle, tutorial, UI, items/jobs/abilities/attacks, character names, map labels, and early town scenes).
+- **Experimental `native-patch` installer** (see Milestones 1–4 below): compiles translated dialogue from your own 1.04a files into a separate test copy of the game with backup/uninstall support, and optionally patches `alpha.dll` so you can start Episode 2/3 and cross chapter changes without swapping CDs.
+
+**Cloud translation workflow:** edit JSON translation entries directly on GitHub, then download a **checkpoint** (a validated ZIP of translation data and tools built by GitHub Actions — separate from the Milestone 4 installer preview ZIP). See [cloud translation and checkpoint reviews](docs/CLOUD_WORKFLOW.md). The repository includes an audited discovery inventory of **8,536 distinct text candidates / 10,329 context-specific occurrences**; these are extracted strings awaiting review, not a complete-script or untranslated-line count.
+
+The [thorough candidate audit](reference/candidate-audit/README.md) distinguishes duplicates, strings already covered by existing translations, and verified battle dialogue ranges. Read [review findings and priorities](docs/CANDIDATE_REVIEW_NOTES.md) before translating new text entries.
+
+## Running the game on Windows 10/11
+
+Older Korean PC releases from this era often fail silently on modern 64-bit Windows. If you are installing or running the game:
+
+- **Installing the original game (`setup.exe` does nothing):**
+  1. Run `setup.exe` under a Korean locale using [Locale Emulator](https://github.com/xupefei/Locale-Emulator) (Korean profile set to run as administrator), or temporarily switch Windows' language for non-Unicode programs to Korean.
+  2. If the legacy 16-bit / InstallShield installer still fails silently on 64-bit Windows 10/11, use a 16-bit compatibility wrapper (`otvdm`/`winevdm`), a 32-bit InstallShield launcher, or install the game inside a Windows 98/XP VM and copy the installed folder and registry entries over to Windows 10/11.
+- **Locale and display compatibility:**
+  - Use a Korean [Locale Emulator](https://github.com/xupefei/Locale-Emulator) admin profile to prevent garbled text and scene-transition crashes (required for the v26 runtime launcher; the experimental native patch has only been tested without Locale Emulator on the opening scene).
+  - Modern Windows runs the desktop at 32-bit color, which triggers `GENERIC - Current Color Depth is not 16bit` in windowed mode. The repo handles this automatically: the windowed launcher copies in the bundled **DDrawCompat** wrapper (`DesktopColorDepth = 16`), and the transition test helper (`tools/test_native_transitions.ps1`) applies `DWM8And16BitMitigation`, cleaning up on exit. See [display compatibility notes](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
+  - Avoid Alt+Tab while playing: the game's 1999 DirectDraw renderer corrupts graphics surfaces after losing focus.
+- **Tested OS status:** On **Windows 11 Pro (24H2)**, 15 of 16 release-readiness checks passed across the tested English scenes with no known failures ([Milestone 4 test report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md)). The 16th check — **Windows 10** — has not been tested yet.
+
+## Contributing
+
+Contributions are welcome — open an issue for regressions or playtest notes, submit a pull request, or edit translation entries in `patch/catalogue/*.json` using the [cloud translation workflow](docs/CLOUD_WORKFLOW.md). Before adding new extracted strings, check [review findings and priorities](docs/CANDIDATE_REVIEW_NOTES.md) for string-length and context cautions. Never commit copyrighted game binaries, archives, disc images, extracted audio, saves, or personal logs.
 
 ## Experimental native patch (development branch)
 
@@ -53,43 +75,54 @@ mapping, CD audio and compatibility flags remain separate.
 
 ## Milestone 4: code-only release preview and QA
 
-The [Milestone 4 plan](docs/NATIVE_PATCH_MILESTONE4.md) adds a reproducible
-source-only ZIP containing the installer, translation catalogues, supporting
-Python modules and checksum inventory, **without any copyrighted game
-binaries or generated full resources**. GitHub Actions builds and verifies
-that ZIP and attaches an all-pending [manual gameplay QA checklist](docs/NATIVE_RELEASE_GUIDE.md).
-The bundle is a **preview**, not an approved public release; Windows 10,
-CD music and broader in-game regression checks remain pending.
+The [Milestone 4 plan](docs/NATIVE_PATCH_MILESTONE4.md) packages a
+reproducible source-only ZIP (`genesis3-native-preview.zip`, downloadable from
+the repository's GitHub Actions workflow artifacts) containing the native
+installer (`tools/native_installer.py`), translation catalogues, supporting
+Python modules, and a checksum manifest. Unlike the v26 memory-patching
+launcher, the installer compiles English dialogue files (currently the opening
+story, first Cardis cave battle, and tutorial) from your own unmodified 1.04a
+install into a **separate test copy of the game** with SHA-256-verified
+backups and uninstall. See the [release and QA guide](docs/NATIVE_RELEASE_GUIDE.md)
+for usage instructions and the manual checklist.
 
-## CD-DA music restoration (priority: experimental)
+This bundle is a **pre-release preview**, not a general public release.
+Validation results on Windows 11 Pro (24H2) — covering the preview package,
+install/verify/uninstall cycle, 16-bit DirectDraw display mode, English
+scenes, disc-free episode/chapter transitions, save/reload integrity checks,
+and CD-DA music playback — are recorded in the
+[Milestone 4 test report](docs/NATIVE_PATCH_MILESTONE4_TEST_REPORT.md).
 
-The native disc-free setup serves all game data from the verified unified
-local stage but does not supply Red Book CD music. The
-[local CD-DA prototype](docs/NATIVE_CD_AUDIO.md) optionally extracts
-WAV music tracks from **user-owned raw BIN/CUE images**, audits
-`TrackNN` audio and reversibly installs a separately obtained **x86
-Direct-WinMM** wrapper and private music files next to the *test game's*
-executable. The code-only distribution includes the tooling and guide,
-**not** the wrapper binary or copyrighted audio.
+## CD-DA music restoration
 
-**In-game music playback is still unverified.** CD-DA stays an open Milestone 4
-acceptance gate until audible sound, looping and no-disc transitions pass
-in the real game. The previously accepted 14/16 Windows 11 QA results
-remain valid for their tested revision.
+The disc-free native setup serves game data files from a merged four-disc
+folder, which cannot store original Red Book CD audio tracks. The
+[local CD-DA guide](docs/NATIVE_CD_AUDIO.md) extracts PCM WAV tracks
+(`Track02.wav`, `Track03.wav`, etc. — Track 01 is the disc's data track) from
+**your own raw BIN/CUE disc images** (verified for all four discs: `Disc 0`
+tutorial disc and `Discs 1–3` episode discs) and installs them — along with a
+separately obtained **x86 Direct-WinMM** `winmm.dll` wrapper (linked from the
+guide) — next to the executable in your **separate test copy** of the game.
 
-## Active Windows testing and complete translation execution plan
+In-game playback and looping are verified on Windows 11 without interfering
+with sound effects, voice lines, or disc-free episode transitions. Automatic
+soundtrack switching across different discs is not implemented yet — copy in
+only one disc's `TrackNN` set at a time (replace those files if you need
+another disc's music). If you use the v26 runtime launcher instead, its CD
+Music variants expect original `Disc 1` (the Episode 1 game disc) mounted in
+a real or virtual optical drive.
 
-The [prioritized Windows test runbook](docs/WINDOWS_TEST_SESSION_RUNBOOK.md)
-separates safe preflight, 16-bit DirectDraw, existing native gameplay and
-the **priority CD-DA experiment**. Outcomes are never assumed from CI.
-Use the original 1.04a game only as a pristine source, and keep local
-saves and copyrighted audio off GitHub.
+## Windows testing and complete translation execution plan
 
-The [complete Part 1 translation execution roadmap](docs/TRANSLATION_EXECUTION_ROADMAP.md)
-turns the 10,329 context-specific occurrences into approximately **150–260
-coherent batches of 40–70 occurrences**, with **4–6 specialist handoffs
-per batch** before separate gameplay verification. These are provisional
-planning units, not guaranteed ChatGPT turns or human-review approvals.
+Always keep your original 1.04a installation untouched and run experiments
+against a separate copy. The [Windows test runbook](docs/WINDOWS_TEST_SESSION_RUNBOOK.md)
+walks through read-only preflight checks, 16-bit DirectDraw startup,
+`native-patch` gameplay checks, and CD-DA audio verification. Automated CI
+checks validate translation data and packaging only — they never launch the
+game, so gameplay results must be recorded separately.
+
+For long-term translation planning across the remaining script, see the
+[complete Part 1 translation execution roadmap](docs/TRANSLATION_EXECUTION_ROADMAP.md).
 
 ## Milestone 5: translation scale, specialist reviews and character voices
 
@@ -117,16 +150,16 @@ actual fixed-width speaker/dialogue envelope and ensure all original
 control tokens are kept. **Editorial approval and in-game testing
 remain pending**; the active English catalogue is unchanged.
 
-## Windows 11: 16-bit DirectDraw display compatibility
+## Modern Windows: 16-bit DirectDraw display compatibility
 
-A recently reported `GENERIC - Current Color Depth is not 16bit` startup
-error can occur when the native transition helper starts an executable
-without its prior DirectDraw compatibility settings. The helper now
-temporarily applies `DWM8And16BitMitigation`; the windowed CMD launcher
-also enables the project's temporary DDrawCompat wrapper. See the
-[display compatibility investigation](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md).
-**A later Windows 11 Milestone 4 tester report confirms the 16-bit
-display correction**; independent CD audio and Windows 10 tests remain pending.
+See [display compatibility investigation](docs/NATIVE_PATCH_DISPLAY_COMPATIBILITY.md)
+for root-cause details on `GENERIC - Current Color Depth is not 16bit`. In
+short: `tools/test_native_transitions.ps1` (invoked by
+`tools/test_native_transitions_windowed.cmd`) sets `DWM8And16BitMitigation`
+for the launch and clears it on exit, and the windowed launcher copies in
+the bundled **DDrawCompat** (`DesktopColorDepth = 16`) and removes it on
+exit. If you launch the game executable directly outside those scripts, you
+will need to apply those settings yourself.
 
 ## Current status
 
@@ -134,22 +167,30 @@ The inherited release covers the opening story, first Cardis cave battle, tutori
 
 See [audit results](docs/validation.json), [the original v26 release notes](patch/README.txt), and [the translation backlog](reference/genesis3_translation_todo_v26.xlsx). The workbook is a historical planning aid; Python mappings are the active source of truth. This import does not claim a new gameplay test.
 
-## Continue on another computer
+## Local setup (v26 runtime launcher)
 
-1. Clone this private repository using your GitHub account, or download its ZIP.
+Use these steps for the stable v26 memory-patching launcher (for the
+experimental `native-patch` loose-file installer, see
+[Milestone 3](docs/NATIVE_PATCH_MILESTONE3.md) and the
+[release guide](docs/NATIVE_RELEASE_GUIDE.md)).
+
+1. Clone this repository or download its ZIP.
 2. Translation, validation and checkpoint packaging work on any OS with Python 3.12, or entirely through GitHub Actions. Only gameplay and its launcher require Windows and PowerShell 5.1. No third-party Python packages are required.
-3. For gameplay, install your own copy of Part 1 and apply the official 1.04a update. The game must have its normal registry installation entries. Copy your own four extracted discs into `G3Part1Disk0` through `G3Part1Disk3` underneath the game directory. Keep them on the same NTFS volume as the game for hardlinks.
-4. Install [Locale Emulator](https://github.com/xupefei/Locale-Emulator) and create a Korean profile configured to run as administrator. Obtain that profile's GUID from its `LEConfig.xml`. The original developer's GUID will not work on another installation.
-5. Copy `patch/config.example.json` to `patch/config.local.json`. Set the game directory, `LEProc.exe` path, Korean profile GUID, and full path to `python.exe`. Use JSON-escaped backslashes or forward slashes. This file is ignored by Git.
-6. From the repository root, run:
+3. For gameplay, install your own copy of Part 1 and apply the official 1.04a update. The game must have its normal registry installation entries. Copy the extracted file contents of each of your four discs (not ISO images) into `G3Part1Disk0` (tutorial disc) through `G3Part1Disk3` underneath the game directory. Keep them on the same NTFS volume as the game for hardlinks.
+4. Install [Locale Emulator](https://github.com/xupefei/Locale-Emulator) and create a Korean profile configured to run as administrator. Obtain that profile's GUID from `LEConfig.xml` inside your Locale Emulator folder.
+5. Copy `patch/config.example.json` to `patch/config.local.json`. Set the game directory, `LEProc.exe` path, your Korean profile GUID, and full path to `python.exe`. Use JSON-escaped backslashes or forward slashes. This file is ignored by Git.
+6. From the repository root, validate the translation mappings and your game's `alpha.dll` version (1.04a). A passing run prints JSON counts and exits with code 0:
 
    ```powershell
    python tools/check_translation.py --game-directory "C:\Games\Genesis3part1"
    ```
 
-7. Launch `patch/Launch_Genesis3_English_Names.cmd`, or the Windowed variant. Approve its administrator prompt. The windowed variant uses the bundled DDrawCompat wrapper. CD Music variants need original Disc 1 mounted for CD audio.
+7. Launch one of the scripts in `patch/` and approve its administrator prompt (all four apply the same English translation, including character names):
+   - `Launch_Genesis3_English_Names.cmd` — fullscreen
+   - `Launch_Genesis3_English_Windowed.cmd` — borderless windowed using the bundled DDrawCompat wrapper
+   - `Launch_Genesis3_English_CD_Music.cmd` / `Launch_Genesis3_English_Windowed_CD_Music.cmd` — fullscreen or windowed with original CD audio (requires `Disc 1`, the Episode 1 game disc, mounted in a real or virtual optical drive)
 
-The launcher patches process memory, creates a local merged CD view, and temporarily changes the game's CD-root registry setting. It restores the value captured at the start of that launch. It does not install the generated overlays over game files. Avoid Alt+Tab: the inherited renderer has known corruption problems.
+The launcher patches process memory, builds a hardlinked merged folder from `G3Part1Disk0`–`G3Part1Disk3`, and temporarily changes the game's CD-root registry setting, restoring the captured value on exit.
 
 ## Translation workflow
 

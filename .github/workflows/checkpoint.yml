@@ -62,15 +62,88 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: Parse PowerShell helper without launching game
+      - name: Parse PowerShell helpers without launching game
         shell: powershell
         run: |
-          $tokens = $null
-          $errors = $null
-          $script = Join-Path $env:GITHUB_WORKSPACE 'tools/test_native_transitions.ps1'
-          [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
-          if ($errors.Count -gt 0) {
-            foreach ($problem in $errors) { Write-Error $problem.ToString() }
-            exit 1
+          foreach ($rel in @('tools/test_native_transitions.ps1', 'launcher/build.ps1')) {
+            $tokens = $null
+            $errors = $null
+            $script = Join-Path $env:GITHUB_WORKSPACE $rel
+            [void][System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$tokens, [ref]$errors)
+            if ($errors.Count -gt 0) {
+              foreach ($problem in $errors) { Write-Error "$rel : $($problem.ToString())" }
+              exit 1
+            }
           }
           Write-Host 'Windows PowerShell syntax validated; no game executed.'
+
+  build-portable-launcher:
+    name: Build G3Portable.exe (x86 MSVC)
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Compile G3Portable.exe (32-bit x86)
+        shell: powershell
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = if (Test-Path -LiteralPath $vswhere) {
+            & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          } else {
+            $null
+          }
+          $vsDevCmd = if ($vsPath) {
+            Join-Path $vsPath 'Common7\Tools\VsDevCmd.bat'
+          } else {
+            'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\VsDevCmd.bat'
+          }
+          if (-not (Test-Path -LiteralPath $vsDevCmd)) {
+            throw "VsDevCmd.bat not found: $vsDevCmd"
+          }
+          cmd /c "`"$vsDevCmd`" -arch=x86 -host_arch=amd64 && powershell -NoProfile -ExecutionPolicy Bypass -File launcher\build.ps1 -Compiler msvc"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item -LiteralPath 'launcher\genesis3.ini.example' -Destination 'build\launcher\genesis3.ini.example' -Force
+      - name: Verify PE32 x86 header and system-only imports
+        run: |
+          python -c "
+          import struct, pathlib
+          p = pathlib.Path('build/launcher/G3Portable.exe')
+          d = p.read_bytes()
+          pe = struct.unpack_from('<I', d, 0x3C)[0]
+          mach, nsec, _, _, _, opt_sz, _ = struct.unpack_from('<HHIIIHH', d, pe + 4)
+          opt = pe + 24
+          sub = struct.unpack_from('<H', d, opt + 68)[0]
+          imp_rva, _ = struct.unpack_from('<II', d, opt + 96 + 8)
+          secs = [struct.unpack_from('<8sIIII', d, opt + opt_sz + i*40) for i in range(nsec)]
+          def r2o(rva):
+              for _, vsz, va, rsz, roff in secs:
+                  if va <= rva < va + max(vsz, rsz):
+                      return roff + (rva - va)
+              return None
+          dlls = []
+          off = r2o(imp_rva)
+          while True:
+              oft, _, _, nrva, ft = struct.unpack_from('<IIIII', d, off)
+              if not (oft or nrva or ft): break
+              no = r2o(nrva)
+              dlls.append(d[no:d.index(b'\0', no)].decode('latin1'))
+              off += 20
+          print(f'Size={len(d)} Machine=0x{mach:04x} Subsystem={sub} Imports={dlls}')
+          assert mach == 0x014c and sub == 2
+          allowed_prefixes = ('kernel32.dll','user32.dll','gdi32.dll','shell32.dll','advapi32.dll','vcruntime','api-ms-win-crt-','ucrtbase.dll','msvcrt.dll')
+          for dll in dlls:
+              assert dll.lower().startswith(allowed_prefixes), f'Unexpected DLL import: {dll}'
+          "
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: portable-launcher-${{ github.sha }}
+          path: |
+            build/launcher/G3Portable.exe
+            build/launcher/genesis3.ini.example
+          if-no-files-found: error
+          retention-days: 90

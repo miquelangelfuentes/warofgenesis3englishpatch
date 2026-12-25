@@ -1,0 +1,30 @@
+; G3Portable configuration for The War of Genesis III: Part 1
+; Place this file as genesis3.ini next to G3Portable.exe.
+
+[Game]
+; 1 = windowed mode, 0 = fullscreen mode
+Windowed=1
+
+; Path to unified 4-disc data folder containing G3CD_0 (relative to G3Portable.exe or absolute)
+DiscData=G3Part1LocalCD
+
+; 1 = built-in CP949 locale/font/text shim (replaces Locale Emulator), 0 = disabled
+LocaleShim=1
+
+; 1 = built-in 4-disc CD-DA WAV player (no third-party winmm.dll needed), 0 = disabled
+BuiltinCDDA=1
+
+; Folder containing Track02.wav..Track14.wav (relative to G3Portable.exe or absolute)
+MusicDir=Music
+
+; Master music volume percentage (0..100), multiplied by in-game BGM volume
+MusicVolume=100
+
+; DirectDraw 16-bit compatibility layer handling:
+;   auto  = rely on DDrawCompat (ddraw.dll) first without setting __COMPAT_LAYER
+;   force = relaunch once with __COMPAT_LAYER=DWM8And16BitMitigation (no registry writes)
+;   off   = never set __COMPAT_LAYER
+CompatLayer=auto
+
+; 1 = write G3Portable.log next to G3Portable.exe, 0 = off
+DebugLog=0

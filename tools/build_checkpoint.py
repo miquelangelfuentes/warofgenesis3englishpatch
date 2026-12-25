@@ -16,7 +16,62 @@ from catalogue_loader import read_rows
 from inventory import load_inventory
 from audit_candidates import audit
 
+# Review additions explicitly. Local files must never enter a checkpoint by extension.
+PATCH_FILES = (
+    "DDrawCompat/DDrawCompat.ini",
+    "DDrawCompat/DDrawCompat_LICENSE.txt",
+    "DDrawCompat/ddraw.dll",
+    "Launch_Genesis3_English_CD_Music.cmd",
+    "Launch_Genesis3_English_Names.cmd",
+    "Launch_Genesis3_English_Names.ps1",
+    "Launch_Genesis3_English_Windowed.cmd",
+    "Launch_Genesis3_English_Windowed_CD_Music.cmd",
+    "README.txt",
+    "VERSION.txt",
+    "attack_text.py",
+    "catalogue/additional.json",
+    "catalogue/database.json",
+    "catalogue/decoded_dialogue.json",
+    "catalogue/field.json",
+    "catalogue/first_battle.json",
+    "catalogue/maps.json",
+    "catalogue/menu.json",
+    "catalogue/menu_fragments.json",
+    "catalogue/opening.json",
+    "catalogue/tables.json",
+    "catalogue/tutorial.json",
+    "catalogue_loader.py",
+    "config.example.json",
+    "database_text.py",
+    "field_story_dialogue.py",
+    "first_battle_dialogue.csv",
+    "map_text.py",
+    "menu_text.py",
+    "opening_story_dialogue.py",
+    "runtime_name_monitor.py",
+    "tutorial_dialogue.py",
+)
+CATALOGUES = tuple(name for name in PATCH_FILES if name.startswith("catalogue/"))
+
+
+def checkpoint_files(root):
+    files = []
+    inputs = [(f"patch/{name}", name) for name in PATCH_FILES]
+    inputs.extend([("README.md", "SETUP.md"), ("docs/CLOUD_WORKFLOW.md", "CLOUD_WORKFLOW.md")])
+    for source, name in inputs:
+        path = root
+        for part in source.split("/"):
+            path = path / part
+            if path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction()):
+                raise ValueError(f"Linked checkpoint input: {name}")
+        if not path.is_file():
+            raise ValueError(f"Missing checkpoint input: {name}")
+        files.append((path, name))
+    return files
+
+
 def build(output, revision):
+    files = checkpoint_files(ROOT)
     patterns = build_patterns()  # Deliberately no game-directory argument.
     for source,(target,label) in patterns.items():
         if not source or len(source) != len(target):
@@ -26,7 +81,8 @@ def build(output, revision):
         if row['id'] not in inventory or inventory[row['id']]['source'] != row['source']:
             raise ValueError('Additional text must match a committed inventory source')
     states=Counter()
-    for path in sorted((ROOT/'patch/catalogue').glob('*.json')):
+    for name in CATALOGUES:
+        path = ROOT / 'patch' / name
         for row in json.loads(path.read_text(encoding='utf-8')):
             states[row['status']]+=1
     report={'revision':revision,'pattern_count':len(patterns),
@@ -44,16 +100,7 @@ def build(output, revision):
     summary+=f"Discovery inventory: {len(inventory)} candidates (not an exhaustive list, and not all untranslated).\n\n"
     summary+="Gameplay not tested by CI. See docs/CLOUD_WORKFLOW.md for review instructions.\n"
     (output/'progress.md').write_text(summary,encoding='utf-8')
-    files=[]
-    # Explicit allowlist prevents local config, caches and game material entering builds.
-    for p in sorted((ROOT/'patch').rglob('*')):
-        rel=p.relative_to(ROOT/'patch')
-        if not p.is_file() or '__pycache__' in rel.parts: continue
-        if p.name == 'config.local.json': continue
-        if p.suffix not in ('.py','.ps1','.cmd','.txt','.json','.ini','.dll','.csv'): continue
-        files.append((p,rel.as_posix()))
-    files.extend([(ROOT/'README.md','SETUP.md'),(ROOT/'docs/CLOUD_WORKFLOW.md','CLOUD_WORKFLOW.md'),
-                  (output/'progress.json','CHECKPOINT.json')])
+    files.append((output/'progress.json','CHECKPOINT.json'))
     with zipfile.ZipFile(output/'checkpoint.zip','w',compression=zipfile.ZIP_DEFLATED) as archive:
         for path,name in files:
             info=zipfile.ZipInfo(name,date_time=(2026,1,1,0,0,0))

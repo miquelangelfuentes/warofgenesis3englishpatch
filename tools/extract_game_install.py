@@ -24,6 +24,7 @@ import struct
 import sys
 import tempfile
 from typing import Iterator
+from uuid import uuid4
 import zipfile
 import zlib
 
@@ -556,15 +557,72 @@ def build_portable_install(
 ) -> dict:
     if len(disc_sources) != 4:
         raise ExtractError("Exactly 4 disc sources are required")
+    if stage_portable and len({path.resolve() for path in disc_sources}) != 4:
+        raise ExtractError("Portable staging requires four distinct disc sources")
+    root = repo_root or Path(__file__).resolve().parent.parent
     inputs = list(disc_sources) + ([patch_104a] if patch_104a else []) + (cue_paths or [])
+    components = {}
+    if stage_portable:
+        components = {
+            "G3Portable.exe": launcher_exe or root / "build/launcher/G3Portable.exe",
+            "genesis3.ini": root / "launcher/genesis3.ini.example",
+            "ddraw.dll": root / "patch/DDrawCompat/ddraw.dll",
+            "DDrawCompat.ini": root / "patch/DDrawCompat/DDrawCompat.ini",
+        }
+        inputs.extend(components.values())
     _check_no_overlap(output_dir, inputs)
+    if output_dir.is_symlink() or (hasattr(output_dir, "is_junction") and output_dir.is_junction()):
+        raise ExtractError("Output must not be a link or junction")
+    output_dir = output_dir.resolve()
+    if output_dir == output_dir.parent or output_dir in (Path.cwd(), *Path.cwd().parents):
+        raise ExtractError("Cannot replace a filesystem root or the current working tree")
+    if output_dir.exists() and not output_dir.is_dir():
+        raise ExtractError(f"Output is not a directory: {output_dir}")
+    if output_dir.exists() and any(output_dir.iterdir()) and not force:
+        raise ExtractError(f"Output directory already exists and is not empty: {output_dir}")
+    for src in components.values():
+        if not src.is_file() or not src.stat().st_size:
+            raise ExtractError(f"Missing or empty portable component: {src}")
 
-    if output_dir.exists() and any(output_dir.iterdir()):
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    # Only the disposable staging tree is ever recursively removed.
+    with tempfile.TemporaryDirectory(prefix=".g3-stage-", dir=output_dir.parent) as tmp:
+        staged = Path(tmp) / "game"
+        staged.mkdir()
+        result = _extract_into(disc_sources, staged, cue_paths, patch_104a,
+                               verify_alpha_hash, with_cdda, components)
+        result["output"] = str(output_dir)
+        result["backup"] = _publish(staged, output_dir, force)
+        return result
+
+
+def _publish(staged: Path, output: Path, force: bool) -> str | None:
+    backup = None
+    if output.exists():
         if not force:
-            raise ExtractError(f"Output directory already exists and is not empty: {output_dir}")
-        shutil.rmtree(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+            output.rmdir()  # Fails safely if another process added files.
+        else:
+            # Keep the backup outside TemporaryDirectory even if rollback fails.
+            backup = output.with_name(f"{output.name}.backup-{uuid4().hex[:12]}")
+            if backup.exists():
+                raise ExtractError(f"Backup already exists: {backup}")
+            output.rename(backup)
+    try:
+        staged.rename(output)
+    except BaseException:
+        if backup is not None:
+            try:
+                backup.rename(output)
+            except OSError as exc:
+                raise ExtractError(f"Restore previous installation manually from {backup}") from exc
+        raise
+    return str(backup) if backup else None
 
+
+def _extract_into(disc_sources: list[Path], output_dir: Path, cue_paths: list[Path] | None,
+                  patch_104a: Path | None, verify_alpha_hash: bool, with_cdda: bool,
+                  components: dict[str, Path]) -> dict:
+    contributing_discs = set()
     setup_loose_count = 0
     cab_files: list[dict] = []
     local_cd_dir = output_dir / "G3Part1LocalCD"
@@ -596,6 +654,8 @@ def build_portable_install(
 
                 stage_parts = _normalize_stage_parts(disc_idx, parts)
                 if stage_parts is not None:
+                    if entry.size > 0:
+                        contributing_discs.add(disc_idx)
                     key = PurePosixPath(*stage_parts).as_posix().casefold()
                     dest = safe_dest(local_cd_dir, stage_parts)
                     if key in staged_hashes:
@@ -624,7 +684,7 @@ def build_portable_install(
 
     alpha_path = output_dir / "alpha.dll"
     alpha_sha = sha256_file(alpha_path) if alpha_path.is_file() else None
-    if patch_104a is not None and verify_alpha_hash:
+    if (patch_104a is not None or components) and verify_alpha_hash:
         if alpha_sha != OFFICIAL_ALPHA_SHA256:
             raise ExtractError(
                 f"Patched alpha.dll SHA-256 mismatch: got {alpha_sha}, "
@@ -650,22 +710,19 @@ def build_portable_install(
                     shutil.copy2(item, music_dir / item.name)
             (output_dir / "Tracks.ini").write_bytes(native_cd_audio.UNIFIED_TRACKS_INI_CONTENT)
 
-    portable_staged = False
-    if stage_portable:
-        root = repo_root or Path(__file__).resolve().parent.parent
-        exe_src = launcher_exe or (root / "build" / "launcher" / "G3Portable.exe")
-        ini_src = root / "launcher" / "genesis3.ini.example"
-        ddraw_dir = root / "patch" / "DDrawCompat"
-        if not exe_src.is_file():
-            raise ExtractError(f"G3Portable.exe not found at {exe_src}; build launcher first")
-        shutil.copy2(exe_src, output_dir / "G3Portable.exe")
-        if ini_src.is_file():
-            shutil.copy2(ini_src, output_dir / "genesis3.ini")
-        for fname in ("ddraw.dll", "DDrawCompat.ini"):
-            src = ddraw_dir / fname
-            if src.is_file():
-                shutil.copy2(src, output_dir / fname)
-        portable_staged = True
+    if components:
+        if not alpha_path.is_file() or not alpha_path.stat().st_size:
+            raise ExtractError("Missing or empty alpha.dll")
+        if not (local_cd_dir / "G3CD_0").is_file():
+            raise ExtractError("Missing Disc 0 marker G3CD_0")
+        media = local_cd_dir / "G3.pak"
+        if not media.is_file() or not media.stat().st_size:
+            raise ExtractError("Missing or empty Disc 0 G3.pak")
+        for idx in range(1, 4):
+            if idx not in contributing_discs:
+                raise ExtractError(f"Disc {idx} supplied no usable Bgms, Obts or Snd files")
+        for name, src in components.items():
+            shutil.copy2(src, output_dir / name)
 
     return {
         "status": "ok",
@@ -677,7 +734,8 @@ def build_portable_install(
         "local_cd_files": len(staged_hashes),
         "local_cd_duplicates_removed": dedup_count,
         "cdda_tracks": cdda_tracks,
-        "portable_staged": portable_staged,
+        "portable_staged": bool(components),
+        "cdda_status": "extracted" if cdda_tracks else ("disabled" if not with_cdda else "unavailable"),
     }
 
 
@@ -702,7 +760,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--no-cdda", action="store_true", help="Skip extracting/merging CD-DA WAV tracks")
     parser.add_argument("--stage-portable", action="store_true", help="Copy G3Portable.exe, genesis3.ini, and DDrawCompat")
     parser.add_argument("--launcher-exe", type=Path, help="Override path to G3Portable.exe")
-    parser.add_argument("--force", action="store_true", help="Overwrite non-empty output directory")
+    parser.add_argument("--force", action="store_true", help="Replace output after validation and retain the previous folder as a sibling backup")
     args = parser.parse_args(argv)
 
     try:

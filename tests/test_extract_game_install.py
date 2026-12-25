@@ -5,6 +5,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 import zlib
 
@@ -297,6 +298,86 @@ class TestExtractGameInstall(unittest.TestCase):
             (discs[2] / "Snd" / "a.pak").write_bytes(b"TWO")
             with self.assertRaises(ext.ExtractError):
                 ext.build_portable_install(discs, root / "out", with_cdda=False)
+
+
+class PortablePublishTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.out = self.root / "installed"
+        self.out.mkdir()
+        self.save = self.out / "save.dat"
+        self.save.write_bytes(b"old")
+        self.discs = [self.root / f"Disk{i}" for i in range(4)]
+        self.setup = self.discs[0] / "Setup"
+        self.setup.mkdir(parents=True)
+        hdr, cab = _build_synthetic_is5_cab([("", "Tracks.ini", b"T", False)])
+        (self.setup / "data1.hdr").write_bytes(hdr)
+        (self.setup / "data1.cab").write_bytes(cab)
+        (self.setup / "alpha.dll").write_bytes(b"engine")
+        (self.discs[0] / "G3CD_0").touch()
+        (self.discs[0] / "G3.pak").write_bytes(b"media")
+        for disc in self.discs[1:]:
+            (disc / "Snd").mkdir(parents=True)
+            (disc / "Snd" / "same.pak").write_bytes(b"sound")
+        self.components = ["build/launcher/G3Portable.exe", "launcher/genesis3.ini.example",
+                           "patch/DDrawCompat/ddraw.dll", "patch/DDrawCompat/DDrawCompat.ini"]
+        for name in self.components:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"component")
+
+    def install(self, **kwargs):
+        with patch.object(ext, "OFFICIAL_ALPHA_SHA256", hashlib.sha256(b"engine").hexdigest()):
+            return ext.build_portable_install(self.discs, self.out, force=True,
+                                              stage_portable=True, repo_root=self.root, **kwargs)
+
+    def test_force_preserves_previous_tree_and_stages_complete_layout(self):
+        result = self.install()
+        self.assertEqual((Path(result["backup"]) / "save.dat").read_bytes(), b"old")
+        self.assertEqual(result["output"], str(self.out.resolve()))
+        self.assertEqual(result["cdda_status"], "unavailable")
+        self.assertTrue(result["portable_staged"])
+        for name in ("G3Portable.exe", "genesis3.ini", "ddraw.dll", "DDrawCompat.ini",
+                     "G3Part1LocalCD/G3CD_0", "G3Part1LocalCD/G3.pak", "alpha.dll"):
+            self.assertTrue((self.out / name).is_file(), name)
+
+    def test_missing_inputs_leave_existing_install_untouched(self):
+        for name in self.components + ["Disk0/Setup/data1.cab", "Disk0/Setup/alpha.dll",
+                                      "Disk0/G3CD_0", "Disk0/G3.pak",
+                                      "Disk1/Snd/same.pak", "Disk2/Snd/same.pak", "Disk3/Snd/same.pak"]:
+            with self.subTest(name=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.unlink()
+                with self.assertRaises(ext.ExtractError):
+                    self.install()
+                self.assertEqual(self.save.read_bytes(), b"old")
+                path.write_bytes(original)
+
+    def test_wrong_update_and_launcher_overlap_preserve_save(self):
+        update = self.root / "patch104"
+        update.mkdir()
+        (update / "alpha.dll").write_bytes(b"wrong")
+        with self.assertRaisesRegex(ext.ExtractError, "SHA-256"):
+            self.install(patch_104a=update)
+        with self.assertRaisesRegex(ext.ExtractError, "overlaps"):
+            self.install(launcher_exe=self.save)
+        self.assertEqual(self.save.read_bytes(), b"old")
+
+    def test_interrupted_publish_rolls_back(self):
+        rename = Path.rename
+
+        def interrupt(path, target):
+            if path.name == "game" and target == self.out.resolve():
+                raise KeyboardInterrupt
+            return rename(path, target)
+
+        with patch.object(Path, "rename", interrupt), self.assertRaises(KeyboardInterrupt):
+            self.install()
+        self.assertEqual(self.save.read_bytes(), b"old")
+        self.assertEqual(list(self.root.glob(".g3-stage-*")), [])
 
 
 if __name__ == "__main__":

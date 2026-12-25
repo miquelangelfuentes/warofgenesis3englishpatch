@@ -54,21 +54,31 @@ py -3 tools/extract_game_install.py `
 
 Other useful options: `--disc0`..`--disc3` (explicit file or folder paths bypassing the naming rules above), `--no-cdda` (skip WAV extraction), and `--launcher-exe PATH` (if `G3Portable.exe` is not in `build\launcher\`).
 
-To play the Korean v1.04a game (without the English translation), double-click `C:\Games\Genesis3part1_Clean\G3Portable.exe`.
+Use a new output folder. With `--force`, extraction runs in a temporary sibling folder. After validation the previous folder moves to a sibling named `<output>.backup-<id>`. The JSON result gives its path in `backup`. Keep that folder until you have checked your saves. If power fails during the swap, look for the backup beside the output before retrying.
+
+Portable staging checks the 1.04a engine hash, Disc 0 marker and media, data from each other disc, launcher, configuration and display wrapper. The result reports `cdda_status` as `extracted`, `disabled` or `unavailable`. Folder and ISO installations can run without CD music.
+
+To play in Korean, double-click `C:\Games\Genesis3part1_Clean\G3Portable.exe`.
 
 ### 3. Optional: install the English native patch
 
-Keep `C:\Games\Genesis3part1_Clean` untouched as your baseline, and install the English patch into a separate folder. `--state` stores backups so `uninstall` can revert the target copy; `--with-engine` patches `alpha.dll` for disc-free episode switching, the English window title, white-outlined menu text (fixing black-on-black text on modern Windows), and English character names when loading saves from the Korean game:
+Close the game. From the repository root, copy the **entire** clean installation to a new folder, including the launcher, wrapper, disc data and any extracted music. The installer requires an existing target with the pristine 1.04a engine. Keep the clean folder unchanged and store the backup state outside both copies.
 
 ```powershell
-py -3 tools/native_installer.py install `
-  --source-game "C:\Games\Genesis3part1_Clean" `
-  --target-game "C:\Games\Genesis3part1_English" `
-  --state "C:\Games\Genesis3-install-state" `
-  --with-engine
+$clean = 'C:\Games\Genesis3part1_Clean'
+$english = 'C:\Games\Genesis3part1_English'
+$state = 'C:\Games\Genesis3-install-state'
+if ((Test-Path -LiteralPath $english) -or (Test-Path -LiteralPath $state)) {
+    throw 'Choose unused target and state paths.'
+}
+Copy-Item -LiteralPath $clean -Destination $english -Recurse -ErrorAction Stop
+py -3 tools/native_installer.py install --source-game $clean --target-game $english --state $state --with-engine
+if ($LASTEXITCODE -ne 0) { throw 'Installation failed. Preserve the backup state.' }
+py -3 tools/native_installer.py verify --target-game $english --state $state
+if ($LASTEXITCODE -ne 0) { throw 'Verification failed. Preserve the backup state.' }
 ```
 
-`native_installer.py` copies the base game, applies the English files, and patches `alpha.dll`, but does not copy launcher/audio extras. Copy `G3Portable.exe`, `genesis3.ini`, `ddraw.dll`, `DDrawCompat.ini`, `G3Part1LocalCD\`, `Music\`, and `Tracks.ini` from `C:\Games\Genesis3part1_Clean` into `C:\Games\Genesis3part1_English`, then double-click `C:\Games\Genesis3part1_English\G3Portable.exe`.
+After verification, double-click `C:\Games\Genesis3part1_English\G3Portable.exe`. Keep the state folder for `uninstall`. The `--with-engine` option enables disc-free episode switching, an English window title, white-outlined menu text and English character names when loading Korean saves.
 
 ## Configuration (`genesis3.ini`)
 

@@ -1,0 +1,157 @@
+name: Release G3Portable.exe
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create or update (for example, v0.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release-portable:
+    name: Build and publish G3Portable.exe release
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Compile G3Portable.exe (32-bit x86 MSVC)
+        shell: powershell
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = if (Test-Path -LiteralPath $vswhere) {
+            & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          } else {
+            $null
+          }
+          $vsDevCmd = if ($vsPath) {
+            Join-Path $vsPath 'Common7\Tools\VsDevCmd.bat'
+          } else {
+            'C:\Program Files\Microsoft Visual Studio\2022\Enterprise\Common7\Tools\VsDevCmd.bat'
+          }
+          if (-not (Test-Path -LiteralPath $vsDevCmd)) {
+            throw "VsDevCmd.bat not found: $vsDevCmd"
+          }
+          cmd /c "`"$vsDevCmd`" -arch=x86 -host_arch=amd64 && powershell -NoProfile -ExecutionPolicy Bypass -File launcher\build.ps1 -Compiler msvc"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Verify PE32 x86 header and system-only imports
+        run: |
+          python -c "
+          import struct, pathlib
+          p = pathlib.Path('build/launcher/G3Portable.exe')
+          d = p.read_bytes()
+          pe = struct.unpack_from('<I', d, 0x3C)[0]
+          mach, nsec, _, _, _, opt_sz, _ = struct.unpack_from('<HHIIIHH', d, pe + 4)
+          opt = pe + 24
+          sub = struct.unpack_from('<H', d, opt + 68)[0]
+          imp_rva, _ = struct.unpack_from('<II', d, opt + 96 + 8)
+          secs = [struct.unpack_from('<8sIIII', d, opt + opt_sz + i*40) for i in range(nsec)]
+          def r2o(rva):
+              for _, vsz, va, rsz, roff in secs:
+                  if va <= rva < va + max(vsz, rsz):
+                      return roff + (rva - va)
+              return None
+          dlls = []
+          off = r2o(imp_rva)
+          while True:
+              oft, _, _, nrva, ft = struct.unpack_from('<IIIII', d, off)
+              if not (oft or nrva or ft): break
+              no = r2o(nrva)
+              dlls.append(d[no:d.index(b'\0', no)].decode('latin1'))
+              off += 20
+          print(f'Size={len(d)} Machine=0x{mach:04x} Subsystem={sub} Imports={dlls}')
+          assert mach == 0x014c and sub == 2
+          allowed_prefixes = ('kernel32.dll','user32.dll','gdi32.dll','shell32.dll','advapi32.dll','vcruntime','api-ms-win-crt-','ucrtbase.dll','msvcrt.dll')
+          for dll in dlls:
+              assert dll.lower().startswith(allowed_prefixes), f'Unexpected DLL import: {dll}'
+          "
+
+      - name: Package release assets and SHA-256 checksums
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $relDir = Join-Path $env:GITHUB_WORKSPACE 'build\release'
+          $bundleDir = Join-Path $relDir 'bundle'
+          if (Test-Path -LiteralPath $relDir) { Remove-Item -Recurse -Force -LiteralPath $relDir }
+          New-Item -ItemType Directory -Force -Path $bundleDir | Out-Null
+
+          Copy-Item -LiteralPath 'build\launcher\G3Portable.exe' -Destination (Join-Path $relDir 'G3Portable.exe') -Force
+          Copy-Item -LiteralPath 'launcher\genesis3.ini.example' -Destination (Join-Path $relDir 'genesis3.ini.example') -Force
+
+          Copy-Item -LiteralPath 'build\launcher\G3Portable.exe' -Destination $bundleDir -Force
+          Copy-Item -LiteralPath 'launcher\genesis3.ini.example' -Destination $bundleDir -Force
+          Copy-Item -LiteralPath 'patch\DDrawCompat\ddraw.dll' -Destination $bundleDir -Force
+          Copy-Item -LiteralPath 'patch\DDrawCompat\DDrawCompat.ini' -Destination $bundleDir -Force
+          Copy-Item -LiteralPath 'patch\DDrawCompat\DDrawCompat_LICENSE.txt' -Destination $bundleDir -Force
+          Copy-Item -LiteralPath 'LICENSE' -Destination $bundleDir -Force
+
+          $zipPath = Join-Path $relDir 'G3Portable-win32.zip'
+          Compress-Archive -Path (Join-Path $bundleDir '*') -DestinationPath $zipPath -Force
+
+          $sumLines = @()
+          foreach ($name in @('G3Portable.exe', 'G3Portable-win32.zip', 'genesis3.ini.example')) {
+            $path = Join-Path $relDir $name
+            $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash.ToLowerInvariant()
+            $sumLines += "$hash  $name"
+          }
+          Set-Content -LiteralPath (Join-Path $relDir 'SHA256SUMS.txt') -Value $sumLines -Encoding ASCII
+
+      - name: Publish GitHub Release
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ inputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = if ($env:EVENT_TAG) { $env:EVENT_TAG } else { $env:GITHUB_REF_NAME }
+          if (-not $tag) { throw 'Release tag is empty.' }
+
+          $notes = @"
+          Prebuilt 32-bit Windows launcher for **The War of Genesis III: Part 1 (Korean v1.04a)**.
+
+          ## Downloads
+          - **``G3Portable.exe``** — standalone portable launcher (replaces ``G3Launch.exe``; no admin prompt, no Windows registry writes, built-in CP949 locale/font/text shim, built-in 4-disc CD-DA ``waveOut`` player).
+          - **``G3Portable-win32.zip``** — ``G3Portable.exe``, ``genesis3.ini.example``, bundled ``DDrawCompat`` (``ddraw.dll`` + ``DDrawCompat.ini`` for 16-bit color mode), and license files (MIT-0 + DDrawCompat 0BSD).
+          - **``genesis3.ini.example``** — configuration template.
+          - **``SHA256SUMS.txt``** — SHA-256 checksums for the assets above.
+
+          No copyrighted game files, patches, disc images, or audio are included. For extracting the game without ``setup.exe`` and applying the English patch, see [docs/PORTABLE_LAUNCHER.md](https://github.com/${{ github.repository }}/blob/$tag/docs/PORTABLE_LAUNCHER.md).
+
+          ## Verification status
+          - Verified live on **Windows 11 Home (21H2, build 22000.2538)**.
+          - **Windows 10** has not been tested yet.
+          "@
+          $notesPath = 'build\release\notes.md'
+          Set-Content -LiteralPath $notesPath -Value $notes -Encoding UTF8
+
+          $assets = @(
+            'build/release/G3Portable.exe',
+            'build/release/G3Portable-win32.zip',
+            'build/release/genesis3.ini.example',
+            'build/release/SHA256SUMS.txt'
+          )
+
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag @assets --repo "${{ github.repository }}" --clobber
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            gh release edit $tag --repo "${{ github.repository }}" --title "G3Portable $tag" --notes-file $notesPath
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } else {
+            gh release create $tag @assets --repo "${{ github.repository }}" --title "G3Portable $tag" --notes-file $notesPath
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

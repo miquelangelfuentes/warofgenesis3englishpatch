@@ -25,7 +25,8 @@ On launch, `G3Portable.exe` loads the game's engine DLL (`alpha.dll`) and patche
 
 First clone or download this repository so you have `tools/extract_game_install.py` and the bundled `DDrawCompat` wrapper (`patch\DDrawCompat\`, which supplies 16-bit color mode on modern Windows).
 
-- **GitHub Actions:** open the latest **Translation checkpoint** workflow run on `main` and download the `portable-launcher-<sha>` artifact (`G3Portable.exe` and `genesis3.ini.example`). Place `G3Portable.exe` in `build\launcher\`, or pass its path with `--launcher-exe` in step 2.
+- **GitHub Releases (easiest, no sign-in required):** download from the [latest release](https://github.com/miquelangelfuentes/warofgenesis3englishpatch/releases/latest) — either [G3Portable.exe](https://github.com/miquelangelfuentes/warofgenesis3englishpatch/releases/latest/download/G3Portable.exe) directly or [G3Portable-win32.zip](https://github.com/miquelangelfuentes/warofgenesis3englishpatch/releases/latest/download/G3Portable-win32.zip) (which bundles `G3Portable.exe`, `genesis3.ini.example`, and `DDrawCompat`). Place `G3Portable.exe` in `build\launcher\`, or pass its path with `--launcher-exe` in step 2.
+- **GitHub Actions (latest `main` build):** open the latest **Translation checkpoint** workflow run on `main` and download the `portable-launcher-<sha>` artifact (`G3Portable.exe` and `genesis3.ini.example`). Place `G3Portable.exe` in `build\launcher\`, or pass its path with `--launcher-exe` in step 2.
 - **Build from source:** run `launcher\build.ps1` (auto-detects Zig, `i686-w64-mingw32-gcc`, or MSVC x86):
 
   ```powershell

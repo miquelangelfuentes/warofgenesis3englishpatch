@@ -169,7 +169,7 @@ static int maybe_relaunch_with_compat_layer(const G3Config *cfg, int *exit_code_
     return 1;
 }
 
-static int run_cdda_dry_run(HMODULE hAlpha) {
+static int run_cdda_dry_run(HMODULE hAlpha, const G3Config *cfg) {
     typedef DWORD (WINAPI *mciSendCommandAFn)(UINT, UINT, DWORD_PTR, DWORD_PTR);
     mciSendCommandAFn pMci = (mciSendCommandAFn)g3_get_iat_entry(hAlpha, "WINMM.dll", "mciSendCommandA");
     if (!pMci) {
@@ -194,45 +194,58 @@ static int run_cdda_dry_run(HMODULE hAlpha) {
         return 0;
     }
 
-    MCI_PLAY_PARMS pp;
-    memset(&pp, 0, sizeof(pp));
-    pp.dwFrom = 2;
-    pp.dwTo = 3;
-    if (pMci(dev, MCI_PLAY, MCI_FROM | MCI_TO, (DWORD_PTR)&pp) != 0) {
-        g3_log("DRY_RUN_FAIL: MCI_PLAY failed");
-        return 0;
-    }
+    wchar_t track2[MAX_PATH];
+    int has_track2 = g3_path_join(track2, MAX_PATH, cfg->music_dir, L"Track02.wav") &&
+                     g3_file_exists(track2);
 
     MCI_STATUS_PARMS st;
-    memset(&st, 0, sizeof(st));
-    st.dwItem = MCI_STATUS_MODE;
-    if (pMci(dev, MCI_STATUS, MCI_STATUS_ITEM, (DWORD_PTR)&st) != 0 || st.dwReturn != MCI_MODE_PLAY) {
-        g3_log("DRY_RUN_FAIL: expected MCI_MODE_PLAY, got %lu", (unsigned long)st.dwReturn);
-        return 0;
-    }
+    if (has_track2) {
+        MCI_PLAY_PARMS pp;
+        memset(&pp, 0, sizeof(pp));
+        pp.dwFrom = 2;
+        pp.dwTo = 3;
+        if (pMci(dev, MCI_PLAY, MCI_FROM | MCI_TO, (DWORD_PTR)&pp) != 0) {
+            g3_log("DRY_RUN_FAIL: MCI_PLAY failed");
+            return 0;
+        }
 
-    Sleep(150);
+        memset(&st, 0, sizeof(st));
+        st.dwItem = MCI_STATUS_MODE;
+        if (pMci(dev, MCI_STATUS, MCI_STATUS_ITEM, (DWORD_PTR)&st) != 0 || st.dwReturn != MCI_MODE_PLAY) {
+            g3_log("DRY_RUN_FAIL: expected MCI_MODE_PLAY, got %lu", (unsigned long)st.dwReturn);
+            return 0;
+        }
 
-    if (pMci(dev, MCI_PAUSE, 0, 0) != 0) {
-        g3_log("DRY_RUN_FAIL: MCI_PAUSE failed");
-        return 0;
-    }
-    memset(&st, 0, sizeof(st));
-    st.dwItem = MCI_STATUS_MODE;
-    if (pMci(dev, MCI_STATUS, MCI_STATUS_ITEM, (DWORD_PTR)&st) != 0 || st.dwReturn != MCI_MODE_PAUSE) {
-        g3_log("DRY_RUN_FAIL: expected MCI_MODE_PAUSE, got %lu", (unsigned long)st.dwReturn);
-        return 0;
-    }
+        Sleep(150);
 
-    if (pMci(dev, MCI_STOP, 0, 0) != 0) {
-        g3_log("DRY_RUN_FAIL: MCI_STOP failed");
-        return 0;
-    }
-    memset(&st, 0, sizeof(st));
-    st.dwItem = MCI_STATUS_MODE;
-    if (pMci(dev, MCI_STATUS, MCI_STATUS_ITEM, (DWORD_PTR)&st) != 0 || st.dwReturn != MCI_MODE_STOP) {
-        g3_log("DRY_RUN_FAIL: expected MCI_MODE_STOP, got %lu", (unsigned long)st.dwReturn);
-        return 0;
+        if (pMci(dev, MCI_PAUSE, 0, 0) != 0) {
+            g3_log("DRY_RUN_FAIL: MCI_PAUSE failed");
+            return 0;
+        }
+        memset(&st, 0, sizeof(st));
+        st.dwItem = MCI_STATUS_MODE;
+        if (pMci(dev, MCI_STATUS, MCI_STATUS_ITEM, (DWORD_PTR)&st) != 0 || st.dwReturn != MCI_MODE_PAUSE) {
+            g3_log("DRY_RUN_FAIL: expected MCI_MODE_PAUSE, got %lu", (unsigned long)st.dwReturn);
+            return 0;
+        }
+
+        if (pMci(dev, MCI_STOP, 0, 0) != 0) {
+            g3_log("DRY_RUN_FAIL: MCI_STOP failed");
+            return 0;
+        }
+        memset(&st, 0, sizeof(st));
+        st.dwItem = MCI_STATUS_MODE;
+        if (pMci(dev, MCI_STATUS, MCI_STATUS_ITEM, (DWORD_PTR)&st) != 0 || st.dwReturn != MCI_MODE_STOP) {
+            g3_log("DRY_RUN_FAIL: expected MCI_MODE_STOP, got %lu", (unsigned long)st.dwReturn);
+            return 0;
+        }
+    } else {
+        memset(&st, 0, sizeof(st));
+        st.dwItem = MCI_STATUS_MODE;
+        if (pMci(dev, MCI_STATUS, MCI_STATUS_ITEM, (DWORD_PTR)&st) != 0 || st.dwReturn != MCI_MODE_STOP) {
+            g3_log("DRY_RUN_FAIL: expected MCI_MODE_STOP (no Track02.wav), got %lu", (unsigned long)st.dwReturn);
+            return 0;
+        }
     }
 
     if (pMci(dev, MCI_CLOSE, 0, 0) != 0) {
@@ -240,7 +253,7 @@ static int run_cdda_dry_run(HMODULE hAlpha) {
         return 0;
     }
 
-    g3_log("CDDA_DRY_RUN_OK");
+    g3_log(has_track2 ? "CDDA_DRY_RUN_OK" : "CDDA_DRY_RUN_OK (no Track02.wav)");
     return 1;
 }
 
@@ -312,7 +325,7 @@ static int run_dry_run_self_test(HMODULE hAlpha, const G3Config *cfg, const G3Ho
         return 0;
     }
 
-    if (cfg->cdda_shim && !run_cdda_dry_run(hAlpha)) {
+    if (cfg->cdda_shim && !run_cdda_dry_run(hAlpha, cfg)) {
         return 0;
     }
 

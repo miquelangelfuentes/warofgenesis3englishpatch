@@ -70,8 +70,15 @@ python tools/native_release.py build --output build/native-release/audit-preview
 python tools/native_release.py verify --archive build/native-release/audit-preview.zip
 ```
 
+## Windows 11 real-disc rehearsal (post-`dae34de`)
+
+After fixing `--dry-run-check` in `launcher/g3_portable.c` so installs without `Music\Track02.wav` pass cleanly, both real-disc paths were rehearsed on Windows 11 Home (21H2, build 22000.2538) using disposable `C:\Temp` directories (cleaned up afterward):
+
+- **4 raw `.BIN/.CUE` discs with CD-DA audio + Step 3 English install lifecycle:** `extract_game_install.py --stage-portable` returned `status: ok`, `cdda_status: extracted`, 13 WAV tracks, 350 staged CD files, and the official v1.04a `alpha.dll` SHA-256. Step 3 (`Copy-Item -Recurse`, `native_installer.py install --with-engine`, `verify` for 418 files) passed; `G3Portable.exe --dry-run-check --debug-log` returned `DRY_RUN_PASS`; live launch reached `The War of Genesis III: Part 1` (`responding=True`, `80.3 MB`) and unmounted virtual drive `V:` on close; `uninstall` restored `alpha.dll` to its v1.04a SHA-256 and preserved a test `G30009.sav`.
+- **4 extracted `G3Part1Disk0`–`G3Part1Disk3` folders without audio:** `extract_game_install.py --stage-portable` returned `status: ok`, `cdda_status: unavailable`, `cdda_tracks: 0`, and 350 staged CD files. `G3Portable.exe --dry-run-check --debug-log` returned `DRY_RUN_PASS` (`CDDA_DRY_RUN_OK (no Track02.wav)`), and live launch reached the Korean v1.04a window (`responding=True`, `82.2 MB`) and unmounted `V:` on close.
+
 ## Remaining release checks
 
-- Rehearse the [portable guide](PORTABLE_LAUNCHER.md) on Windows 10 and 11 with original media. Cover four CUE sheets with audio and a folder installation without audio.
-- Check Korean and English startup, cave dialogue, save/load, episode changes and music controls. Verify uninstall restores original hashes and preserves saves.
-- Record the exact tested revision with each result. Review partial matches and the opening terminology decision in context before advancing translation status.
+- Rehearse the [portable guide](PORTABLE_LAUNCHER.md) on **Windows 10** with original media (both four CUE sheets with audio and a folder installation without audio).
+- Run extended interactive gameplay checks on the freshly extracted install (cave dialogue, save/load in-game, episode changes, and music controls).
+- Review partial matches and the opening terminology decision in context before advancing translation status.
